@@ -1,0 +1,64 @@
+#s07 .f7-chip { position: absolute; right: 72px; top: 80px; opacity: 0; }
+#s07 .f7-chip[data-on] { opacity: 1; }
+#s07 .f7-run { position: absolute; right: 345px; top: 350px; opacity: 0; white-space: nowrap; }
+#s07 .f7-run[data-on] { opacity: 1; }
+#s07 .f7-stage { position: absolute; left: 72px; top: 176px; width: 1776px; height: 749px; overflow: hidden; }
+#s07 .f7-cam { position: absolute; left: -72px; top: -176px; width: 1920px; height: 1080px; transform-origin: 0 0;
+  transition: transform 1s cubic-bezier(.4, 0, .2, 1); }
+#s07 .f7-lvl { position: absolute; }
+#s07 .f7-lvl[data-dim] { opacity: .4; }
+#s07 .f7-g { position: absolute; opacity: 0; }
+#s07 .f7-g[data-v] { opacity: 1; }
+#s07 .f7-s { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
+#s07 .f7-lit { opacity: 0; }
+#s07 .f7-g[data-lit] > .f7-lit { opacity: 1; }
+
+#s07 .f7-t { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; font-size: 26px; line-height: 1.16; color: var(--ink); white-space: nowrap; }
+#s07 .f7-t .ln { display: block; }
+#s07 .f7-t .katex { font-size: 1.04em; }
+#s07 .f7-t.dq { line-height: 1.08; }
+
+#s07 .lo { --c: var(--code-object); --cs: var(--code-object-soft); --ci: var(--code-object-ink); }
+#s07 .lm { --c: var(--code-model); --cs: var(--code-model-soft); --ci: var(--code-model-ink); }
+#s07 .lab { --c: var(--label); --cs: var(--label-soft); --ci: var(--label-ink); }
+#s07 .hum { --c: var(--human); --cs: var(--human-soft); --ci: var(--human-ink); }
+
+#s07 .fr { stroke: var(--c); stroke-width: 2.5; stroke-dasharray: 12 8; }
+#s07 .lo .fr { fill: color-mix(in srgb, var(--code-object-soft) 30%, var(--bg)); }
+#s07 .lm .fr { fill: color-mix(in srgb, var(--code-model-soft) 52%, var(--bg)); }
+#s07 .f7-t.fl { align-items: flex-start; text-align: left; font-weight: 700; color: var(--ci); letter-spacing: .01em; }
+
+#s07 .st { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
+#s07 .st-l { fill: var(--band-wash); stroke: var(--ink); stroke-width: 5; }
+#s07 .dia { fill: var(--surface); stroke: var(--c); stroke-width: 3; stroke-linejoin: round; }
+#s07 .dia-l { fill: var(--cs); stroke: var(--c); stroke-width: 6; stroke-linejoin: round; }
+
+#s07 .cb { fill: color-mix(in srgb, var(--cs) 62%, var(--surface)); stroke: var(--c); stroke-width: 2.5; }
+#s07 .cb-l { fill: var(--cs); stroke: var(--c); stroke-width: 4.5; }
+#s07 .ring { fill: none; stroke: var(--c); stroke-width: 5; opacity: .55; }
+#s07 .f7-t.cd { font-family: KaTeX_Typewriter, monospace; font-weight: 400; letter-spacing: 0; color: var(--ci); }
+#s07 .ob { fill: color-mix(in srgb, var(--label) 9%, var(--surface)); stroke: var(--label); stroke-width: 4; }
+#s07 .ob-l { fill: color-mix(in srgb, var(--label) 20%, var(--surface)); stroke: var(--label); stroke-width: 6; }
+#s07 .f7-t.ot { font-weight: 700; color: var(--label-ink); }
+#s07 .eb { fill: color-mix(in srgb, var(--human-soft) 70%, var(--surface)); stroke: var(--human); stroke-width: 3; stroke-dasharray: 10 6; }
+#s07 .eb-l { fill: var(--human-soft); stroke: var(--human); stroke-width: 4.5; stroke-dasharray: 10 6; }
+#s07 .f7-t.et { color: var(--ink); }
+
+#s07 .ln { fill: none; stroke: var(--ink-2); stroke-width: 2.5; }
+#s07 .ln.dsh { stroke-dasharray: 7 6; }
+#s07 .hd { fill: var(--ink-2); }
+#s07 .ln-l { fill: none; stroke: var(--ink); stroke-width: 5.5; }
+#s07 .hd-l { fill: var(--ink); }
+#s07 .f7-t.el { color: var(--ink-2); border-radius: 16px; }
+#s07 .f7-t.el.bgp { background: var(--bg); }
+#s07 .f7-t.el.f7-lit { background: var(--ink); color: var(--surface); font-weight: 700; }
+
+#s07 .sp { fill: var(--surface); stroke: var(--role-D); stroke-width: 1.5; }
+#s07 .sp-l { fill: var(--role-D-soft); stroke: var(--role-D); stroke-width: 3; }
+#s07 .f7-t.nt { align-items: flex-start; text-align: left; color: var(--ink-2); transform-origin: 20% 50%; }
+
+#s07 .f7-tok { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%;
+  background: var(--surface); border: 2.5px solid var(--ink); box-shadow: var(--shadow); display: flex; align-items: center;
+  justify-content: center; opacity: 0; color: var(--ink); }
+#s07 .f7-tok .katex { font-size: 26px; }

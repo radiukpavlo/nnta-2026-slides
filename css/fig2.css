@@ -1,0 +1,59 @@
+.reveal .slides section.fig2 .dg-stage { left: 72px; top: 158px; width: 1776px; height: 812px; will-change: auto; }
+.reveal .slides section.fig2 .dg-camera { will-change: auto; }
+.reveal .slides section.fig2 .f2-chip { position: absolute; right: 72px; top: 82px; opacity: 0; transition: opacity .4s ease; }
+.reveal .slides section.fig2 .f2-chip.on { opacity: 1; }
+
+.fig2 svg text { font-family: "Zakon", serif; fill: var(--ink); text-anchor: middle; }
+.fig2 .f2-ttl { font-size: 30px; font-weight: 700; }
+.fig2 .f2-ttl.t, .fig2 .f2-ttl.d, .fig2 .f2-ttl.r { fill: var(--band-ink); }
+.fig2 .f2-ttl .mi { font-weight: 400; }
+.fig2 .f2-b { font-size: 28px; }
+.fig2 .f2-m, .fig2 .f2-l { font-size: 30px; }
+.fig2 .mi { font-style: italic; }
+.fig2 .f2-k { font-weight: 700; }
+.fig2 svg .kx { font-family: KaTeX_Main, serif; }
+.fig2 .f2-hat { fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+.fig2 .f2-body { stroke: none; }
+.fig2 .f2-body.nt { fill: var(--neutral); }
+.fig2 .f2-body.t { fill: var(--role-T-soft); }
+.fig2 .f2-body.d { fill: var(--role-D-soft); }
+.fig2 .f2-body.r { fill: var(--role-R-soft); }
+.fig2 .f2-band.nt { fill: var(--line); }
+.fig2 .f2-band.t { fill: var(--role-T); }
+.fig2 .f2-band.d { fill: var(--role-D); }
+.fig2 .f2-band.r { fill: var(--role-R); }
+.fig2 .f2-edge { fill: none; stroke-width: 2.5; }
+.fig2 .f2-edge.nt { stroke: var(--muted); }
+.fig2 .f2-edge.t { stroke: var(--role-T); }
+.fig2 .f2-edge.d { stroke: var(--role-D); }
+.fig2 .f2-edge.r { stroke: var(--role-R); }
+.fig2 .f2-sub { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+
+.fig2 .f2-tag { fill: var(--human-soft); stroke: var(--human); stroke-width: 2; }
+.fig2 .f2-tag.dash { stroke-dasharray: 9 6; }
+.fig2 svg .f2-tt { text-anchor: start; }
+.fig2 .f2-tt .f2-k { fill: var(--human-ink); }
+.fig2 .f2-ic { color: var(--human-ink); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.fig2 .f2-link { fill: none; stroke: var(--human); stroke-width: 2.5; stroke-dasharray: 7 6; }
+
+.fig2 .f2-flow { fill: none; stroke: var(--ink-2); stroke-width: 3; }
+.fig2 .f2-heavy { stroke-width: 6; }
+.fig2 .f2-head { fill: var(--ink-2); stroke: none; }
+.fig2 .f2-log { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 6 5; }
+
+.fig2 .f2-drum { fill: var(--neutral); stroke: var(--ink-2); stroke-width: 2; }
+.fig2 .f2-drum-face { fill: none; stroke: var(--ink-2); stroke-width: 2; }
+.fig2 .f2-logbar { opacity: .5; transition: opacity .4s ease; }
+.fig2 .f2-logbar.on { opacity: 1; }
+
+.fig2 .f2-ent { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; opacity: 0; }
+.fig2 .f2-disc { fill: var(--surface); stroke: var(--ink); stroke-width: 3; opacity: 0; }
+
+.fig2 .f2-st { transition: opacity .4s ease; }
+.fig2 .f2-st.dim { opacity: .6; }
+
+.fig2 .dg-stage svg .dg.fx-rise { transform: translateY(16px); }
+.fig2 .dg-stage svg .dg.fx-rise.visible { transform: none; }
+.fig2 .dg-stage svg .dg.fx-draw.slow .dg-line { transition-duration: .6s; }
+.fig2 .dg-stage svg .dg.fx-draw.slow .dg-head { transition-delay: calc(var(--t, 0s) + .55s); }

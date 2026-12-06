@@ -1,0 +1,50 @@
+
+#s03 .s3-eq { position: absolute; left: 0; right: 0; top: 8px; text-align: center; font-size: 110px; line-height: 1.1; }
+#s03 .s3-eq .katex { font-size: 1em; position: relative; z-index: 0; }
+#s03 .s3-tag { position: absolute; right: 6px; top: 50px; font-size: 40px; color: var(--ink-2); }
+#s03 .s3-sym { position: relative; }
+#s03 .s3-sym::before { content: ""; position: absolute; left: -.07em; right: -.07em; top: .08em; bottom: .1em; z-index: -1; border-radius: .12em;
+  background: var(--cs); box-shadow: inset 0 0 0 .035em var(--c); opacity: 0; transform: scale(.8); transition: opacity .35s ease, transform .35s ease; }
+#s03 .s3-T { --c: var(--role-T); --cs: var(--role-T-soft); }
+#s03 .s3-D { --c: var(--role-D); --cs: var(--role-D-soft); }
+#s03 .s3-R { --c: var(--role-R); --cs: var(--role-R-soft); }
+#s03[data-k="1"] .s3-T::before, #s03[data-k="2"] .s3-D::before, #s03[data-k="3"] .s3-R::before { opacity: 1; transform: none; transition-delay: .1s; }
+
+#s03 .s3-links { position: absolute; left: 0; top: 0; width: 1776px; height: 784px; overflow: visible; pointer-events: none; }
+#s03 .s3-cn .s3-cl { fill: none; stroke: var(--c); stroke-opacity: .5; stroke-width: 3; stroke-linecap: round; }
+#s03 .s3-cn .s3-ch { fill: var(--c); fill-opacity: .5; }
+#s03 .s3-ar path { fill: none; stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; }
+#s03 .s3-ar path.hd { fill: var(--ink-2); stroke: none; }
+
+#s03 .s3-chip { position: absolute; top: 338px; height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  border: 2.5px solid var(--c, var(--ink)); border-radius: 10px; background: var(--cs, var(--neutral)); font-size: 34px; line-height: 1; }
+#s03 .s3-ax { left: 1673px; width: 100px; }
+#s03 .s3-bx { left: 1070px; width: 90px; }
+#s03 .s3-sx { left: 438px; width: 80px; }
+#s03 .s3-axl { position: absolute; left: 1628px; width: 146px; top: 400px; text-align: center; font-size: 26px; line-height: 1.2; color: var(--ink-2); }
+#s03 .s3-card { position: absolute; top: 244px; height: 240px; padding: 12px 22px 14px; display: flex; flex-direction: column; }
+#s03 .s3-cT { left: 1200px; width: 433px; } #s03 .s3-cD { left: 558px; width: 472px; } #s03 .s3-cR { left: 13px; width: 385px; }
+#s03 .s3-h { font-size: 30px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+#s03 .s3-h .katex { font-size: 1.12em; }
+#s03 .s3-b { margin-top: 8px; font-size: 30px; line-height: 1.25; }
+#s03 .s3-b .ic { color: var(--ci); }
+#s03 .s3-f { margin-top: auto !important; font-size: 26px; color: var(--ink-2); }
+#s03 .s3-outs { position: absolute; left: 13px; width: 385px; top: 528px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#s03 .s3-out { box-sizing: border-box; padding: 6px 20px 8px; border: 3px solid var(--c); border-radius: 12px; background: var(--cs);
+  font-size: 30px; font-weight: 700; line-height: 1.2; color: var(--ci); white-space: nowrap; }
+#s03 .s3-code { border: 3px solid transparent; color: var(--ink);
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, var(--code-object) 50%, var(--code-model) 50%) border-box; }
+#s03 .s3-note { position: absolute; left: 0; right: 0; top: 676px; text-align: center; font-size: 34px; }
+
+.reveal .slides section#s03 .fragment.s3-cn { transform-box: view-box; transform: scale(0);
+  transition: opacity .2s ease var(--t), visibility 0s linear var(--t), transform .45s cubic-bezier(.3, .7, .3, 1) var(--t); }
+.reveal .slides section#s03 .fragment.s3-ar { transform-box: view-box; transform: scaleX(0);
+  transition: opacity .15s ease var(--t), visibility 0s linear var(--t), transform .3s ease-out var(--t); }
+.reveal .slides section#s03 .fragment.s3-ar.s3-dn { transform: scaleY(0); }
+.reveal .slides section#s03 .fragment.s3-card { transform: translateY(28px);
+  transition: opacity .45s ease var(--t), visibility 0s linear var(--t), transform .55s cubic-bezier(.2, .8, .2, 1) var(--t); }
+.reveal .slides section#s03 .fragment.s3-cn.visible, .reveal .slides section#s03 .fragment.s3-ar.visible,
+.reveal .slides section#s03 .fragment.s3-card.visible { transform: none; }
+.reveal .slides section#s03 .fragment.s3-axl.visible { transition: opacity .4s ease .15s, visibility 0s linear .15s; }
+.reveal .slides section#s03 .fragment.s3-note.visible { transition: opacity .5s ease .1s, visibility 0s linear .1s; }
+.reveal .slides section#s03 .fragment:not(.visible) { transition-delay: 0s; }

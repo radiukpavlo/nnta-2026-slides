@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>НМТЗ-2026 · Оператор інтерпретації · Радюк, Бармак, Крак</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/s02.css">
+<link rel="stylesheet" href="css/s03.css">
+<link rel="stylesheet" href="css/eq.css">
+<link rel="stylesheet" href="css/fig1.css">
+<link rel="stylesheet" href="css/fig2.css">
+<link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section class="title-slide">
+  <div class="t-band"><h1>Оператор інтерпретації та архітектура інтелектуальної системи інтерпретації й&nbsp;аудиту рішень нейромережних моделей</h1></div>
+  <p class="authors"><u>Радюк П. М.</u><sup>1</sup>, Бармак О. В.<sup>1</sup>, Крак Ю. В.<sup>2,3</sup></p>
+  <div class="t-cards">
+    <div class="t-card aff">
+      <span class="kick">Установи</span>
+      <span><sup>1</sup> Хмельницький національний університет,<br>м. Хмельницький, Україна</span>
+      <span><sup>2</sup> Київський національний університет імені Тараса Шевченка,<br>м. Київ, Україна</span>
+      <span><sup>3</sup> Інститут кібернетики імені В. М. Глушкова НАН України,<br>м. Київ, Україна</span>
+    </div>
+    <div class="t-card ven">
+      <span class="kick">Конференція</span>
+      <p class="full">XXV Міжнародна наукова конференція<br><span class="nw">«Нейромережні технології та їх застосування»</span><br>(НМТЗ-2026)</p>
+      <p class="when">Секція 1 · 11 грудня 2026 р.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s02" data-crumb="problem" data-topic="Постановка проблеми">
+  <h2>Пояснення надають, навіть коли доказів бракує</h2>
+  <div class="content">
+    <div class="card top s2-model s2-formal">
+      <div class="s2-head"><span>заморожена (формальна) модель <span class="tex-i">f</span></span></div>
+      <p class="s2-lockcap"><svg class="s2-lock" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>ваги не змінюються</p>
+      <div class="s2-row"><span class="s2-mname tex-i">A</span><span class="s2-grid g-A" style="--cols:5;--rows:4"></span><p>формальні ознаки <span class="tex-i">a(x)</span></p></div>
+      <i class="ic s2-down" data-icon="arrow-down"></i>
+      <div class="s2-row"><span class="s2-dec"><span class="tex-i">d_{model}(x)</span></span><p>рішення моделі</p></div>
+    </div>
+    <div class="card top s2-model s2-mental">
+      <div class="s2-head"><span>ментальна модель</span><i class="ic s2-user" data-icon="user"></i></div>
+      <div class="s2-row s2-brow"><span class="s2-mname tex-i">\htmlClass{c-human}{B}</span><span class="s2-grid g-B" style="--cols:3;--rows:4"></span><p>ментальні ознаки <span class="tex-i">\htmlClass{c-human}{b(x)}</span></p></div>
+      <p class="s2-under">зрозумілі експертові</p>
+    </div>
+    <div class="s2-gap"></div>
+    <p class="s2-gaplab fragment" data-fragment-index="1">перевірюваного глобального твердження немає</p>
+    <div class="s2-bridge fragment" data-fragment-index="2"><span class="s2-bline"></span></div>
+    <p class="s2-blab fragment" data-fragment-index="2">перевірювана база правил у&nbsp;ментальних ознаках</p>
+    <div class="s2-methods fragment semi-fade-out" data-fragment-index="2">
+      <div class="s2-m fragment" data-fragment-index="1" style="--t:0s"><span class="s2-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3"/></svg><b>LIME</b><span>ваги ознак</span></span><span class="s2-link"></span><span class="s2-tok"><span class="tex-i">x</span></span></div>
+      <div class="s2-m fragment" data-fragment-index="1" style="--t:.15s"><span class="s2-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg><b>SHAP</b><span>адитивні внески</span></span><span class="s2-link"></span><span class="s2-tok"><span class="tex-i">x</span></span></div>
+      <div class="s2-m fragment" data-fragment-index="1" style="--t:.3s"><span class="s2-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg><b>Grad-CAM</b><span>теплова карта</span></span><span class="s2-link"></span><span class="s2-tok"><span class="tex-i">x</span></span></div>
+      <span class="s2-brace fragment" data-fragment-index="1"><svg viewBox="0 0 20 166" aria-hidden="true"><path d="M0 1.5H8A10.5 10.5 0 0 1 18.5 12V154A10.5 10.5 0 0 1 8 164.5H0"/></svg></span>
+    </div>
+    <p class="s2-cap fragment" data-fragment-index="1">Поширені методи: локальні твердження для окремих об’єктів; відмову не&nbsp;формалізовано</p>
+    <span class="schematic-tag s2-sch">схема</span>
+    <div class="band soft s2-prob fragment" data-fragment-index="2">
+      <p>Потрібно, щоб <b>перевірювана база правил у ментальних ознаках</b> пояснювала рішення формальної моделі, а&nbsp;кожен випадок, коли пояснення побудувати не вдалося, явно отримував <b>код причини</b>.</p>
+      <div class="s2-outs">
+        <div class="s2-out role-lab fragment pop" data-fragment-index="2" style="--t:1.5s"><b>мітка класу за правилом</b><span>узгодженість з рішенням моделі вимірюється</span></div>
+        <div class="s2-out s2-code fragment pop" data-fragment-index="2" style="--t:1.8s"><b>код причини</b><span>коли пояснення побудувати не вдалося</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">п. 2.1 статті</p>
+</section>
+
+<section id="s03" data-crumb="operator" data-topic="Оператор інтерпретації">
+  <h2><span class="tex-i">\Phi</span> дає мітку класу за правилом або код причини</h2>
+  <div class="content">
+    <div class="s3-eq"><span class="tex-i">\Phi = \htmlClass{s3-sym s3-R c-R}{R} \circ \htmlClass{s3-sym s3-D c-D}{D} \circ \htmlClass{s3-sym s3-T c-T}{T}</span></div>
+    <span class="s3-tag">(1)</span>
+    <svg class="s3-links" viewBox="0 0 1776 784" aria-hidden="true">
+      <g class="s3-cn s3-cn-T role-T fragment" data-fragment-index="1" style="--t:.3s"><path class="s3-cl"/><path class="s3-ch"/></g>
+      <g class="s3-cn s3-cn-D role-D fragment" data-fragment-index="2" style="--t:.15s"><path class="s3-cl"/><path class="s3-ch"/></g>
+      <g class="s3-cn s3-cn-R role-R fragment" data-fragment-index="3" style="--t:.15s"><path class="s3-cl"/><path class="s3-ch"/></g>
+      <g class="s3-ar fragment" data-fragment-index="1" style="--t:.95s; transform-origin:1671px 364px"><path d="M1671 364H1649"/><path class="hd" d="M1635 364l16-9v18z"/></g>
+      <g class="s3-ar fragment" data-fragment-index="1" style="--t:1.2s; transform-origin:1198px 364px"><path d="M1198 364H1176"/><path class="hd" d="M1162 364l16-9v18z"/></g>
+      <g class="s3-ar fragment" data-fragment-index="2" style="--t:.75s; transform-origin:1068px 364px"><path d="M1068 364H1046"/><path class="hd" d="M1032 364l16-9v18z"/></g>
+      <g class="s3-ar fragment" data-fragment-index="2" style="--t:1s; transform-origin:556px 364px"><path d="M556 364H534"/><path class="hd" d="M520 364l16-9v18z"/></g>
+      <g class="s3-ar fragment" data-fragment-index="3" style="--t:.75s; transform-origin:436px 364px"><path d="M436 364H414"/><path class="hd" d="M400 364l16-9v18z"/></g>
+      <g class="s3-ar s3-dn fragment" data-fragment-index="3" style="--t:1s; transform-origin:206px 488px"><path d="M206 488V508"/><path class="hd" d="M206 522l-9-16h18z"/></g>
+    </svg>
+    <div class="s3-chip s3-ax fragment pop" data-fragment-index="1" style="--t:0s"><span class="tex-i">a(x)</span></div>
+    <p class="s3-axl fragment" data-fragment-index="1">формальні ознаки моделі <span class="tex-i">f</span></p>
+    <div class="card top role-T s3-card s3-cT fragment" data-fragment-index="1" style="--t:.6s">
+      <p class="s3-h"><span class="tex-i">\htmlClass{c-T}{T}</span> · компонент переходу</p>
+      <p class="s3-b">формальні ознаки <i class="ic" data-icon="arrow-right"></i> реконструйовані ментальні ознаки</p>
+      <p class="s3-f">(2)–(5), п. 2.5.2</p>
+    </div>
+    <div class="s3-chip s3-bx role-T fragment pop" data-fragment-index="1" style="--t:1.45s"><span class="tex-i">\htmlClass{c-T}{\widehat{b}(x)}</span></div>
+    <div class="card top role-D s3-card s3-cD fragment" data-fragment-index="2" style="--t:.4s">
+      <p class="s3-h"><span class="tex-i">\htmlClass{c-D}{D}</span> · компонент дискретизації</p>
+      <p class="s3-b">кожна ознака <i class="ic" data-icon="arrow-right"></i> номер інтервалу; сигнатура <span class="tex-i">\htmlClass{c-D}{s(x)}</span></p>
+      <p class="s3-f">(6)–(7), п. 2.5.3</p>
+    </div>
+    <div class="s3-chip s3-sx role-D fragment pop" data-fragment-index="2" style="--t:1.3s"><span class="tex-i">\htmlClass{c-D}{s(x)}</span></div>
+    <div class="card top role-R s3-card s3-cR fragment" data-fragment-index="3" style="--t:.4s">
+      <p class="s3-h"><span class="tex-i">\htmlClass{c-R}{R}</span> · компонент правил</p>
+      <p class="s3-b">база правил і маршрутизатор <i class="ic" data-icon="arrow-right"></i> мітка або код причини</p>
+      <p class="s3-f">(8)–(10), п. 2.5.4–2.5.5</p>
+    </div>
+    <div class="s3-outs">
+      <span class="s3-out role-lab fragment pop" data-fragment-index="3" style="--t:1.3s">мітка класу за правилом</span>
+      <span class="s3-out s3-code fragment pop" data-fragment-index="3" style="--t:1.55s">код причини</span>
+    </div>
+    <p class="s3-note fragment" data-fragment-index="4">Запис (1) фіксує порядок компонентів; повне означення <span class="tex-i">\Phi(x)</span> дає порядок перевірок (10).</p>
+  </div>
+  <p class="src">рівняння (1), п. 2.5.1 статті</p>
+</section>
+
+<section id="s04" class="eqs" data-crumb="operator" data-topic="Компонент переходу $T$">
+  <h2><span class="tex-i">\htmlClass{c-T}{T}</span> реконструює ментальні ознаки з формальних</h2>
+  <div class="eq-root">
+    <span class="fragment eq-k" data-fragment-index="1"></span><span class="fragment eq-k" data-fragment-index="2"></span><span class="fragment eq-k" data-fragment-index="3"></span><span class="fragment eq-k" data-fragment-index="4"></span><span class="fragment eq-k" data-fragment-index="5"></span>
+
+    <div class="eq-E two role-T" data-on="1" data-off="1" style="--shr:translate(3px,322px) scale(.48)">
+      <p class="eq-lab">базова форма</p>
+      <p class="eq-leg col"><span class="lg"><span class="tex-i">\htmlClass{eqf}{A}</span>&nbsp;<span class="dash">—</span> матриця формальних ознак</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{B}</span>&nbsp;<span class="dash">—</span> матриця ментальних ознак</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-T}{A^{+}}</span>&nbsp;<span class="dash">—</span> псевдообернена матриця</span><span class="lg"><span class="tex-i">\|\cdot\|_{\htmlClass{rg rg-ink}{F}}</span>&nbsp;<span class="dash">—</span> норма Фробеніуса</span></p>
+      <div class="eq-main" style="left:710px"><span class="tex">\min_{\htmlClass{c-T}{T} \in \mathbb{R}^{m \times k}}\left\| \htmlClass{c-human}{B} - \htmlClass{eqk eqf to-tA}{A}\htmlClass{c-T}{T}^{\top} \right\|_{\htmlClass{eqk rg rg-ink to-tRes}{F}}^{2},\quad\quad \htmlClass{eqk c-T to-tT}{\widehat{T}}^{\top} = \htmlClass{eqk rg rg-T to-tAp}{A^{+}}\htmlClass{eqk c-human to-tB}{B}</span></div>
+      <span class="eq-no">(2)</span>
+    </div>
+
+    <div class="eq-E two role-T" data-on="2" data-off="2" style="--shr:translate(3px,408px) scale(.48)">
+      <p class="eq-lab">регуляризована типізована форма</p>
+      <p class="eq-leg col" style="width:690px"><span class="lg"><span class="tex-i">\htmlClass{rg rg-human}{M}</span>&nbsp;<span class="dash">—</span> маска спостережених значень</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{G}</span>&nbsp;<span class="dash">—</span> перетворення ментальних ознак за типом</span><span class="lg"><span class="tex-i">\htmlClass{eqf}{A_{c}}</span>&nbsp;<span class="dash">—</span> центрована матриця формальних ознак</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-T}{\lambda}</span>&nbsp;<span class="dash">—</span> параметр гребеневої регуляризації</span></p>
+      <div class="eq-main f45" style="left:712px"><span class="tex">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\left\| \htmlClass{eqk rg rg-human to-tM}{M} \odot \left( \htmlClass{eqk c-human to-tG}{G}(\htmlClass{c-human}{B}) - \htmlClass{eqk eqf to-tAc}{A_{c}}\htmlClass{c-T}{T}^{\top} \right) \right\|_{F}^{2} + \htmlClass{eqk rg rg-T to-tLam}{\lambda}\left\| \htmlClass{c-T}{T} \right\|_{F}^{2}</span></div>
+      <span class="eq-no">(3)</span>
+    </div>
+
+    <div class="eq-E two role-T" data-on="3" data-off="3" style="--shr:translate(3px,494px) scale(.48)">
+      <p class="eq-lab">центрована форма реконструкції</p>
+      <p class="eq-leg col" style="width:740px"><span class="lg"><span class="tex-i">\htmlClass{eqf}{a(x)}</span>&nbsp;<span class="dash">—</span> формальні ознаки</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-ink}{\bar{a}}</span>&nbsp;<span class="dash">—</span> середнє на навчальних даних</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{b_{0} = \bar{b}}</span>&nbsp;<span class="dash">—</span> середнє перетворених ментальних ознак (спостережені значення, навчальні дані)</span></p>
+      <div class="eq-main" style="left:802px"><span class="tex">\htmlClass{eqk c-T to-tBh}{\widehat{b}(x)} = \htmlClass{eqk c-T to-tTb}{T}\left( \htmlClass{eqk eqf to-tAx}{a(x)} - \htmlClass{eqk rg rg-ink to-tAbar}{\bar{a}} \right) + \htmlClass{eqk c-human to-tB0}{b_{0}},\quad\quad \htmlClass{c-human}{b_{0}} = \htmlClass{c-human}{\bar{b}}</span></div>
+      <span class="eq-no">(4)</span>
+    </div>
+
+    <div class="eq-E two role-T" data-on="4" data-off="4" style="--shr:translate(3px,580px) scale(.48)">
+      <p class="eq-lab">еквіваріантна форма: умова переплетення через штраф</p>
+      <p class="eq-leg col"><span class="lg"><span class="tex-i">\htmlClass{eqf}{J_{i}^{A}}, \htmlClass{c-human}{J_{i}^{B}}</span>&nbsp;<span class="dash">—</span> генератори дії групи Лі у двох просторах</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-T}{\mu}</span>&nbsp;<span class="dash">—</span> вага штрафу</span><span class="lg"><span class="tex-i">g</span>&nbsp;<span class="dash">—</span> кількість генераторів</span></p>
+      <div class="eq-main f45" style="left:672px"><span class="tex">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\left\| \htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top} \right\|_{F}^{2} + \htmlClass{eqk rg rg-T to-tMu}{\mu}\sum_{i = 1}^{g}\left\| \htmlClass{eqk c-T}{T}\htmlClass{eqk eqf to-tJA}{J_{i}^{A}} - \htmlClass{eqk c-human to-tJB}{J_{i}^{B}}\htmlClass{eqk c-T}{T} \right\|_{F}^{2}</span></div>
+      <span class="eq-no">(5)</span>
+    </div>
+
+    <div class="eq-E two role-T" data-on="5" data-off="5">
+      <p class="eq-sent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></svg>
+        <span>Якість реконструкції <span class="tex-i">\htmlClass{c-T}{\eta_{T}}</span> порівнюють з порогом <span class="tex-i">\htmlClass{rg rg-T}{\eta_{0}}</span>, зафіксованим у протоколі аудиту до оцінювання.</span></p>
+      <div class="eq-main f60" style="left:1080px;bottom:98px"><span class="tex">\htmlClass{eqk c-T to-tEta}{\eta_{T}} &lt; \htmlClass{eqk rg rg-T to-tEta0}{\eta_{0}}</span></div>
+      <span class="eq-no">(10)</span>
+    </div>
+
+    <div class="eq-step role-T" data-on="1" data-off="1" style="top:494px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>базова форма</span><span class="eq-no">(2)</span><span class="eq-lie"><span class="tex-i">\min_{\htmlClass{c-T}{T} \in \mathbb{R}^{m \times k}}\| \htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top} \|_{F}^{2},\quad \htmlClass{c-T}{\widehat{T}}^{\top} = \htmlClass{rg rg-T}{A^{+}}\htmlClass{c-human}{B}</span></span></div>
+    <div class="eq-step role-T" data-on="2" data-off="2" style="top:580px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>регуляризована типізована форма</span><span class="eq-no">(3)</span><span class="eq-lie"><span class="tex-i">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\| \htmlClass{rg rg-human}{M} \odot ( \htmlClass{c-human}{G}(\htmlClass{c-human}{B}) - \htmlClass{eqf}{A_{c}}\htmlClass{c-T}{T}^{\top} ) \|_{F}^{2} + \htmlClass{rg rg-T}{\lambda}\| \htmlClass{c-T}{T} \|_{F}^{2}</span></span></div>
+    <div class="eq-step role-T" data-on="3" data-off="3" style="top:666px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>центрована форма реконструкції</span><span class="eq-no">(4)</span><span class="eq-lie"><span class="tex-i">\htmlClass{c-T}{\widehat{b}(x)} = \htmlClass{c-T}{T}( \htmlClass{eqf}{a(x)} - \htmlClass{rg rg-ink}{\bar{a}} ) + \htmlClass{c-human}{b_{0}},\quad \htmlClass{c-human}{b_{0}} = \htmlClass{c-human}{\bar{b}}</span></span></div>
+    <div class="eq-step role-T" data-on="4" data-off="4" style="top:752px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>еквіваріантна форма</span><span class="eq-no">(5)</span><span class="eq-lie"><span class="tex-i">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\| \htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top} \|_{F}^{2} + \htmlClass{rg rg-T}{\mu}\sum_{i = 1}^{g}\| \htmlClass{c-T}{T}\htmlClass{eqf}{J_{i}^{A}} - \htmlClass{c-human}{J_{i}^{B}}\htmlClass{c-T}{T} \|_{F}^{2}</span></span></div>
+    <div class="eq-step role-T" data-on="5" data-off="5" style="top:838px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>якість реконструкції</span><span class="eq-no">(10)</span></div>
+
+    <div class="eq-S" data-on="1"><span class="schematic-tag">схема</span>
+
+      <div class="eq-g" data-on="1" data-off="1">
+        <svg width="885" height="444" viewBox="0 0 885 444" aria-hidden="true">
+          <g class="pp" style="--t:1s"><g class="gA" data-grid="6,4,26,120,112" data-tgt="tA"></g></g>
+          <g class="pp" style="--t:1.12s"><g class="gTo" data-grid="4,3,26,316,138" data-tgt="tT" data-at="tl"></g></g>
+          <g class="fd" style="--t:1.95s"><g class="gT" data-grid="4,3,26,316,138"></g></g>
+          <g class="pp" style="--t:1.24s"><g class="gTs" data-grid="6,3,26,486,112"></g></g>
+          <g class="pp" style="--t:1.36s"><g class="gB" data-grid="6,3,26,656,112" data-tgt="tB" data-at="tr"></g></g>
+          <path class="ln-T dw" pathLength="1" style="--t:1.5s" d="M678 104C672 40 388 40 374 122"/>
+          <path class="hd-T fd" style="--t:1.9s" d="M366 119L374 134L382 120Z"/>
+          <g class="fd" style="--t:1.6s"><g class="gR" data-grid="6,3,15,233,334" data-tgt="tRes"></g></g>
+        </svg>
+        <span class="lb op" style="left:284px;top:190px"><span class="fd" style="--t:1.06s"><span class="tex-i">\times</span></span></span>
+        <span class="lb op" style="left:440px;top:190px"><span class="fd" style="--t:1.18s"><span class="tex-i">=</span></span></span>
+        <span class="lb op" style="left:610px;top:190px"><span class="fd" style="--t:1.3s"><span class="tex-i">\approx</span></span></span>
+        <span class="lb" style="left:172px;top:298px"><span class="fd" style="--t:1.1s"><span class="tex-i">\htmlClass{eqf}{A}\colon n \times k</span></span></span>
+        <span class="lb" style="left:355px;top:298px"><span class="fd" style="--t:1.2s"><span class="tex-i">\htmlClass{c-T}{T}^{\top}</span></span></span>
+        <span class="lb" style="left:525px;top:298px"><span class="fd" style="--t:1.3s"><span class="tex-i">\htmlClass{c-T}{\widehat{B}} = \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top}</span></span></span>
+        <span class="lb" style="left:695px;top:298px"><span class="fd" style="--t:1.4s"><span class="tex-i">\htmlClass{c-human}{B}\colon n \times m</span></span></span>
+        <span class="lb l" style="left:748px;top:190px"><span class="fd" style="--t:1.45s"><i class="ic" data-icon="arrow-left"></i><span class="two">рядки&nbsp;<span class="dash">—</span><br>об’єкти</span></span></span>
+        <span class="lb" style="left:560px;top:24px"><span class="fd" style="--t:1.75s" data-tgt="tAp"><span class="tex-i">\htmlClass{c-T}{\widehat{T}}^{\top} = \htmlClass{rg rg-T}{A^{+}}\htmlClass{c-human}{B}</span></span></span>
+        <span class="lb l" style="left:294px;top:379px"><span class="fd" style="--t:1.6s"><span class="tex-i">\htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top}</span></span></span>
+        <span class="lb l" style="left:438px;top:379px"><span class="fd" style="--t:1.7s"><span class="tex-i">\|\cdot\|_{F}^{2} \to \min</span></span></span>
+      </div>
+
+      <div class="eq-g" data-on="2" data-off="2">
+        <svg width="885" height="444" viewBox="0 0 885 444" aria-hidden="true">
+          <defs><pattern id="eq-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hbg" width="9" height="9"/><path class="hln" d="M0 0V9"/></pattern></defs>
+          <g class="pp" style="--t:1s"><g class="gB" data-grid="6,3,38,62,134"></g></g>
+          <g class="fd" style="--t:1.35s">
+            <rect class="hx" x="138" y="172" width="38" height="38"/><rect class="hx" x="62" y="248" width="38" height="38"/><rect class="hx" x="100" y="286" width="38" height="38"/>
+          </g>
+          <rect x="62" y="210" width="38" height="38" style="fill:none;stroke:none" data-tgt="tM" data-at="l" data-via="955,560"/>
+          <g class="pp" style="--t:1.1s"><g class="gA" data-grid="6,4,34,330,140"></g></g>
+          <g class="sl" style="--t:1.55s"><g class="gA" data-grid="1,4,34,330,100" data-tgt="tAc"></g></g>
+          <g class="pp" style="--t:1.2s"><g class="gT" data-grid="3,4,34,600,198"></g></g>
+        </svg>
+        <span class="lb l" style="left:80px;top:50px"><span class="fd" style="--t:1.45s" data-tgt="tG"><span class="two"><span class="tex-i">\htmlClass{c-human}{G(B)}</span>: кожна ознака&nbsp;<span class="dash">—</span><br>за своїм типом</span></span></span>
+        <span class="lb" style="left:81px;top:109px"><span class="pp" style="--t:1.5s"><span class="kpill pH"><span class="tex-i">\htmlClass{c-human}{G}</span></span></span></span>
+        <span class="lb" style="left:119px;top:109px"><span class="pp" style="--t:1.58s"><span class="kpill pH"><span class="tex-i">\htmlClass{c-human}{G}</span></span></span></span>
+        <span class="lb" style="left:157px;top:109px"><span class="pp" style="--t:1.66s"><span class="kpill pH"><span class="tex-i">\htmlClass{c-human}{G}</span></span></span></span>
+        <span class="lb" style="left:119px;top:400px"><span class="fd" style="--t:1.4s"><span class="two"><span class="tex-i">\htmlClass{rg rg-human}{M}</span>: спостережені<br>значення</span></span></span>
+        <span class="lb r" style="left:322px;top:119px"><span class="sl" style="--t:1.55s"><span class="tex-i">-\,\htmlClass{rg rg-ink}{\bar{a}}</span></span></span>
+        <span class="lb" style="left:398px;top:376px"><span class="fd" style="--t:1.7s"><span class="tex-i">\htmlClass{eqf}{A_{c}} = \htmlClass{eqf}{A} - \mathbf{1}\bar{a}^{\top}</span></span></span>
+        <span class="lb" style="left:668px;top:156px"><span class="pp" style="--t:1.6s" data-tgt="tLam"><span class="kpill pT"><span class="tex-i">\lambda\left\| \htmlClass{c-T}{T} \right\|_{F}^{2}</span></span></span></span>
+      </div>
+
+      <div class="eq-g" data-on="3" data-off="3">
+        <svg width="885" height="444" viewBox="0 0 885 444" aria-hidden="true">
+          <g class="pp" style="--t:1s"><g class="gA" data-grid="5,1,34,80,155" data-tgt="tAx"></g></g>
+          <g class="fd" style="--t:1.05s"><path class="ln-i" d="M120 240H160"/><path class="hd-i" d="M158 233L170 240L158 247Z"/></g>
+          <g class="pp" style="--t:1.08s"><rect class="box-i" x="172" y="212" width="80" height="56" rx="10" data-tgt="tAbar"/></g>
+          <g class="fd" style="--t:1.12s"><path class="ln-i" d="M256 240H286"/><path class="hd-i" d="M284 233L296 240L284 247Z"/></g>
+          <g class="pp" style="--t:1.16s"><g class="gT" data-grid="3,5,30,300,195"></g></g>
+          <g class="fd" style="--t:1.2s"><path class="ln-i" d="M454 240H484"/><path class="hd-i" d="M482 233L494 240L482 247Z"/></g>
+          <g class="pp" style="--t:1.24s"><g class="gTs" data-grid="3,1,34,500,189"></g></g>
+          <g class="fd" style="--t:1.28s"><path class="ln-i" d="M538 240H564"/><path class="hd-i" d="M562 233L574 240L562 247Z"/></g>
+          <g class="pp" style="--t:1.32s"><rect class="box-i" x="578" y="212" width="86" height="56" rx="10" data-tgt="tB0"/></g>
+          <g class="fd" style="--t:1.36s"><path class="ln-i" d="M668 240H694"/><path class="hd-i" d="M692 233L704 240L692 247Z"/></g>
+          <g class="pp" style="--t:1.4s"><g class="gTo" data-grid="3,1,34,708,189" data-tgt="tBh" data-lane="482"></g></g>
+          <g class="fd" style="--t:2.3s"><g class="gT" data-grid="3,1,34,708,189"></g></g>
+          <g class="tok tok1 tokA" data-grid="5,1,34,80,155"></g>
+          <g class="tok tok2 tokT" data-grid="3,1,34,456,189"></g>
+        </svg>
+        <span class="lb" style="left:97px;top:356px"><span class="fd" style="--t:1.1s"><span class="tex-i">\htmlClass{eqf}{a(x)}</span>: <span class="tex-i">k</span> значень</span></span>
+        <span class="lb" style="left:212px;top:240px"><span class="fd" style="--t:1.12s"><span class="tex-i">-\,\htmlClass{rg rg-ink}{\bar{a}}</span></span></span>
+        <span class="lb" style="left:375px;top:170px"><span class="fd" style="--t:1.2s" data-tgt="tTb" data-lane="510"><span class="tex-i">\htmlClass{c-T}{T}</span></span></span>
+        <span class="lb" style="left:621px;top:240px"><span class="fd" style="--t:1.36s"><span class="tex-i">+\,\htmlClass{c-human}{b_{0}}</span></span></span>
+        <span class="lb" style="left:725px;top:322px"><span class="fd" style="--t:1.45s"><span class="tex-i">\htmlClass{c-T}{\widehat{b}(x)}</span></span></span>
+      </div>
+
+      <div class="eq-g" data-on="4" data-off="4">
+        <svg width="885" height="444" viewBox="0 0 885 444" aria-hidden="true">
+          <path class="lit lit1" d="M342 86H624M662 116V274"/>
+          <path class="lit lit2" d="M302 116V274M342 296H624"/>
+          <g class="fd" style="--t:1.15s"><path class="ln-i" d="M342 86H616"/><path class="hd-i" d="M614 79L628 86L614 93Z"/></g>
+          <g class="fd" style="--t:1.2s"><path class="ln-i" d="M342 296H616" data-tgt="tJB" data-at="t60"/><path class="hd-i" d="M614 289L628 296L614 303Z"/></g>
+          <g class="fd" style="--t:1.25s"><path class="ln-T" d="M302 116V264"/><path class="hd-T" d="M295 262L302 276L309 262Z"/></g>
+          <g class="fd" style="--t:1.3s"><path class="ln-T" d="M662 116V264"/><path class="hd-T" d="M655 262L662 276L669 262Z"/></g>
+        </svg>
+        <span class="lb" style="left:302px;top:86px"><span class="pp" style="--t:1s"><span class="tex-i">\mathbb{R}^{k}</span></span></span>
+        <span class="lb" style="left:662px;top:86px"><span class="pp" style="--t:1.05s"><span class="tex-i">\mathbb{R}^{k}</span></span></span>
+        <span class="lb" style="left:302px;top:296px"><span class="pp" style="--t:1.1s"><span class="tex-i">\mathbb{R}^{m}</span></span></span>
+        <span class="lb" style="left:662px;top:296px"><span class="pp" style="--t:1.15s"><span class="tex-i">\mathbb{R}^{m}</span></span></span>
+        <span class="lb" style="left:512px;top:52px"><span class="fd" style="--t:1.2s" data-tgt="tJA"><span class="tex-i">\htmlClass{eqf}{J_{i}^{A}}</span></span></span>
+        <span class="lb" style="left:482px;top:332px"><span class="fd" style="--t:1.25s"><span class="tex-i">\htmlClass{c-human}{J_{i}^{B}}</span></span></span>
+        <span class="lb r" style="left:284px;top:193px"><span class="fd" style="--t:1.3s"><span class="tex-i">\htmlClass{c-T}{T}</span></span></span>
+        <span class="lb l" style="left:680px;top:193px"><span class="fd" style="--t:1.35s"><span class="tex-i">\htmlClass{c-T}{T}</span></span></span>
+        <span class="lb" style="left:380px;top:193px"><span class="pp" style="--t:1.4s" data-tgt="tMu"><span class="kpill pT"><span class="tex-i">\mu</span></span></span></span>
+        <span class="lb" style="left:482px;top:404px"><span class="cap fd two" style="--t:2.15s">умову переплетення <span class="tex-i">\htmlClass{c-T}{T}\htmlClass{eqf}{J_{i}^{A}} = \htmlClass{c-human}{J_{i}^{B}}\htmlClass{c-T}{T}</span><br>накладено наближено, через штраф</span></span>
+      </div>
+
+      <div class="eq-g" data-on="5" data-off="5">
+        <svg width="885" height="444" viewBox="0 0 885 444" aria-hidden="true">
+          <g class="fd" style="--t:.9s"><rect class="gbar" x="140" y="150" width="600" height="24" rx="12"/></g>
+          <g class="fd" style="--t:1s"><path class="ln-T gtick" d="M400 128V196"/></g>
+        </svg>
+        <span class="lb" style="left:400px;top:102px"><span class="fd" style="--t:1s" data-tgt="tEta0"><span class="tex-i">\htmlClass{rg rg-T}{\eta_{0}}</span></span></span>
+        <div class="gmk"><span class="lb"><span data-tgt="tEta"><span class="tex-i">\htmlClass{c-T}{\eta_{T}}</span></span></span><span class="dot"></span></div>
+        <span class="lb" style="left:560px;top:226px"><span class="fd" style="--t:1.9s"><span class="nx"><i class="ic" data-icon="check"></i>далі: <span class="tex-i">\htmlClass{c-D}{D}</span></span></span></span>
+        <span class="lb l" style="left:140px;top:322px"><span class="fd" style="--t:2.05s;--o:.6"><span class="brn"><span class="tex-i">\htmlClass{c-mod}{\eta_{T} &lt; \eta_{0}}</span><i class="ic" data-icon="arrow-right"></i><span class="eq-code">TRANSITION_GATE_FAILED</span></span></span></span>
+        <span class="lb l" style="left:140px;top:380px"><span class="fd cap" style="--t:2.15s">перша перевірка рівня моделі, рис. 1</span></span>
+      </div>
+    </div>
+
+    <svg class="eq-arr" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  </div>
+  <p class="src">рівняння (2)–(5), (10) і п. 2.5.2 статті</p>
+</section>
+
+<section id="s05" class="eqs" data-crumb="operator" data-topic="Компонент дискретизації $D$">
+  <h2><span class="tex-i">\htmlClass{c-D}{D}</span> переводить кожну ознаку в номер інтервалу</h2>
+  <div class="eq-root">
+    <span class="fragment eq-k" data-fragment-index="1"></span><span class="fragment eq-k" data-fragment-index="2"></span><span class="fragment eq-k" data-fragment-index="3"></span><span class="fragment eq-k" data-fragment-index="4"></span>
+
+    <div class="eq-E role-D" data-on="1" data-off="2" style="--shr:translate(0px,-10px) scale(.94)">
+      <p class="eq-lab">WEDD</p>
+      <p class="eq-leg"><span class="lg"><span class="tex-i">\htmlClass{eqf}{\widetilde{H}_{j}}</span>&nbsp;<span class="dash">—</span> зважена умовна ентропія</span><span class="sep">·</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{\widetilde{p}_{j}}</span>&nbsp;<span class="dash">—</span> оцінка щільності</span><span class="sep">·</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-D}{\alpha}</span>&nbsp;<span class="dash">—</span> ваговий коефіцієнт</span><span class="sep">·</span><span class="lg"><span class="tex-i">\Theta_{j}</span>&nbsp;<span class="dash">—</span> множина кандидатів</span></p>
+      <div class="eq-main" style="left:32px;bottom:56px"><span class="wbar" data-tgt="dAl" data-at="b"><span class="wa"><span class="tex-i">\htmlClass{rg rg-D}{\alpha}</span></span><span class="wb"><span class="tex-i">1 - \alpha</span></span></span><span class="gap"></span><span class="tex">\htmlClass{c-D}{\Psi_{j}}(\htmlClass{c-D}{\theta}) = \htmlClass{eqk rg rg-D to-dAl}{\alpha}\htmlClass{eqk eqf to-dH}{\widetilde{H}_{j}(\htmlClass{c-D}{\theta})} + (1 - \htmlClass{rg rg-D}{\alpha})\htmlClass{eqk c-human to-dP}{\widetilde{p}_{j}(\htmlClass{c-D}{\theta})},\quad \htmlClass{eqk c-D to-dThr ak-2 dl-8}{\theta_{j}^{*}} = \operatorname*{arg\,min}_{\htmlClass{c-D}{\theta} \in \htmlClass{eqk to-dCand}{\Theta_{j}}}\htmlClass{c-D}{\Psi_{j}}(\htmlClass{c-D}{\theta})</span></div>
+      <span class="eq-no">(6)</span>
+    </div>
+
+    <div class="eq-E role-D e7" data-on="3" data-off="4">
+      <p class="eq-lab">символьна сигнатура</p>
+      <div class="eq-main" style="left:1150px;bottom:104px"><span class="tex-i">\htmlClass{eqk c-D to-dS}{s(x)} = (q_{j}(\htmlClass{eqk c-T}{\widehat{b}_{j}(x)}))_{j \in \htmlClass{eqk}{S}},</span></div>
+      <div class="eq-main" style="left:100px"><span class="tex-i">q_{j}(z) = \htmlClass{eqk c-D}{v}</span><span class="zw">якщо</span><span class="tex-i">\htmlClass{eqk c-D to-dTv}{\theta_{j,v}} &lt; \htmlClass{eqk c-T to-dB}{z} \leq\htmlClass{eqk c-D to-dTv1}{\theta_{j,v + 1}}</span></div>
+      <span class="eq-no">(7)</span>
+    </div>
+
+    <div class="eq-li role-D strip" data-on="3"><span class="eq-lil">WEDD</span><span class="eq-lie"><span class="tex-i">\htmlClass{c-D}{\Psi_{j}}(\htmlClass{c-D}{\theta}) = \htmlClass{rg rg-D}{\alpha}\htmlClass{eqf}{\widetilde{H}_{j}(\htmlClass{c-D}{\theta})} + (1 - \htmlClass{rg rg-D}{\alpha})\htmlClass{c-human}{\widetilde{p}_{j}(\htmlClass{c-D}{\theta})},\quad \htmlClass{c-D}{\theta_{j}^{*}} = \operatorname*{arg\,min}_{\htmlClass{c-D}{\theta} \in \Theta_{j}}\htmlClass{c-D}{\Psi_{j}}(\htmlClass{c-D}{\theta})</span></span><span class="eq-no">(6)</span></div>
+
+    <div class="eq-S" data-on="1"><span class="schematic-tag">схема</span>
+      <div class="eq-g" data-on="1" data-off="4">
+        <svg width="1770" height="440" viewBox="0 0 1770 440" aria-hidden="true">
+          <rect class="ivl fd" data-on="3" style="--t:1.3s" x="389" y="30" width="353" height="232"/>
+          <g class="fd" style="--t:1s">
+            <path class="dens-a" d="M60 258C120 256 160 92 230 92C300 92 330 234 389 236C450 238 500 52 565 52C630 52 690 228 742 230C800 232 830 112 890 112C950 112 990 236 1036 240C1070 243 1100 256 1130 258L1130 262L60 262Z"/>
+            <circle data-tgt="dP" cx="890" cy="112" r="1" fill="none"/>
+            <path class="dens" d="M60 258C120 256 160 92 230 92C300 92 330 234 389 236C450 238 500 52 565 52C630 52 690 228 742 230C800 232 830 112 890 112C950 112 990 236 1036 240C1070 243 1100 256 1130 258"/>
+          </g>
+          <g class="fd" style="--t:1.1s"><path class="ln-i" d="M62 262H1132"/><path class="hd-i" d="M1130 254L1146 262L1130 270Z"/>
+            <path class="cand" d="M95 254v16M154 254v16M213 254v16M271 254v16M330 254v16M389 254v16M448 254v16M507 254v16M565 254v16M624 254v16M683 254v16M742 254v16M801 254v16M859 254v16M918 254v16M977 254v16M1036 254v16M1095 254v16"/></g>
+          <g class="fd" style="--t:1.2s"><g data-tgt="dH">
+            <circle class="mk-f" cx="160" cy="330" r="9"/><circle class="mk-f" cx="185" cy="330" r="9"/><circle class="mk-f" cx="210" cy="330" r="9"/><circle class="mk-o" cx="232" cy="330" r="9"/><circle class="mk-f" cx="255" cy="330" r="9"/><circle class="mk-f" cx="280" cy="330" r="9"/><circle class="mk-f" cx="305" cy="330" r="9"/>
+            <circle class="mk-o" cx="490" cy="330" r="9"/><circle class="mk-o" cx="515" cy="330" r="9"/><circle class="mk-f" cx="540" cy="330" r="9"/><circle class="mk-o" cx="562" cy="330" r="9"/><circle class="mk-o" cx="585" cy="330" r="9"/><circle class="mk-o" cx="610" cy="330" r="9"/><circle class="mk-o" cx="635" cy="330" r="9"/>
+            <circle class="mk-f" cx="810" cy="330" r="9"/><circle class="mk-f" cx="835" cy="330" r="9"/><circle class="mk-f" cx="860" cy="330" r="9"/><circle class="mk-f" cx="882" cy="330" r="9"/><circle class="mk-o" cx="905" cy="330" r="9"/><circle class="mk-f" cx="930" cy="330" r="9"/><circle class="mk-f" cx="955" cy="330" r="9"/>
+            <circle class="mk-o" cx="1060" cy="330" r="9"/><circle class="mk-o" cx="1084" cy="330" r="9"/><circle class="mk-o" cx="1108" cy="330" r="9"/>
+          </g></g>
+          <path class="thr gy" data-on="2" data-tgt="dThr" style="--t:.35s" d="M1036 30V272"/>
+          <path class="thr gy" data-on="2" data-tgt="dTv" style="--t:.95s" d="M389 30V272"/>
+          <path class="thr gy tg-dTv1" data-on="2" style="--t:1.55s" d="M742 30V272"/>
+          <g class="ddrop" data-on="3"><circle class="ddot" data-tgt="dB" cx="600" cy="262" r="13"/></g>
+        </svg>
+        <span class="lb r" style="left:54px;top:262px"><span class="fd" style="--t:1.1s"><span class="tex-i">-\infty</span></span></span>
+        <span class="lb l" style="left:1156px;top:262px"><span class="fd" style="--t:1.1s"><span class="tex-i">+\infty</span></span></span>
+        <span class="lb" style="left:1178px;top:222px"><span class="fd" style="--t:1.1s"><span class="tex-i">\htmlClass{c-T}{\widehat{b}_{j}}</span></span></span>
+        <span class="lb" style="left:1095px;top:294px"><span class="fd" style="--t:1.15s" data-tgt="dCand"><span class="tex-i">\Theta_{j}</span></span></span>
+        <span class="lb l" style="left:60px;top:374px"><span class="cap fd" data-on="2" style="--t:1.9s">доданок щільності штрафує пороги в областях високої щільності</span></span>
+        <span class="lb l" style="left:60px;top:408px"><span class="cap fd" data-on="2" style="--t:2.05s">критерій застосовують рекурсивно до утворених підінтервалів</span></span>
+        <span class="lb" style="left:389px;top:294px"><span class="fd" data-on="3" style="--t:1.05s"><span class="tex-i">\htmlClass{c-D}{\theta_{j,v}}</span></span></span>
+        <span class="lb" style="left:742px;top:294px"><span class="fd" data-on="3" style="--t:1.1s"><span class="tex-i">\htmlClass{c-D}{\theta_{j,v+1}}</span></span></span>
+        <span class="lb l ddrop" data-on="3" style="left:620px;top:236px"><span><span class="tex-i">\htmlClass{c-T}{\widehat{b}_{j}(x)}</span></span></span>
+        <span class="lb vlab" style="left:565px;top:294px"><span class="pp" data-on="3" style="--t:1.45s" data-tgt="dV" data-at="l"><span class="tex-i">\htmlClass{c-D}{v}</span></span></span>
+        <span class="lb l" style="left:1220px;top:140px"><span class="fd" data-on="3" style="--t:1s"><span class="tup">
+          <span class="tl" data-tgt="dS"><span class="tex-i">\htmlClass{c-D}{s(x)} = \Big(</span></span>
+          <span class="tslot"><span class="tbox"><span class="fd s1v" data-on="3" style="--t:2.25s"><span class="tex-i">v</span></span></span><span class="tcap"><span class="tex-i">s_{j}(x)</span></span></span><span class="tsep">,</span>
+          <span class="tslot"><span class="tbox"><span class="pp" data-on="4" style="--t:.3s"><span class="tex-i">v'</span></span></span><span class="tcap"><span class="tex-i">s_{j'}(x)</span></span></span><span class="tsep">,</span>
+          <span class="tslot"><span class="tbox"><span class="pp" data-on="4" style="--t:.6s"><span class="tex-i">v''</span></span></span><span class="tcap"><span class="tex-i">s_{j''}(x)</span></span></span><span class="tsep end"><span class="tex-i">,\ \ldots\Big)</span></span>
+        </span></span></span>
+        <span class="lb l" style="left:1220px;top:336px"><span class="fd sigl" data-on="4" style="--t:.95s">символьна сигнатура об’єкта<br><span class="tex-i">\htmlClass{c-D}{s(x)} = \htmlClass{c-D}{D}(\htmlClass{c-T}{\widehat{b}(x)})</span></span></span>
+        <span class="fly"><span class="tex-i">v</span></span>
+      </div>
+    </div>
+
+    <svg class="eq-arr" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  </div>
+  <p class="src">рівняння (6)–(7), п. 2.5.3 статті</p>
+</section>
+
+<section id="s06" class="eqs" data-crumb="operator" data-topic="Компонент правил $R$">
+  <h2>Консеквент правила&nbsp;<span class="dash">—</span> рішення моделі</h2>
+  <div class="eq-root">
+    <span class="fragment eq-k" data-fragment-index="1"></span><span class="fragment eq-k" data-fragment-index="2"></span><span class="fragment eq-k" data-fragment-index="3"></span>
+
+    <div class="eq-E two role-R" data-on="1" data-off="1" style="--shr:translate(3px,322px) scale(.48)">
+      <p class="eq-lab">продукційне правило</p>
+      <p class="eq-leg col" style="width:740px"><span class="lg"><span class="tex-i">\htmlClass{rg rg-R}{K_{r}}</span>&nbsp;<span class="dash">—</span> ознаки умов правила</span><span class="lg"><span class="tex-i">\htmlClass{c-R}{v_{r,j}}</span>&nbsp;<span class="dash">—</span> номери інтервалів</span><span class="lg"><span class="tex-i">d_{model}(x)</span>&nbsp;<span class="dash">—</span> рішення моделі, а не еталонна мітка</span></p>
+      <div class="eq-main" style="left:790px"><span class="tex-i">r\colon</span><span class="ob"><span class="obr"></span><span class="obl">антецедент</span><span class="tex-i">\displaystyle\bigwedge_{j \in \htmlClass{eqk rg rg-R to-rK at-t10}{K_{r}}}\left\lbrack \htmlClass{eqk c-D to-rS}{s_{j}(x)} = \htmlClass{eqk c-R to-rV}{v_{r,j}} \right\rbrack</span></span><span class="tex-i">\Rightarrow</span><span class="ob"><span class="obr"></span><span class="obl">консеквент</span><span class="tex-i">\htmlClass{eqk to-rDm ac-ink}{d_{model}}(x) = \htmlClass{eqk c-lab to-rY}{y_{r}}</span></span></div>
+      <span class="eq-no">(8)</span>
+    </div>
+
+    <div class="eq-E two role-R" data-on="2" data-off="2" style="--shr:translate(3px,408px) scale(.48)">
+      <p class="eq-lab">критерій допуску</p>
+      <p class="eq-leg col"><span class="lg"><span class="tex-i">\htmlClass{rg rg-R}{Supp(r)}</span>&nbsp;<span class="dash">—</span> підтримка</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-R}{Conf(r)}</span>&nbsp;<span class="dash">—</span> достовірність</span><span class="lg">протокол обирає один варіант</span></p>
+      <div class="eq-main f44" style="left:498px"><span class="zw">(а)</span><span class="tex-i">\htmlClass{rg rg-R}{Conf(r)} \geq \htmlClass{eqk rg rg-R to-rA}{\tau},\ \ \htmlClass{rg rg-R}{Supp(r)} \geq \htmlClass{eqk rg rg-R to-rA}{\sigma_{\min}}</span><span class="gap"></span><span class="zw">(б)</span><span class="tex-i">|U_{r}\backslash X_{\htmlClass{c-lab}{y_{r}}}| \leq \htmlClass{eqk rg rg-R to-rB}{\beta}\,|U_{r}|</span></div>
+      <span class="eq-no">(9)</span>
+    </div>
+
+    <div class="eq-E two role-R" data-on="3" data-off="3">
+      <p class="eq-lab">точний збіг</p>
+      <p class="eq-leg col"><span class="lg"><span class="tex-i">\htmlClass{c-R}{\mathcal{R}_{=}(x)}</span>&nbsp;<span class="dash">—</span> допущені правила, антецедент яких виконується на <span class="tex-i">\htmlClass{c-D}{s(x)}</span></span><span class="lg"><span class="tex-i">\htmlClass{c-lab}{\forall j \in K_{r}}</span>&nbsp;<span class="dash">—</span> виконано всі умови</span></p>
+      <div class="eq-main" style="left:720px"><span class="tex">\htmlClass{eqk c-R to-rReq at-tl}{\mathcal{R}_{=}(x)} = \{ r \in \htmlClass{eqk c-R to-rBase}{\mathcal{R}} : \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R}{v_{r,j}}\ \htmlClass{eqk c-lab to-rAll}{\forall j \in K_{r}}\}</span></div>
+    </div>
+
+    <div class="eq-step role-R" data-on="1" data-off="1" style="top:494px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>продукційне правило</span><span class="eq-no">(8)</span><span class="eq-lie"><span class="tex-i">r\colon \bigwedge_{j \in \htmlClass{rg rg-R}{K_{r}}}\lbrack \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R}{v_{r,j}} \rbrack \Rightarrow d_{model}(x) = \htmlClass{c-lab}{y_{r}}</span></span><span class="eq-no">(8)</span></div>
+    <div class="eq-step role-R" data-on="2" data-off="2" style="top:580px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>критерій допуску</span><span class="eq-no">(9)</span><span class="eq-lie"><span class="zw">(а)</span><span class="tex-i">\htmlClass{rg rg-R}{Conf(r)} \geq \htmlClass{rg rg-R}{\tau},\ \htmlClass{rg rg-R}{Supp(r)} \geq \htmlClass{rg rg-R}{\sigma_{\min}}</span><span class="zw">(б)</span><span class="tex-i">|U_{r}\backslash X_{\htmlClass{c-lab}{y_{r}}}| \leq \htmlClass{rg rg-R}{\beta}\,|U_{r}|</span></span></div>
+    <div class="eq-step role-R" data-on="3" data-off="3" style="top:666px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>точний збіг</span></div>
+
+    <div class="eq-S" data-on="1"><span class="schematic-tag">схема</span>
+
+      <div class="eq-g" data-on="1" data-off="1">
+        <div class="rcd pp" style="--t:1s;left:30px;top:80px;width:830px;height:132px">
+          <span class="rn"><span class="tex-i">r</span></span>
+          <span class="cnd" data-tgt="rK" style="left:62px;top:44px;width:520px;height:74px"></span>
+          <span class="cel" style="left:74px;top:52px;width:222px"><span class="tex-i">\left\lbrack \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R tg-rV}{v_{r,j}} \right\rbrack</span></span>
+          <span class="cop" style="left:298px;top:52px;width:44px"><span class="tex-i">\wedge</span></span>
+          <span class="cel" style="left:344px;top:52px;width:228px"><span class="tex-i">\left\lbrack \htmlClass{c-D}{s_{j'}(x)} = \htmlClass{c-R}{v_{r,j'}} \right\rbrack</span></span>
+          <span class="cop" style="left:590px;top:52px;width:56px"><span class="tex-i">\Rightarrow</span></span>
+          <span class="ycel" data-tgt="rY" data-at="r" data-via="1836,590" style="left:664px;top:52px;width:120px"><span class="tex-i">\htmlClass{c-lab}{y_{r}}</span></span>
+          <span class="ylab" data-tgt="rDm" data-at="l" style="left:584px;top:-42px;width:200px;text-align:right">рішення моделі</span>
+        </div>
+        <span class="lb r" style="left:150px;top:276px"><span class="fd" style="--t:1.25s" data-tgt="rS" data-at="l" data-via="948,640"><span class="tex-i">\htmlClass{c-D}{s(x)}\colon</span></span></span>
+        <div class="sslot fd" style="--t:1.3s;left:164px;top:248px;width:116px"><span class="tex-i">\htmlClass{c-D}{s_{j}(x)}</span></div>
+        <div class="sslot fd" style="--t:1.4s;left:430px;top:248px;width:120px"><span class="tex-i">\htmlClass{c-D}{s_{j'}(x)}</span></div>
+        <span class="lb l" style="left:572px;top:276px"><span class="fd" style="--t:1.45s"><span class="tex-i">\ldots</span></span></span>
+      </div>
+
+      <div class="eq-g" data-on="2" data-off="2">
+        <svg width="885" height="444" viewBox="0 0 885 444" aria-hidden="true">
+          <g class="fd" style="--t:.8s"><path class="ln-i" d="M292 205H380"/><path class="hd-i" d="M378 198L390 205L378 212Z"/><path class="ln-i" d="M502 205H586"/><path class="hd-i" d="M584 198L596 205L584 212Z"/></g>
+        </svg>
+        <div class="sbox fd" style="--t:.7s;left:20px;top:100px;width:270px;height:210px">вибірка синтезу<br>правил</div>
+        <div class="sbox fd" style="--t:.75s;left:600px;top:100px;width:270px;height:210px">база допущених<br>правил <span class="tex-i">\htmlClass{c-R}{\mathcal{R}}</span></div>
+        <span class="post fd" style="--t:.8s;left:392px;top:100px;height:210px"></span><span class="post fd" style="--t:.8s;left:488px;top:100px;height:210px"></span>
+        <span class="lb" style="left:400px;top:30px"><span class="pp" style="--t:.9s" data-tgt="rA" data-lane="479"><span class="kpill pR">(а)</span></span></span>
+        <span class="lb" style="left:494px;top:30px"><span class="pp" style="--t:.95s" data-tgt="rB"><span class="kpill pR">(б)</span></span></span>
+        <span class="lb" style="left:446px;top:70px"><span class="fd" style="--t:.85s">критерій допуску (9)</span></span>
+        <span class="lb" style="left:446px;top:336px"><span class="fd cap" style="--t:.9s">на вибірці допуску</span></span>
+        <span class="tcard ghost fd" style="--t:.8s;--o:.3;left:50px;top:236px"><span class="fg"><span class="tex-i">r</span></span></span>
+        <span class="tcard ghost fd" style="--t:.8s;--o:.3;left:122px;top:236px"><span class="fg"><span class="tex-i">r'</span></span></span>
+        <span class="tcard ghost fd" style="--t:.8s;--o:.3;left:194px;top:236px"><span class="fg"><span class="tex-i">r''</span></span></span>
+        <span class="tcard adm fd" data-sx="50" data-sy="236" style="--t:.8s;left:646px;top:236px"><span class="fg"><span class="tex-i">r</span></span><span class="fr"><span class="tex-i">r</span></span></span>
+        <span class="tcard rej fd" data-sx="122" data-sy="236" style="--t:.8s;--o:.55;left:413px;top:366px"><span class="fg"><span class="tex-i">r'</span></span><span class="fr"><span class="tex-i">r'</span></span></span>
+        <span class="tcard adm fd" data-sx="194" data-sy="236" style="--t:.8s;left:758px;top:236px"><span class="fg"><span class="tex-i">r''</span></span><span class="fr"><span class="tex-i">r''</span></span></span>
+      </div>
+
+      <div class="eq-g" data-on="3" data-off="3">
+        <div class="sbox fd" data-tgt="rBase" style="--t:.8s;left:20px;top:74px;width:220px;height:250px">база допущених<br>правил <span class="tex-i">\htmlClass{c-R}{\mathcal{R}}</span></div>
+        <span class="tcard adm fd" style="--t:.85s;left:46px;top:240px"><span class="fg"><span class="tex-i">r</span></span><span class="fr"><span class="tex-i">r</span></span></span>
+        <span class="tcard adm fd" style="--t:.85s;left:128px;top:240px"><span class="fg"><span class="tex-i">r''</span></span><span class="fr"><span class="tex-i">r''</span></span></span>
+        <div class="rcd fd mcard" data-tgt="rReq" style="--t:.9s;left:262px;top:74px;width:608px;height:112px">
+          <span class="rn"><span class="tex-i">r</span></span>
+          <span class="cel" style="left:50px;top:34px;width:204px"><span class="tex-i">\left\lbrack \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R}{v_{r,j}} \right\rbrack</span></span>
+          <span class="cop" style="left:254px;top:34px;width:34px"><span class="tex-i">\wedge</span></span>
+          <span class="cel" style="left:288px;top:34px;width:210px"><span class="tex-i">\left\lbrack \htmlClass{c-D}{s_{j'}(x)} = \htmlClass{c-R}{v_{r,j'}} \right\rbrack</span></span>
+          <span class="cop" style="left:498px;top:34px;width:40px"><span class="tex-i">\Rightarrow</span></span>
+          <span class="ycel" style="left:538px;top:34px;width:58px"><span class="tex-i">\htmlClass{c-lab}{y_{r}}</span><span class="yfill fd" style="--t:2.05s"><span class="tex-i">y_{r}</span></span></span>
+          <span class="ckb pp" style="--t:1.55s;left:226px;top:14px"><i class="ic" data-icon="check"></i></span>
+          <span class="ckb pp" data-tgt="rAll" style="--t:1.85s;left:470px;top:14px"><i class="ic" data-icon="check"></i></span>
+        </div>
+        <span class="lb l" style="left:312px;top:240px"><span class="sx stup" style="--t:1.05s"><span class="tex-i">\htmlClass{c-D}{s(x)} = (v,\ v',\ \ldots)</span></span></span>
+        <span class="lb l" style="left:312px;top:320px"><span class="fd" style="--t:2.2s"><span class="xm"><i class="ic" data-icon="check"></i>точний збіг</span></span></span>
+      </div>
+    </div>
+
+    <svg class="eq-arr" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  </div>
+  <p class="src">рівняння (8), (9), п. 2.5.4–2.5.5 статті</p>
+</section>
+
+<section id="s07" class="f7" data-crumb="operator" data-topic="Порядок перевірок і коди причин">
+  <h2>Перша виконана умова дає значення <span class="tex-i">\htmlClass{c-band}{\Phi(x)}</span></h2>
+  <span class="schematic-tag f7-chip">схема</span>
+  <div class="f7-stage" data-f7='{"st":{"S_out":[257,296],"Q1_in":[307.0,296],"Q1_c":[472,296],"Q1_out":[637.0,296],"Q2_in":[705.0,296],"Q2_c":[870,296],"Q2_out":[1035.0,296],"Q3_in":[1087.0,296],"Q3_c":[1252,296],"Q3_out":[1417.0,296],"Q4_in":[1469.0,296],"Q4_c":[1634,296],"Q4_out":[1799.0,296],"K1":[1822,296],"K2":[1822,496],"SIG":[800,496],"K3":[498,496],"Q5_in":[498,565.0],"Q5_c":[498,640],"Q5_r":[663.0,640],"Q6_in":[723.0,640],"Q6_c":[888,640],"Q6_out":[1053.0,640],"OUT_dock":[1131.0,640],"Q5_b":[498,715.0],"Q7_in":[498,753.0],"Q7_c":[498,828],"Q7_r":[663.0,828],"C6_in":[723.0,828],"C6_out":[963.0,828],"EXP_dock":[1005.0,828],"Q4_b":[1634,371.0],"C4_dock":[1634,390.0]},"views":{"V1":[75,180,700,468,1.8],"V2":[685,180,1845,468,1.45],"V3":[75,440,1105,760,1.6],"V4":[650,524,1845,922,1.45],"V5":[72,524,1395,922,1.34]}}' role="img" aria-label="Порядок перевірок оператора інтерпретації і сім кодів причин (рис. 1 статті)">
+  <div class="f7-cam">
+   <div class="f7-lvl" data-lvl="f1" style="left:70px;top:175px;width:591px;height:299px">
+    <div class="f7-g lo" data-g="f1" data-fx="none" style="left:1px;top:1px;width:588px;height:296px"><svg class="f7-s" width="588" height="296" viewBox="71 176 588 296" aria-hidden="true"><rect class="fr" x="75" y="180" width="580" height="288" rx="14"/></svg><div class="f7-t fl" style="left:22px;top:10px;width:300px;height:34px"><span class="ln">Рівень об’єкта</span></div></div>
+    <div class="f7-g " data-g="e1" data-fx="gx" style="left:175px;top:109px;width:73px;height:24px"><svg class="f7-s" width="73" height="24" viewBox="245 284 73 24" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M257,296 L292.5,296"/><path class="hd" d="M305.5,296 L289.5,303.5 L289.5,288.5 Z"/></svg><svg class="f7-s f7-lit" width="73" height="24" viewBox="245 284 73 24" aria-hidden="true"><path class="ln-l" d="M257,296 L290.5,296"/><path class="hd-l" d="M305.5,296 L286.5,306 L286.5,286 Z"/></svg></div>
+    <div class="f7-g " data-g="e2" data-fx="gy" style="left:390px;top:184px;width:95px;height:52px"><svg class="f7-s" width="95" height="52" viewBox="460 359 95 52" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M472,371 L472,385.75"/><path class="hd" d="M472,398.75 L464.5,382.75 L479.5,382.75 Z"/></svg><svg class="f7-s f7-lit" width="95" height="52" viewBox="460 359 95 52" aria-hidden="true"><path class="ln-l" d="M472,371 L472,383.75"/><path class="hd-l" d="M472,398.75 L462,379.75 L482,379.75 Z"/></svg><div class="f7-t el " style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div><div class="f7-t el f7-lit" style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div></div>
+    <div class="f7-g " data-g="s" data-fx="pop" style="left:22px;top:84px;width:170px;height:74px;transform-origin:50% 50%"><svg class="f7-s" width="170" height="74" viewBox="92 259 170 74" aria-hidden="true"><rect class="st" x="97" y="264" width="160" height="64" rx="32"/></svg><svg class="f7-s f7-lit" width="170" height="74" viewBox="92 259 170 74" aria-hidden="true"><rect class="st-l" x="97" y="264" width="160" height="64" rx="32"/></svg><div class="f7-t sx" style="left:5px;top:5px;width:160px;height:64px"><span class="ln">Об’єкт <span class="tex-i">x</span></span></div></div>
+    <div class="f7-g lo" data-g="q1" data-fx="pop" style="left:230px;top:39px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="300 214 344 164" aria-hidden="true"><polygon class="dia" points="472,221 637,296 472,371 307,296"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="300 214 344 164" aria-hidden="true"><polygon class="dia-l" points="472,221 637,296 472,371 307,296"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln"><span class="tex-i">a(x),\ \hat{b}(x)</span></span><span class="ln">скінченні?</span></div></div>
+    <div class="f7-g lo" data-g="c1" data-fx="pop" style="left:269px;top:212px;width:266px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="266" height="80" viewBox="339 387 266 80" aria-hidden="true"><rect class="cb" x="352" y="400" width="240" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="266" height="80" viewBox="339 387 266 80" aria-hidden="true"><rect class="ring" x="344" y="392" width="256" height="70" rx="20"/><rect class="cb-l" x="352" y="400" width="240" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:240px;height:54px"><span class="ln">INPUT_NONFINITE</span></div></div>
+   </div>
+   <div class="f7-lvl" data-lvl="f2" style="left:624px;top:175px;width:1227px;height:299px">
+    <div class="f7-g lm" data-g="f2" data-fx="none" style="left:57px;top:1px;width:1168px;height:296px"><svg class="f7-s" width="1168" height="296" viewBox="681 176 1168 296" aria-hidden="true"><rect class="fr" x="685" y="180" width="1160" height="288" rx="14"/></svg><div class="f7-t fl" style="left:22px;top:10px;width:300px;height:34px"><span class="ln">Рівень моделі</span></div></div>
+    <div class="f7-g " data-g="e3" data-fx="gx" style="left:1px;top:62px;width:91px;height:71px"><svg class="f7-s" width="91" height="71" viewBox="625 237 91 71" aria-hidden="true" style="transform-origin:12px 59px"><path class="ln" d="M637,296 L690.5,296"/><path class="hd" d="M703.5,296 L687.5,303.5 L687.5,288.5 Z"/></svg><svg class="f7-s f7-lit" width="91" height="71" viewBox="625 237 91 71" aria-hidden="true"><path class="ln-l" d="M637,296 L688.5,296"/><path class="hd-l" d="M703.5,296 L684.5,306 L684.5,286 Z"/></svg><div class="f7-t el bgp" style="left:15px;top:1px;width:62px;height:32px"><span class="ln">так</span></div><div class="f7-t el f7-lit" style="left:15px;top:1px;width:62px;height:32px"><span class="ln">так</span></div></div>
+    <div class="f7-g " data-g="e4" data-fx="gy" style="left:234px;top:184px;width:95px;height:52px"><svg class="f7-s" width="95" height="52" viewBox="858 359 95 52" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M870,371 L870,385.75"/><path class="hd" d="M870,398.75 L862.5,382.75 L877.5,382.75 Z"/></svg><svg class="f7-s f7-lit" width="95" height="52" viewBox="858 359 95 52" aria-hidden="true"><path class="ln-l" d="M870,371 L870,383.75"/><path class="hd-l" d="M870,398.75 L860,379.75 L880,379.75 Z"/></svg><div class="f7-t el " style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div><div class="f7-t el f7-lit" style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div></div>
+    <div class="f7-g " data-g="e6" data-fx="gy" style="left:616px;top:184px;width:95px;height:52px"><svg class="f7-s" width="95" height="52" viewBox="1240 359 95 52" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M1252,371 L1252,385.75"/><path class="hd" d="M1252,398.75 L1244.5,382.75 L1259.5,382.75 Z"/></svg><svg class="f7-s f7-lit" width="95" height="52" viewBox="1240 359 95 52" aria-hidden="true"><path class="ln-l" d="M1252,371 L1252,383.75"/><path class="hd-l" d="M1252,398.75 L1242,379.75 L1262,379.75 Z"/></svg><div class="f7-t el " style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div><div class="f7-t el f7-lit" style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div></div>
+    <div class="f7-g " data-g="e8" data-fx="gy" style="left:998px;top:184px;width:95px;height:52px"><svg class="f7-s" width="95" height="52" viewBox="1622 359 95 52" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M1634,371 L1634,385.75"/><path class="hd" d="M1634,398.75 L1626.5,382.75 L1641.5,382.75 Z"/></svg><svg class="f7-s f7-lit" width="95" height="52" viewBox="1622 359 95 52" aria-hidden="true"><path class="ln-l" d="M1634,371 L1634,383.75"/><path class="hd-l" d="M1634,398.75 L1624,379.75 L1644,379.75 Z"/></svg><div class="f7-t el " style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div><div class="f7-t el f7-lit" style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div></div>
+    <div class="f7-g " data-g="e5" data-fx="gx" style="left:399px;top:62px;width:75px;height:71px"><svg class="f7-s" width="75" height="71" viewBox="1023 237 75 71" aria-hidden="true" style="transform-origin:12px 59px"><path class="ln" d="M1035,296 L1072.5,296"/><path class="hd" d="M1085.5,296 L1069.5,303.5 L1069.5,288.5 Z"/></svg><svg class="f7-s f7-lit" width="75" height="71" viewBox="1023 237 75 71" aria-hidden="true"><path class="ln-l" d="M1035,296 L1070.5,296"/><path class="hd-l" d="M1085.5,296 L1066.5,306 L1066.5,286 Z"/></svg><div class="f7-t el " style="left:7px;top:1px;width:62px;height:32px"><span class="ln">так</span></div><div class="f7-t el f7-lit" style="left:7px;top:1px;width:62px;height:32px"><span class="ln">так</span></div></div>
+    <div class="f7-g " data-g="e7" data-fx="gx" style="left:781px;top:62px;width:75px;height:71px"><svg class="f7-s" width="75" height="71" viewBox="1405 237 75 71" aria-hidden="true" style="transform-origin:12px 59px"><path class="ln" d="M1417,296 L1454.5,296"/><path class="hd" d="M1467.5,296 L1451.5,303.5 L1451.5,288.5 Z"/></svg><svg class="f7-s f7-lit" width="75" height="71" viewBox="1405 237 75 71" aria-hidden="true"><path class="ln-l" d="M1417,296 L1452.5,296"/><path class="hd-l" d="M1467.5,296 L1448.5,306 L1448.5,286 Z"/></svg><div class="f7-t el " style="left:7px;top:1px;width:62px;height:32px"><span class="ln">так</span></div><div class="f7-t el f7-lit" style="left:7px;top:1px;width:62px;height:32px"><span class="ln">так</span></div></div>
+    <div class="f7-g lm" data-g="q2" data-fx="pop" style="left:74px;top:39px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="698 214 344 164" aria-hidden="true"><polygon class="dia" points="870,221 1035,296 870,371 705,296"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="698 214 344 164" aria-hidden="true"><polygon class="dia-l" points="870,221 1035,296 870,371 705,296"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">Перехід <span class="tex-i">\htmlClass{c-T}{T}</span> досяг</span><span class="ln">порогу якості?</span></div></div>
+    <div class="f7-g lm" data-g="c2" data-fx="pop" style="left:65px;top:212px;width:362px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="362" height="80" viewBox="689 387 362 80" aria-hidden="true"><rect class="cb" x="702" y="400" width="336" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="362" height="80" viewBox="689 387 362 80" aria-hidden="true"><rect class="ring" x="694" y="392" width="352" height="70" rx="20"/><rect class="cb-l" x="702" y="400" width="336" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:336px;height:54px"><span class="ln">TRANSITION_GATE_FAILED</span></div></div>
+    <div class="f7-g lm" data-g="q3" data-fx="pop" style="left:456px;top:39px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="1080 214 344 164" aria-hidden="true"><polygon class="dia" points="1252,221 1417,296 1252,371 1087,296"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="1080 214 344 164" aria-hidden="true"><polygon class="dia-l" points="1252,221 1417,296 1252,371 1087,296"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">Є придатні</span><span class="ln">класи?</span></div></div>
+    <div class="f7-g lm" data-g="c3" data-fx="pop" style="left:488px;top:212px;width:280px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="280" height="80" viewBox="1112 387 280 80" aria-hidden="true"><rect class="cb" x="1125" y="400" width="254" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="280" height="80" viewBox="1112 387 280 80" aria-hidden="true"><rect class="ring" x="1117" y="392" width="270" height="70" rx="20"/><rect class="cb-l" x="1125" y="400" width="254" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:254px;height:54px"><span class="ln">CLASS_INELIGIBLE</span></div></div>
+    <div class="f7-g lm" data-g="q4" data-fx="pop" style="left:838px;top:39px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="1462 214 344 164" aria-hidden="true"><polygon class="dia" points="1634,221 1799,296 1634,371 1469,296"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="1462 214 344 164" aria-hidden="true"><polygon class="dia-l" points="1634,221 1799,296 1634,371 1469,296"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">База правил</span><span class="ln">непорожня?</span></div></div>
+    <div class="f7-g lm" data-g="c4" data-fx="pop" style="left:883px;top:212px;width:254px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="254" height="80" viewBox="1507 387 254 80" aria-hidden="true"><rect class="cb" x="1520" y="400" width="228" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="254" height="80" viewBox="1507 387 254 80" aria-hidden="true"><rect class="ring" x="1512" y="392" width="244" height="70" rx="20"/><rect class="cb-l" x="1520" y="400" width="228" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:228px;height:54px"><span class="ln">RULEBOOK_EMPTY</span></div></div>
+   </div>
+   <div class="f7-lvl" data-lvl="f3" style="left:70px;top:236px;width:1781px;height:692px">
+    <div class="f7-g lo" data-g="f3" data-fx="none" style="left:1px;top:284px;width:1778px;height:406px"><svg class="f7-s" width="1778" height="406" viewBox="71 520 1778 406" aria-hidden="true"><rect class="fr" x="75" y="524" width="1770" height="398" rx="14"/></svg><div class="f7-t fl" style="left:22px;top:10px;width:300px;height:34px"><span class="ln">Рівень об’єкта</span></div></div>
+    <div class="f7-g " data-g="e9" data-fx="fade" style="left:416px;top:1px;width:1352px;height:339px"><svg class="f7-s" width="1352" height="339" viewBox="486 237 1352 339" aria-hidden="true"><path class="ln" d="M1799,296 L1810,296 A12,12 0 0 1 1822,308 L1822,484 A12,12 0 0 1 1810,496 L510,496 A12,12 0 0 0 498,508 L498,550.5"/><path class="hd" d="M498,563.5 L490.5,547.5 L505.5,547.5 Z"/></svg><svg class="f7-s f7-lit" width="1352" height="339" viewBox="486 237 1352 339" aria-hidden="true"><path class="ln-l" d="M1799,296 L1810,296 A12,12 0 0 1 1822,308 L1822,484 A12,12 0 0 1 1810,496 L510,496 A12,12 0 0 0 498,508 L498,548.5"/><path class="hd-l" d="M498,563.5 L488,544.5 L508,544.5 Z"/></svg><div class="f7-t el " style="left:1289.5px;top:1px;width:62px;height:32px"><span class="ln">так</span></div><div class="f7-t el f7-lit" style="left:1289.5px;top:1px;width:62px;height:32px"><span class="ln">так</span></div></div>
+    <div class="f7-g " data-g="e10" data-fx="gx" style="left:581px;top:345px;width:83px;height:71px"><svg class="f7-s" width="83" height="71" viewBox="651 581 83 71" aria-hidden="true" style="transform-origin:12px 59px"><path class="ln" d="M663,640 L708.5,640"/><path class="hd" d="M721.5,640 L705.5,647.5 L705.5,632.5 Z"/></svg><svg class="f7-s f7-lit" width="83" height="71" viewBox="651 581 83 71" aria-hidden="true"><path class="ln-l" d="M663,640 L706.5,640"/><path class="hd-l" d="M721.5,640 L702.5,650 L702.5,630 Z"/></svg><div class="f7-t el " style="left:11px;top:1px;width:62px;height:32px"><span class="ln">так</span></div><div class="f7-t el f7-lit" style="left:11px;top:1px;width:62px;height:32px"><span class="ln">так</span></div></div>
+    <div class="f7-g " data-g="e11" data-fx="gy" style="left:416px;top:467px;width:95px;height:61px"><svg class="f7-s" width="95" height="61" viewBox="486 703 95 61" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M498,715 L498,738.5"/><path class="hd" d="M498,751.5 L490.5,735.5 L505.5,735.5 Z"/></svg><svg class="f7-s f7-lit" width="95" height="61" viewBox="486 703 95 61" aria-hidden="true"><path class="ln-l" d="M498,715 L498,736.5"/><path class="hd-l" d="M498,751.5 L488,732.5 L508,732.5 Z"/></svg><div class="f7-t el " style="left:46px;top:15px;width:48px;height:32px"><span class="ln">ні</span></div><div class="f7-t el f7-lit" style="left:46px;top:15px;width:48px;height:32px"><span class="ln">ні</span></div></div>
+    <div class="f7-g " data-g="e12" data-fx="gx" style="left:971px;top:345px;width:92px;height:71px"><svg class="f7-s" width="92" height="71" viewBox="1041 581 92 71" aria-hidden="true" style="transform-origin:12px 59px"><path class="ln" d="M1053,640 L1108,640"/><path class="hd" d="M1121,640 L1105,647.5 L1105,632.5 Z"/></svg><svg class="f7-s f7-lit" width="92" height="71" viewBox="1041 581 92 71" aria-hidden="true"><path class="ln-l" d="M1053,640 L1106,640"/><path class="hd-l" d="M1121,640 L1102,650 L1102,630 Z"/></svg><div class="f7-t el " style="left:10px;top:1px;width:62px;height:32px"><span class="ln">так</span></div><div class="f7-t el f7-lit" style="left:10px;top:1px;width:62px;height:32px"><span class="ln">так</span></div></div>
+    <div class="f7-g " data-g="e13" data-fx="fade" style="left:806px;top:467px;width:735px;height:109px"><svg class="f7-s" width="735" height="109" viewBox="876 703 735 109" aria-hidden="true"><path class="ln" d="M888,715 L888,737 A12,12 0 0 0 900,749 L1587,749 A12,12 0 0 1 1599,761 L1599,786.75"/><path class="hd" d="M1599,799.75 L1591.5,783.75 L1606.5,783.75 Z"/></svg><svg class="f7-s f7-lit" width="735" height="109" viewBox="876 703 735 109" aria-hidden="true"><path class="ln-l" d="M888,715 L888,737 A12,12 0 0 0 900,749 L1587,749 A12,12 0 0 1 1599,761 L1599,784.75"/><path class="hd-l" d="M1599,799.75 L1589,780.75 L1609,780.75 Z"/></svg><div class="f7-t el " style="left:26px;top:13px;width:48px;height:32px"><span class="ln">ні</span></div><div class="f7-t el f7-lit" style="left:26px;top:13px;width:48px;height:32px"><span class="ln">ні</span></div></div>
+    <div class="f7-g " data-g="e14" data-fx="gx" style="left:581px;top:533px;width:83px;height:71px"><svg class="f7-s" width="83" height="71" viewBox="651 769 83 71" aria-hidden="true" style="transform-origin:12px 59px"><path class="ln" d="M663,828 L708.75,828"/><path class="hd" d="M721.75,828 L705.75,835.5 L705.75,820.5 Z"/></svg><svg class="f7-s f7-lit" width="83" height="71" viewBox="651 769 83 71" aria-hidden="true"><path class="ln-l" d="M663,828 L706.75,828"/><path class="hd-l" d="M721.75,828 L702.75,838 L702.75,818 Z"/></svg><div class="f7-t el " style="left:11px;top:1px;width:62px;height:32px"><span class="ln">так</span></div><div class="f7-t el f7-lit" style="left:11px;top:1px;width:62px;height:32px"><span class="ln">так</span></div></div>
+    <div class="f7-g " data-g="e15" data-fx="gx" style="left:192px;top:533px;width:83px;height:71px"><svg class="f7-s" width="83" height="71" viewBox="262 769 83 71" aria-hidden="true" style="transform-origin:71px 59px"><path class="ln" d="M333,828 L287.25,828"/><path class="hd" d="M274.25,828 L290.25,820.5 L290.25,835.5 Z"/></svg><svg class="f7-s f7-lit" width="83" height="71" viewBox="262 769 83 71" aria-hidden="true"><path class="ln-l" d="M333,828 L289.25,828"/><path class="hd-l" d="M274.25,828 L293.25,818 L293.25,838 Z"/></svg><div class="f7-t el " style="left:17px;top:1px;width:48px;height:32px"><span class="ln">ні</span></div><div class="f7-t el f7-lit" style="left:17px;top:1px;width:48px;height:32px"><span class="ln">ні</span></div></div>
+    <div class="f7-g " data-g="e16" data-fx="gx" style="left:881px;top:580px;width:83px;height:24px"><svg class="f7-s" width="83" height="24" viewBox="951 816 83 24" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M963,828 L1008.5,828"/><path class="hd" d="M1021.5,828 L1005.5,835.5 L1005.5,820.5 Z"/></svg><svg class="f7-s f7-lit" width="83" height="24" viewBox="951 816 83 24" aria-hidden="true"><path class="ln-l" d="M963,828 L1006.5,828"/><path class="hd-l" d="M1021.5,828 L1002.5,838 L1002.5,818 Z"/></svg></div>
+    <div class="f7-g " data-g="e17" data-fx="gx" style="left:1242px;top:580px;width:83px;height:24px"><svg class="f7-s" width="83" height="24" viewBox="1312 816 83 24" aria-hidden="true" style="transform-origin:71px 12px"><path class="ln" d="M1383,828 L1337.5,828"/><path class="hd" d="M1324.5,828 L1340.5,820.5 L1340.5,835.5 Z"/></svg><svg class="f7-s f7-lit" width="83" height="24" viewBox="1312 816 83 24" aria-hidden="true"><path class="ln-l" d="M1383,828 L1339.5,828"/><path class="hd-l" d="M1324.5,828 L1343.5,818 L1343.5,838 Z"/></svg></div>
+    <div class="f7-g " data-g="e18" data-fx="fade" style="left:1311px;top:392px;width:74px;height:24px"><svg class="f7-s" width="74" height="24" viewBox="1381 628 74 24" aria-hidden="true"><path class="ln dsh" d="M1393,640 L1443,640"/></svg></div>
+    <div class="f7-g " data-g="sig" data-fx="pop" style="left:550px;top:236px;width:360px;height:48px;transform-origin:50% 50%"><svg class="f7-s" width="360" height="48" viewBox="620 472 360 48" aria-hidden="true"><rect class="sp" x="624" y="476" width="352" height="40" rx="20"/></svg><svg class="f7-s f7-lit" width="360" height="48" viewBox="620 472 360 48" aria-hidden="true"><rect class="sp-l" x="624" y="476" width="352" height="40" rx="20"/></svg><div class="f7-t sg" style="left:4px;top:4px;width:352px;height:40px"><span class="ln">сигнатура <span class="tex-i">s(x) = \htmlClass{c-D}{D}(\hat{b}(x))</span></span></div></div>
+    <div class="f7-g lo" data-g="q5" data-fx="pop" style="left:256px;top:322px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="326 558 344 164" aria-hidden="true"><polygon class="dia" points="498,565 663,640 498,715 333,640"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="326 558 344 164" aria-hidden="true"><polygon class="dia-l" points="498,565 663,640 498,715 333,640"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">Є точний</span><span class="ln">збіг?</span></div></div>
+    <div class="f7-g lo" data-g="q6" data-fx="pop" style="left:646px;top:322px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="716 558 344 164" aria-hidden="true"><polygon class="dia" points="888,565 1053,640 888,715 723,640"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="716 558 344 164" aria-hidden="true"><polygon class="dia-l" points="888,565 1053,640 888,715 723,640"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">Один</span><span class="ln">консеквент?</span></div></div>
+    <div class="f7-g lab" data-g="out" data-fx="pop" style="left:1040px;top:346px;width:296px;height:116px;transform-origin:50% 50%"><svg class="f7-s" width="296" height="116" viewBox="1110 582 296 116" aria-hidden="true"><rect class="ob" x="1123" y="595" width="270" height="90" rx="14"/></svg><svg class="f7-s f7-lit" width="296" height="116" viewBox="1110 582 296 116" aria-hidden="true"><rect class="ring" x="1115" y="587" width="286" height="106" rx="22"/><rect class="ob-l" x="1123" y="595" width="270" height="90" rx="14"/></svg><div class="f7-t ot" style="left:13px;top:13px;width:270px;height:90px"><span class="ln">Мітка класу</span><span class="ln">за правилом</span></div></div>
+    <div class="f7-g " data-g="note" data-fx="pop" style="left:1378px;top:363px;width:362px;height:82px;transform-origin:50% 50%"><div class="f7-t nt" style="left:1px;top:1px;width:360px;height:80px"><span class="ln">узгодженість з <span class="tex-i">d_{model}(x)</span></span><span class="ln">вимірюється</span></div></div>
+    <div class="f7-g lo" data-g="q7" data-fx="pop" style="left:256px;top:510px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="326 746 344 164" aria-hidden="true"><polygon class="dia" points="498,753 663,828 498,903 333,828"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="326 746 344 164" aria-hidden="true"><polygon class="dia-l" points="498,753 663,828 498,903 333,828"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">М’який збіг у</span><span class="ln">межах допуску?</span></div></div>
+    <div class="f7-g lo" data-g="c7" data-fx="pop" style="left:18px;top:552px;width:198px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="198" height="80" viewBox="88 788 198 80" aria-hidden="true"><rect class="cb" x="101" y="801" width="172" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="198" height="80" viewBox="88 788 198 80" aria-hidden="true"><rect class="ring" x="93" y="793" width="188" height="70" rx="20"/><rect class="cb-l" x="101" y="801" width="172" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:172px;height:54px"><span class="ln">MATCH_NONE</span></div></div>
+    <div class="f7-g lo" data-g="c6" data-fx="pop" style="left:640px;top:552px;width:266px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="266" height="80" viewBox="710 788 266 80" aria-hidden="true"><rect class="cb" x="723" y="801" width="240" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="266" height="80" viewBox="710 788 266 80" aria-hidden="true"><rect class="ring" x="715" y="793" width="256" height="70" rx="20"/><rect class="cb-l" x="723" y="801" width="240" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:240px;height:54px"><span class="ln">MATCH_SOFT_ONLY</span></div></div>
+    <div class="f7-g hum" data-g="exp" data-fx="pop" style="left:940px;top:534px;width:326px;height:116px;transform-origin:50% 50%"><svg class="f7-s" width="326" height="116" viewBox="1010 770 326 116" aria-hidden="true"><rect class="eb" x="1023" y="783" width="300" height="90" rx="14"/></svg><svg class="f7-s f7-lit" width="326" height="116" viewBox="1010 770 326 116" aria-hidden="true"><rect class="ring" x="1015" y="775" width="316" height="106" rx="22"/><rect class="eb-l" x="1023" y="783" width="300" height="90" rx="14"/></svg><div class="f7-t et" style="left:13px;top:13px;width:300px;height:90px"><span class="ln">Експертний перегляд</span><span class="ln">(«людина в контурі»)</span></div></div>
+    <div class="f7-g lo" data-g="c5" data-fx="pop" style="left:1300px;top:552px;width:458px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="458" height="80" viewBox="1370 788 458 80" aria-hidden="true"><rect class="cb" x="1383" y="801" width="432" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="458" height="80" viewBox="1370 788 458 80" aria-hidden="true"><rect class="ring" x="1375" y="793" width="448" height="70" rx="20"/><rect class="cb-l" x="1383" y="801" width="432" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:432px;height:54px"><span class="ln">MATCH_CONFLICTING_CONSEQUENTS</span></div></div>
+   </div>
+   <div class="f7-tok" data-tok="1"><span class="tex-i">x_1</span></div>
+   <div class="f7-tok" data-tok="2"><span class="tex-i">x_2</span></div>
+   <div class="f7-tok" data-tok="3"><span class="tex-i">x_3</span></div>
+   <span class="schematic-tag f7-run">інший аудит</span>
+  </div></div>
+  <p class="src">рис. 1, рівняння (10), табл. 1 статті</p>
+  <span class="fragment k-anchor" data-fragment-index="1"></span><span class="fragment k-anchor" data-fragment-index="2"></span><span class="fragment k-anchor" data-fragment-index="3"></span><span class="fragment k-anchor" data-fragment-index="4"></span><span class="fragment k-anchor" data-fragment-index="5"></span><span class="fragment k-anchor" data-fragment-index="6"></span><span class="fragment k-anchor" data-fragment-index="7"></span>
+</section>
+
+<section id="s08" data-crumb="studies" data-topic="Компоненти $\Phi$ в опублікованих дослідженнях">
+  <h2><span class="c-T"><span class="tex-i">T</span></span>, <span class="c-D"><span class="tex-i">D</span></span> і <span class="c-R"><span class="tex-i">R</span></span> поєднано лише в SEMTRA</h2>
+  <div class="content">
+    <div class="cd8-grid">
+      <div class="cd8-head">
+        <div class="cd8-h">Робота</div>
+        <div class="cd8-h cd8-hT"><span class="tex-i">T</span></div>
+        <div class="cd8-h cd8-hD"><span class="tex-i">D</span></div>
+        <div class="cd8-h cd8-hR"><span class="tex-i">R</span></div>
+        <div class="cd8-h">результат без правила</div>
+      </div>
+      <div class="cd8-row" style="--i:0">
+        <div class="cd8-c cd8-n"><b>Mathematics, 2024</b><span class="cd8-sqs"><span class="cd8-sq on role-T"><span class="tex-i">T</span><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span><span class="cd8-sq no"><span class="tex-i">D</span></span><span class="cd8-sq no"><span class="tex-i">R</span></span></span></div>
+        <div class="cd8-c cd8-ok role-T"><i class="ic" data-icon="check"></i><span>базова форма (2)</span></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i></div>
+      </div>
+      <div class="cd8-row" style="--i:1">
+        <div class="cd8-c cd8-n"><b>Frontiers in AI, 2024</b><span class="cd8-sqs"><span class="cd8-sq on role-T"><span class="tex-i">T</span><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span><span class="cd8-sq no"><span class="tex-i">D</span></span><span class="cd8-sq no"><span class="tex-i">R</span></span></span></div>
+        <div class="cd8-c cd8-ok role-T"><i class="ic" data-icon="check"></i><span>базова форма (2)</span></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i></div>
+      </div>
+      <div class="cd8-row" style="--i:2">
+        <div class="cd8-c cd8-n"><b>MAKE, 2026 (еквіваріантна)</b><span class="cd8-sqs"><span class="cd8-sq on role-T"><span class="tex-i">T</span><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span><span class="cd8-sq no"><span class="tex-i">D</span></span><span class="cd8-sq no"><span class="tex-i">R</span></span></span></div>
+        <div class="cd8-c cd8-ok role-T"><i class="ic" data-icon="check"></i><span>еквіваріантна (5)</span></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i></div>
+      </div>
+      <div class="cd8-row cd8-hit" style="--i:3">
+        <div class="cd8-c cd8-n"><b>SEMTRA, 2026</b><span class="cd8-sqs"><span class="cd8-sq on role-T"><span class="tex-i">T</span><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span><span class="cd8-sq on role-D"><span class="tex-i">D</span><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span><span class="cd8-sq on role-R"><span class="tex-i">R</span><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span></span></div>
+        <div class="cd8-c cd8-ok role-T"><i class="ic" data-icon="check"></i><span>(3), (4): гребенева регресія</span></div>
+        <div class="cd8-c cd8-ok role-D"><i class="ic" data-icon="check"></i><span>WEDD, гауссове ядро</span></div>
+        <div class="cd8-c cd8-ok role-R"><i class="ic" data-icon="check"></i><span>грубі множини Павлака</span></div>
+        <div class="cd8-c cd8-long"><span>м’який збіг у межах допуску дає мітку (за&nbsp;текстом статті)</span></div>
+      </div>
+      <div class="cd8-row" style="--i:4">
+        <div class="cd8-c cd8-n"><b>WEDD-RST, 2026</b><span class="cd8-sqs"><span class="cd8-sq no"><span class="tex-i">T</span></span><span class="cd8-sq on role-D"><span class="tex-i">D</span><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span><span class="cd8-sq on role-R"><span class="tex-i">R</span><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span></span></div>
+        <div class="cd8-c cd8-na"><i class="ic" data-icon="dash"></i><span>немає</span></div>
+        <div class="cd8-c cd8-ok role-D"><i class="ic" data-icon="check"></i><span>WEDD, гауссове ядро</span></div>
+        <div class="cd8-c cd8-ok role-R"><i class="ic" data-icon="check"></i><span>правила грубих множин</span></div>
+        <div class="cd8-c"><span>найближче правило; відмови немає</span></div>
+      </div>
+      <div class="cd8-row" style="--i:5">
+        <div class="cd8-c cd8-n"><b>CARDIA-X, 2026</b><span class="cd8-sqs"><span class="cd8-sq on role-T"><span class="tex-i">T</span><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span><span class="cd8-sq ring role-D"><span class="tex-i">D</span><i class="cd8-bd"><i class="ic" data-icon="circle"></i></i></span><span class="cd8-sq ring role-R"><span class="tex-i">R</span><i class="cd8-bd"><i class="ic" data-icon="circle"></i></i></span></span></div>
+        <div class="cd8-c cd8-ok role-T"><i class="ic" data-icon="check"></i><span>(3): типізована маскована гребенева регресія</span></div>
+        <div class="cd8-c cd8-sp role-D"><i class="ic" data-icon="circle"></i><span>WEDD; порогів не отримано</span></div>
+        <div class="cd8-c cd8-sp role-R"><i class="ic" data-icon="circle"></i><span>VPRS; критерій придатності класів</span></div>
+        <div class="cd8-c"><span>відмова з кодом причини</span></div>
+      </div>
+    </div>
+    <div class="band soft cd8-band fragment pop" data-fragment-index="1"><i class="ic" data-icon="flag"></i><p>Усі три компоненти <span class="c-T"><span class="tex-i">T</span></span>, <span class="c-D"><span class="tex-i">D</span></span> і <span class="c-R"><span class="tex-i">R</span></span> поєднано лише в SEMTRA, проте з&nbsp;іншою цільовою змінною правил і&nbsp;політикою виведення</p></div>
+    <p class="cd8-leg"><span class="cd8-lg"><i class="ic" data-icon="check"></i><span class="cd8-sq gen on mini"><i class="cd8-bd"><i class="ic" data-icon="check"></i></i></span>реалізовано</span><span class="cd8-lg"><i class="ic" data-icon="circle"></i><span class="cd8-sq gen ring mini"><i class="cd8-bd"><i class="ic" data-icon="circle"></i></i></span>специфіковано, в оцінюванні не отримано</span><span class="cd8-lg"><i class="ic" data-icon="dash"></i><span class="cd8-sq gen no mini"></span>немає</span></p>
+  </div>
+  <p class="src">табл. 2 статті</p>
+</section>
+
+<section id="s09" class="dgm fig2" data-inline-diagram data-crumb="architecture" data-topic="Архітектура інтелектуальної системи">
+  <h2>Компоненти розташовано в порядку потоку даних</h2>
+  <span class="schematic-tag f2-chip">схема</span>
+  <div class="dg-stage" data-w="1776" data-h="812"><div class="dg-camera">
+<svg viewBox="0 0 1776 812" role="img" aria-label="Компонентна архітектура інтелектуальної системи інтерпретації й аудиту рішень нейромережних моделей" data-f2='{"ports":[null,[94,330],[569.0,330],[1081.0,330],[1457.0,330],[1826,732],[1218.0,732],[610.0,732]],"paths":{"1":[[72,330],[94,330]],"2":[[94,330],[569.0,330]],"3":[[569.0,330],[1081.0,330]],"4":[[1081.0,330],[1457.0,330]],"5":[[1457.0,330],[1826,330],[1826,732]],"6":[[1826,732],[1218.0,732]],"7":[[1218.0,732],[610.0,732]]},"logx":[null,281.5,775.0,1219.0,1641.5,1568.0,960.0,352.0],"edge":[null,498,498,498,498,650,650,650],"logy":574.0,"slots":[118,164,210,256,302,348,394],"views":[0,1,1,2,2,3,3,4,0],"t0":[0,0.8,0,0.8,0,0.8,0,0.8,0]}'>
+<rect class="dg-cam" data-step="1" x="-16.64" y="-17.01" width="1089.28" height="498.03"/>
+<rect class="dg-cam" data-step="3" x="488.07" y="-62.55" width="1266.6" height="579.1"/>
+<rect class="dg-cam" data-step="5" x="496.57" y="344.98" width="1256.86" height="574.65"/>
+<rect class="dg-cam" data-step="7" x="10.62" y="344.06" width="1210.31" height="553.36"/>
+<rect class="dg-cam" data-step="8" x="71.04" y="32.48" width="1633.92" height="747.04"/>
+<g transform="translate(-72 -158)">
+<g class="f2-logbar"><path class="f2-drum" d="M84 544 H1768 A12 30 0 0 1 1768 604 H84 A12 30 0 0 1 84 544 Z"/><path class="f2-drum-face" d="M1768 544 A12 30 0 0 0 1768 604"/><text x="853" y="585" class="f2-l"><tspan class="f2-k">Журнал аудиту:</tspan> записи всіх компонентів</text></g>
+<g class="f2-st" data-v="1">
+<g class="fragment dg fx-fade" data-fragment-index="1" style="--t:1.4s"><path class="f2-log" d="M281.5 499.25 L281.5 534"/><path class="f2-head" d="M281.5 543 L275.5 532 L287.5 532 Z"/></g>
+<g class="fragment dg fx-fade" data-fragment-index="2" style="--t:0.6s"><path class="f2-log" d="M775 499.25 L775 534"/><path class="f2-head" d="M775 543 L769 532 L781 532 Z"/></g>
+</g>
+<g class="f2-st" data-v="2">
+<g class="fragment dg fx-fade" data-fragment-index="3" style="--t:1.4s"><path class="f2-log" d="M1219 499.25 L1219 534"/><path class="f2-head" d="M1219 543 L1213 532 L1225 532 Z"/></g>
+<g class="fragment dg fx-fade" data-fragment-index="4" style="--t:0.6s"><path class="f2-log" d="M1641.5 499.25 L1641.5 534"/><path class="f2-head" d="M1641.5 543 L1635.5 532 L1647.5 532 Z"/></g>
+</g>
+<g class="f2-st" data-v="3">
+<g class="fragment dg fx-fade" data-fragment-index="5" style="--t:1.4s"><path class="f2-log" d="M1568 648.75 L1568 614"/><path class="f2-head" d="M1568 605 L1574 616 L1562 616 Z"/></g>
+<g class="fragment dg fx-fade" data-fragment-index="6" style="--t:0.6s"><path class="f2-log" d="M960 648.75 L960 614"/><path class="f2-head" d="M960 605 L966 616 L954 616 Z"/></g>
+</g>
+<g class="f2-st" data-v="1">
+<g class="fragment dg fx-draw" data-fragment-index="2"><path class="f2-flow dg-line" pathLength="1" d="M492.25 330 L534 330"/><path class="f2-head dg-head" d="M546 330 L532 337.5 L532 322.5 Z"/></g>
+</g>
+<g class="f2-st" data-v="2">
+<g class="fragment dg fx-draw" data-fragment-index="3" style="--t:0.8s"><path class="f2-flow dg-line" pathLength="1" d="M1004.25 330 L1046 330"/><path class="f2-head dg-head" d="M1058 330 L1044 337.5 L1044 322.5 Z"/></g>
+<g class="fragment dg fx-draw" data-fragment-index="4"><path class="f2-flow dg-line" pathLength="1" d="M1380.25 330 L1422 330"/><path class="f2-head dg-head" d="M1434 330 L1420 337.5 L1420 322.5 Z"/></g>
+</g>
+<g class="f2-st" data-v="3">
+<g class="fragment dg fx-draw slow" data-fragment-index="5" style="--t:0.8s"><path class="f2-flow dg-line" pathLength="1" d="M1826 499.25 L1826 637"/><path class="f2-head dg-head" d="M1826 649 L1818.5 635 L1833.5 635 Z"/></g>
+<g class="fragment dg fx-draw" data-fragment-index="6"><path class="f2-flow dg-line" pathLength="1" d="M1286.75 732 L1253 732"/><path class="f2-head dg-head" d="M1241 732 L1255 724.5 L1255 739.5 Z"/></g>
+</g>
+<g class="f2-st" data-v="4">
+<g class="fragment dg fx-draw" data-fragment-index="7" style="--t:0.8s"><path class="f2-flow dg-line" pathLength="1" d="M678.75 732 L645 732"/><path class="f2-head dg-head" d="M633 732 L647 724.5 L647 739.5 Z"/></g>
+<g class="fragment dg fx-draw" data-fragment-index="7" style="--t:1.6s"><path class="f2-flow f2-heavy dg-line" pathLength="1" d="M352 648.75 L352 623"/><path class="f2-head dg-head" d="M352 605 L364 625 L340 625 Z"/></g>
+</g>
+<g class="f2-st" data-v="1">
+<g class="fragment dg fx-fade" data-fragment-index="2" style="--t:0.9s"><path class="f2-link" d="M731 216 V246.75"/></g>
+<g class="fragment dg fx-drop" data-fragment-index="2" style="--t:0.7s"><rect id="g1" class="f2-tag dash" x="519" y="170" width="424" height="46" rx="10"/><svg class="f2-ic" x="531" y="180" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><text x="565" y="202" class="f2-b f2-tt" data-in="g1"><tspan class="f2-k">HITL-1:</tspan> ментальні ознаки <tspan class="mi">B</tspan></text></g>
+</g>
+<g class="f2-st" data-v="2">
+<g class="fragment dg fx-fade" data-fragment-index="3" style="--t:1.7s"><path class="f2-link" d="M985 216 V246.75"/><path class="f2-link" d="M1219 216 V246.75"/></g>
+<g class="fragment dg fx-drop" data-fragment-index="3" style="--t:1.5s"><rect id="g2" class="f2-tag" x="963" y="170" width="637" height="46" rx="10"/><svg class="f2-ic" x="975" y="180" width="26" height="26" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><text x="1009" y="202" class="f2-b f2-tt" data-in="g2"><tspan class="f2-k">Візуальна аналітика (VA):</tspan> PCA, t-SNE, MDS</text></g>
+</g>
+<g class="f2-st" data-v="3">
+<g class="fragment dg fx-fade" data-fragment-index="5" style="--t:1.7s"><path class="f2-link" d="M1489.5 881.25 V912"/></g>
+<g class="fragment dg fx-rise" data-fragment-index="5" style="--t:1.5s"><rect id="g3" class="f2-tag dash" x="1350" y="912" width="279" height="46" rx="10"/><svg class="f2-ic" x="1362" y="922" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><text x="1396" y="944" class="f2-b f2-tt" data-in="g3"><tspan class="f2-k">HITL-2:</tspan> правила</text></g>
+<g class="fragment dg fx-fade" data-fragment-index="6" style="--t:0.9s"><path class="f2-link" d="M960 881.25 V912"/></g>
+<g class="fragment dg fx-rise" data-fragment-index="6" style="--t:0.7s"><rect id="g4" class="f2-tag dash" x="541" y="912" width="785" height="46" rx="10"/><svg class="f2-ic" x="553" y="922" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><text x="587" y="944" class="f2-b f2-tt" data-in="g4"><tspan class="f2-k">HITL-3:</tspan> конфлікти й м’які збіги (експертний перегляд)</text></g>
+</g>
+<g class="f2-st" data-v="1">
+<g class="fragment dg fx-pop" data-fragment-index="1" style="--t:1s"><rect id="b1" class="f2-body nt" x="72" y="248" width="419" height="250" rx="12"/><path class="f2-band nt" d="M72 300 V260 a12 12 0 0 1 12 -12 H479 a12 12 0 0 1 12 12 V300 Z"/><rect class="f2-edge nt" x="72" y="248" width="419" height="250" rx="12"/></g>
+<g class="fragment dg fx-drop" data-fragment-index="1" style="--t:1.3s"><rect id="b1-s1" class="f2-sub" x="116" y="316" width="361" height="46" rx="7"/></g>
+<g class="fragment dg fx-drop" data-fragment-index="1" style="--t:1.38s"><rect id="b1-s2" class="f2-sub" x="116" y="372" width="361" height="46" rx="7"/></g>
+<g class="fragment dg fx-drop" data-fragment-index="1" style="--t:1.46s"><rect id="b1-s3" class="f2-sub" x="116" y="428" width="361" height="46" rx="7"/></g>
+<g class="fragment dg fx-pop" data-fragment-index="2" style="--t:0.2s"><rect id="b2" class="f2-body nt" x="547" y="248" width="456" height="250" rx="12"/><path class="f2-band nt" d="M547 300 V260 a12 12 0 0 1 12 -12 H991 a12 12 0 0 1 12 12 V300 Z"/><rect class="f2-edge nt" x="547" y="248" width="456" height="250" rx="12"/></g>
+</g>
+<g class="f2-st" data-v="2">
+<g class="fragment dg fx-pop" data-fragment-index="3" style="--t:1s"><rect id="b3" class="f2-body t" x="1059" y="248" width="320" height="250" rx="12"/><path class="f2-band t" d="M1059 300 V260 a12 12 0 0 1 12 -12 H1367 a12 12 0 0 1 12 12 V300 Z"/><rect class="f2-edge t" x="1059" y="248" width="320" height="250" rx="12"/></g>
+<g class="fragment dg fx-pop" data-fragment-index="4" style="--t:0.2s"><rect id="b4" class="f2-body d" x="1435" y="248" width="413" height="250" rx="12"/><path class="f2-band d" d="M1435 300 V260 a12 12 0 0 1 12 -12 H1836 a12 12 0 0 1 12 12 V300 Z"/><rect class="f2-edge d" x="1435" y="248" width="413" height="250" rx="12"/></g>
+</g>
+<g class="f2-st" data-v="3">
+<g class="fragment dg fx-pop" data-fragment-index="5" style="--t:1s"><rect id="b5" class="f2-body r" x="1288" y="650" width="560" height="230" rx="12"/><path class="f2-band r" d="M1288 702 V662 a12 12 0 0 1 12 -12 H1836 a12 12 0 0 1 12 12 V702 Z"/><rect class="f2-edge r" x="1288" y="650" width="560" height="230" rx="12"/></g>
+<g class="fragment dg fx-pop" data-fragment-index="6" style="--t:0.2s"><rect id="b6" class="f2-body r" x="680" y="650" width="560" height="230" rx="12"/><path class="f2-band r" d="M680 702 V662 a12 12 0 0 1 12 -12 H1228 a12 12 0 0 1 12 12 V702 Z"/><rect class="f2-edge r" x="680" y="650" width="560" height="230" rx="12"/></g>
+</g>
+<g class="f2-st" data-v="4">
+<g class="fragment dg fx-pop" data-fragment-index="7" style="--t:1s"><rect id="b7" class="f2-body nt" x="72" y="650" width="560" height="230" rx="12"/><path class="f2-band nt" d="M72 702 V662 a12 12 0 0 1 12 -12 H620 a12 12 0 0 1 12 12 V702 Z"/><rect class="f2-edge nt" x="72" y="650" width="560" height="230" rx="12"/></g>
+<g class="fragment dg fx-drop" data-fragment-index="7" style="--t:1.3s"><rect id="b7-s1" class="f2-sub" x="86" y="716" width="502" height="44" rx="7"/></g>
+<g class="fragment dg fx-drop" data-fragment-index="7" style="--t:1.38s"><rect id="b7-s2" class="f2-sub" x="86" y="768" width="502" height="44" rx="7"/></g>
+<g class="fragment dg fx-drop" data-fragment-index="7" style="--t:1.46s"><rect id="b7-s3" class="f2-sub" x="86" y="820" width="502" height="44" rx="7"/></g>
+</g>
+<g class="f2-toys"><rect class="f2-ent" x="0" y="0" width="36" height="22" rx="4"/><rect class="f2-ent" x="0" y="0" width="36" height="22" rx="4"/><rect class="f2-ent" x="0" y="0" width="36" height="22" rx="4"/><rect class="f2-ent" x="0" y="0" width="36" height="22" rx="4"/><rect class="f2-ent" x="0" y="0" width="36" height="22" rx="4"/><rect class="f2-ent" x="0" y="0" width="36" height="22" rx="4"/><rect class="f2-ent" x="0" y="0" width="36" height="22" rx="4"/><circle class="f2-disc" cx="0" cy="0" r="14"/></g>
+<g class="f2-st" data-v="1">
+<g class="fragment dg fx-fade" data-fragment-index="1" style="--t:1.25s"><text x="281.5" y="284" class="f2-ttl nt" data-in="b1">Дані й протокол аудиту</text></g>
+<g class="fragment dg fx-drop" data-fragment-index="1" style="--t:1.3s"><text x="296.5" y="348.5" class="f2-b" data-in="b1-s1">вибірка синтезу правил</text></g>
+<g class="fragment dg fx-drop" data-fragment-index="1" style="--t:1.38s"><text x="296.5" y="404.5" class="f2-b" data-in="b1-s2">вибірка допуску</text></g>
+<g class="fragment dg fx-drop" data-fragment-index="1" style="--t:1.46s"><text x="296.5" y="460.5" class="f2-b" data-in="b1-s3">тестова вибірка аудиту</text></g>
+<g class="fragment dg fx-fade" data-fragment-index="2" style="--t:0.45s"><text x="775" y="284" class="f2-ttl nt" data-in="b2">Подання</text><text x="775" y="388" class="f2-b" data-in="b2"><tspan class="mi">A</tspan> (формальна модель <tspan class="mi">f</tspan>)</text><text x="775" y="430" class="f2-b" data-in="b2"><tspan class="mi">B</tspan> (ментальні ознаки)</text></g>
+</g>
+<g class="f2-st" data-v="2">
+<g class="fragment dg fx-fade" data-fragment-index="3" style="--t:1.25s"><text x="1219" y="284" class="f2-ttl t" data-in="b3">Перехід <tspan class="mi">T</tspan></text><text x="1219" y="344" class="f2-b" data-in="b3">базовий,</text><text x="1219" y="380" class="f2-b" data-in="b3">регуляризований,</text><text x="1219" y="416" class="f2-b" data-in="b3">еквіваріантний;</text><text x="1219" y="465" class="f2-m f2-hat-host" data-in="b3"><tspan class="mi hb">b</tspan> = <tspan class="mi">T</tspan> <tspan class="mi">a</tspan></text></g>
+<g class="fragment dg fx-fade" data-fragment-index="4" style="--t:0.45s"><text x="1641.5" y="284" class="f2-ttl d" data-in="b4">Дискретизація <tspan class="mi">D</tspan> (WEDD)</text><text x="1641.5" y="410" class="f2-m f2-hat-host" data-in="b4"><tspan class="mi">s</tspan> = <tspan class="mi">D</tspan>(<tspan class="mi hb">b</tspan>)</text></g>
+</g>
+<g class="f2-st" data-v="3">
+<g class="fragment dg fx-fade" data-fragment-index="5" style="--t:1.25s"><text x="1568" y="686" class="f2-ttl r" data-in="b5">База правил</text><text x="1568" y="801" class="f2-b" data-in="b5">(грубі множини, VPRS)</text></g>
+<g class="fragment dg fx-fade" data-fragment-index="6" style="--t:0.45s"><text x="960" y="686" class="f2-ttl r" data-in="b6">Маршрутизатор</text><text x="960" y="780" class="f2-b" data-in="b6"><tspan class="kx">Φ</tspan>(<tspan class="mi">x</tspan>) – мітка класу за правилом</text><text x="960" y="822" class="f2-b" data-in="b6">або код причини</text></g>
+</g>
+<g class="f2-st" data-v="4">
+<g class="fragment dg fx-fade" data-fragment-index="7" style="--t:1.25s"><text x="352" y="686" class="f2-ttl nt" data-in="b7">Сертифікат аудиту</text></g>
+<g class="fragment dg fx-drop" data-fragment-index="7" style="--t:1.3s"><text x="337" y="747.5" class="f2-b" data-in="b7-s1">правила допущено</text></g>
+<g class="fragment dg fx-drop" data-fragment-index="7" style="--t:1.38s"><text x="337" y="799.5" class="f2-b" data-in="b7-s2">правила допущено частково</text></g>
+<g class="fragment dg fx-drop" data-fragment-index="7" style="--t:1.46s"><text x="337" y="851.5" class="f2-b" data-in="b7-s3">відмова з кодом причини</text></g>
+</g>
+</g>
+</svg>
+  </div></div>
+  <p class="src">рис. 2 статті</p>
+  <span class="fragment k-anchor" data-fragment-index="1"></span><span class="fragment k-anchor" data-fragment-index="2"></span><span class="fragment k-anchor" data-fragment-index="3"></span><span class="fragment k-anchor" data-fragment-index="4"></span><span class="fragment k-anchor" data-fragment-index="5"></span><span class="fragment k-anchor" data-fragment-index="6"></span><span class="fragment k-anchor" data-fragment-index="7"></span><span class="fragment k-anchor" data-fragment-index="8"></span>
+</section>
+
+<section id="s10" data-crumb="architecture" data-topic="Сертифікат аудиту">
+  <h2>Покриття й узгодженість&nbsp;— окремі твердження</h2>
+  <div class="content">
+    <div class="cd10-fig fragment" data-fragment-index="1">
+      <svg viewBox="0 0 700 460" aria-label="Схема: множина Q і покрита підмножина">
+        <rect id="cd10-rect" class="qset" x="4" y="4" width="692" height="452" rx="18"/>
+        <ellipse class="qcov" cx="300" cy="250" rx="220" ry="160"/>
+        <g class="dots"><circle class="dt out" cx="143" cy="38" r="7"/><circle class="dt out" cx="180" cy="42" r="7"/><circle class="dt out" cx="231" cy="40" r="7"/><circle class="dt out" cx="282" cy="32" r="7"/><circle class="dt out" cx="343" cy="49" r="7"/><circle class="dt out" cx="386" cy="35" r="7"/><circle class="dt out" cx="451" cy="52" r="7"/><circle class="dt out" cx="501" cy="39" r="7"/><circle class="dt out" cx="46" cy="103" r="7"/><circle class="dt out" cx="157" cy="92" r="7"/><circle class="dt out" cx="407" cy="91" r="7"/><circle class="dt out" cx="468" cy="100" r="7"/><circle class="dt out" cx="503" cy="97" r="7"/><circle class="dt out" cx="562" cy="105" r="7"/><circle class="dt out" cx="619" cy="90" r="7"/><circle class="dt out" cx="37" cy="156" r="7"/><circle class="dt out" cx="81" cy="149" r="7"/><circle class="dt in" cx="200" cy="151" r="7"/><circle class="dt in" cx="254" cy="145" r="7"/><circle class="dt in" cx="300" cy="152" r="7"/><circle class="dt in" cx="348" cy="148" r="7"/><circle class="dt in" cx="406" cy="160" r="7"/><circle class="dt in" cx="447" cy="153" r="7"/><circle class="dt out" cx="554" cy="161" r="7"/><circle class="dt out" cx="610" cy="144" r="7"/><circle class="dt out" cx="648" cy="154" r="7"/><circle class="dt out" cx="38" cy="203" r="7"/><circle class="dt in" cx="137" cy="205" r="7"/><circle class="dt in" cx="199" cy="210" r="7"/><circle class="dt in" cx="252" cy="212" r="7"/><circle class="dt in" cx="295" cy="202" r="7"/><circle class="dt in" cx="357" cy="217" r="7"/><circle class="dt in" cx="417" cy="212" r="7"/><circle class="dt in" cx="453" cy="201" r="7"/><circle class="dt out" cx="574" cy="195" r="7"/><circle class="dt out" cx="603" cy="197" r="7"/><circle class="dt out" cx="656" cy="203" r="7"/><circle class="dt out" cx="42" cy="252" r="7"/><circle class="dt in" cx="299" cy="247" r="7"/><circle class="dt in" cx="403" cy="266" r="7"/><circle class="dt in" cx="444" cy="255" r="7"/><circle class="dt in" cx="487" cy="261" r="7"/><circle class="dt out" cx="537" cy="247" r="7"/><circle class="dt out" cx="592" cy="249" r="7"/><circle class="dt out" cx="647" cy="247" r="7"/><circle class="dt out" cx="38" cy="303" r="7"/><circle class="dt in" cx="151" cy="311" r="7"/><circle class="dt in" cx="249" cy="308" r="7"/><circle class="dt in" cx="367" cy="323" r="7"/><circle class="dt in" cx="396" cy="303" r="7"/><circle class="dt in" cx="448" cy="302" r="7"/><circle class="dt out" cx="571" cy="303" r="7"/><circle class="dt out" cx="599" cy="322" r="7"/><circle class="dt out" cx="664" cy="303" r="7"/><circle class="dt out" cx="41" cy="354" r="7"/><circle class="dt out" cx="91" cy="377" r="7"/><circle class="dt in" cx="195" cy="340" r="7"/><circle class="dt in" cx="237" cy="352" r="7"/><circle class="dt in" cx="297" cy="389" r="7"/><circle class="dt in" cx="336" cy="344" r="7"/><circle class="dt out" cx="507" cy="371" r="7"/><circle class="dt out" cx="542" cy="366" r="7"/><circle class="dt out" cx="596" cy="354" r="7"/><circle class="dt out" cx="638" cy="360" r="7"/><circle class="dt out" cx="45" cy="424" r="7"/><circle class="dt out" cx="115" cy="418" r="7"/><circle class="dt out" cx="166" cy="431" r="7"/><circle class="dt out" cx="217" cy="416" r="7"/><circle class="dt out" cx="361" cy="429" r="7"/><circle class="dt out" cx="418" cy="419" r="7"/><circle class="dt out" cx="464" cy="427" r="7"/><circle class="dt out" cx="499" cy="423" r="7"/><circle class="dt out" cx="573" cy="426" r="7"/><circle class="dt out" cx="620" cy="419" r="7"/><circle class="dt out" cx="654" cy="426" r="7"/></g>
+        <circle id="cd10-tQ" class="cd10-tgt" cx="696" cy="420" r="2"/>
+        <circle id="cd10-tCov" class="cd10-tgt" cx="506" cy="196" r="2"/>
+        <circle id="cd10-tY" class="cd10-tgt" cx="458" cy="153" r="2"/>
+        <g class="fragment" data-fragment-index="2"><ellipse id="cd10-fid" class="qfid" cx="270" cy="276" rx="152" ry="96"/></g>
+        <circle id="cd10-tD" class="cd10-tgt" cx="422" cy="276" r="2"/>
+      </svg>
+      <span class="sl cd10-lq"><span class="tex-i">Q</span></span>
+      <span class="sl cd10-lc"><span class="tex-i">Q_{cov}</span></span>
+      <span class="sl cd10-ld fragment" data-fragment-index="2"><span class="tex-i">\Phi(x) = d_{model}(x)</span></span>
+      <div class="schematic-tag">схема</div>
+    </div>
+    <div class="eqcard role-band cd10-card fragment" data-fragment-index="1">
+      <div class="cd10-p1">
+        <p class="cd10-h">покриття</p>
+        <div class="cd10-r1 tex">\mathrm{Cov} = \frac{|\htmlClass{c-lab}{Q_{cov}}|}{|Q|}</div>
+        <div class="cd10-r2 tex">\htmlClass{c-lab cd10-sCov}{Q_{cov}} = \{ x \in Q:\htmlClass{c-lab cd10-sY}{\Phi(x) \in Y}\}</div>
+      </div>
+      <div class="cd10-p2 fragment" data-fragment-index="2">
+        <p class="cd10-h">узгодженість з рішеннями моделі на покритих об’єктах</p>
+        <div class="cd10-r3 tex">{\mathrm{Fid}}_{cov} = \frac{|\{ x \in \htmlClass{c-lab}{Q_{cov}}:\htmlClass{c-lab cd10-ring cd10-sD}{\Phi(x) = d_{model}(x)}\}|}{|\htmlClass{c-lab}{Q_{cov}}|}</div>
+      </div>
+      <div class="cd10-tag fragment" data-fragment-index="2"><i></i><span>(11)</span></div>
+      <p class="legend cd10-leg"><span class="tex-i cd10-sQ">Q</span>&nbsp;— тестова вибірка аудиту</p>
+    </div>
+    <p class="cd10-th fragment" data-fragment-index="3">рівні сертифіката аудиту</p>
+    <div class="cd10-tiers">
+      <div class="cd10-tier fragment pop" data-fragment-index="3" style="--t:0s">правила допущено</div>
+      <div class="cd10-tier fragment pop" data-fragment-index="3" style="--t:.15s">правила допущено частково</div>
+      <div class="cd10-tier fragment pop" data-fragment-index="3" style="--t:.3s">відмова з кодом причини</div>
+    </div>
+    <div class="cd10-sent fragment" data-fragment-index="4"><p>Порожню базу правил вносять до звіту як результат аудиту.</p><p>Критерії присвоєння рівнів у цій роботі не наведено.</p></div>
+  </div>
+  <svg class="cd10-arrows" viewBox="0 0 1920 1080" aria-hidden="true">
+    <g class="cd-arr role-lab fragment late" data-fragment-index="1" style="--t:.45s" data-from=".cd10-sQ" data-from-at="left" data-to="#cd10-tQ" data-c="ink"><path class="cd-line"/><path class="cd-head"/></g>
+    <g class="cd-arr role-lab fragment late" data-fragment-index="1" style="--t:.55s" data-from=".cd10-sCov" data-from-at="left" data-to="#cd10-tCov"><path class="cd-line"/><path class="cd-head"/></g>
+    <g class="cd-arr role-lab fragment late" data-fragment-index="1" style="--t:.65s" data-from=".cd10-sY" data-from-at="top" data-lane="1" data-to="#cd10-tY"><path class="cd-line"/><path class="cd-head"/></g>
+    <g class="cd-arr role-lab fragment late" data-fragment-index="2" style="--t:.45s" data-from=".cd10-sD" data-from-at="top" data-lane="1" data-to="#cd10-tD"><path class="cd-line"/><path class="cd-head"/></g>
+  </svg>
+  <p class="src">рівняння (11), п. 2.5.5 і 2.5.7 статті</p>
+</section>
+
+<section id="s11" data-crumb="conclusions" data-topic="Висновки">
+  <h2><span class="c-band"><span class="tex-i">\Phi</span></span>&nbsp;— концептуальний об’єднавчий формалізм</h2>
+  <div class="content">
+    <div class="band big cd11-band"><i class="ic" data-icon="flag"></i><p>Єдиний оператор <span class="tex-i">\Phi = \htmlClass{cd11-u role-R}{R} \circ \htmlClass{cd11-u role-D}{D} \circ \htmlClass{cd11-u role-T}{T}</span> (перехід, дискретизація, продукційні правила) дає змогу пояснювати рішення навченої моделі без її зміни.</p></div>
+    <div class="cd11-cols">
+      <div class="cd11-col role-lab fragment pop glow" data-fragment-index="1">
+        <p class="cd11-h"><i class="ic" data-icon="circle-check"></i>Висновки</p>
+        <div class="cd11-i"><b>Порядок перевірок і мінімальний алфавіт: сім кодів причин</b><span>Компоненти типізовано, порядок перевірок зафіксовано; у разі м’якого збігу&nbsp;— код причини й експертний перегляд.</span></div>
+        <div class="cd11-i"><b>Лише SEMTRA поєднує <span class="c-T"><span class="tex-i">T</span></span>, <span class="c-D"><span class="tex-i">D</span></span> і <span class="c-R"><span class="tex-i">R</span></span></b><span>Цільова змінна правил і політика виведення там інші; тому оператор&nbsp;— концептуальний об’єднавчий формалізм.</span></div>
+        <div class="cd11-i"><b>Компонентна архітектура</b><span>Для моделі в цілому система формує перевірювану базу правил або обґрунтовану відмову з кодом причини.</span></div>
+      </div>
+      <div class="cd11-col role-obj fragment pop glow" data-fragment-index="2">
+        <p class="cd11-h"><i class="ic" data-icon="alert"></i>Обмеження</p>
+        <div class="cd11-i"><b>Без нових експериментів</b><span>Робота концептуальна й не містить нових експериментів.</span></div>
+        <div class="cd11-i"><b>Властивості й гарантії</b><span>Коректність і стійкість <span class="tex-i">\Phi</span> не розглянуто; оцінок чи гарантій для нових об’єктів не сформульовано.</span></div>
+        <div class="cd11-i"><b>Рівні сертифіката</b><span>Схему рівнів, критерії їхнього присвоєння та обґрунтування на даних не наведено.</span></div>
+      </div>
+      <div class="cd11-col cd11-one role-T fragment pop glow" data-fragment-index="3">
+        <p class="cd11-h"><i class="ic" data-icon="circle-arrow-right"></i>Подальша робота</p>
+        <div class="cd11-i"><b>Програмна реалізація</b><span>Програмна реалізація системи є предметом окремої публікації.</span></div>
+        <div class="cd11-deco"><span><i class="ic" data-icon="circle-arrow-right"></i></span></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">висновки; п. 2.5.1, 2.5.4, 2.5.7, 2.5.8 і анотація статті</p>
+</section>
+
+<section class="closing-slide">
+  <h1 class="cl-thanks">Дякую за увагу!</h1>
+  <div class="band soft cl-take"><p>Для кожного об’єкта оператор інтерпретації <span class="tex-i">\Phi = \htmlClass{c-R}{R} \circ \htmlClass{c-D}{D} \circ \htmlClass{c-T}{T}</span> повертає <span class="em role-lab">мітку&nbsp;класу&nbsp;за&nbsp;правилом</span>, узгодженість якої з рішенням моделі вимірюється, або <span class="em role-obj">код&nbsp;причини</span>, який означає, що доказів для пояснення недостатньо.</p></div>
+  <div class="cl-cards">
+    <div class="acard"><span class="pill">доповідач</span><p class="an">Радюк П. М.<sup>1</sup></p><p class="aff"><sup>1</sup> Хмельницький національний університет, м. Хмельницький, Україна</p></div>
+    <div class="acard"><p class="an">Бармак О. В.<sup>1</sup></p><p class="aff"><sup>1</sup> Хмельницький національний університет, м. Хмельницький, Україна</p></div>
+    <div class="acard"><p class="an">Крак Ю. В.<sup>2,3</sup></p><p class="aff"><sup>2</sup> Київський національний університет імені Тараса Шевченка, м. Київ, Україна</p><p class="aff"><sup>3</sup> Інститут кібернетики імені В. М. Глушкова НАН України, м. Київ, Україна</p></div>
+  </div>
+  <div class="cl-logos">
+    <div class="lgt"><img src="assets/logos/from_baitmp_deck/khnu.svg" alt="Логотип Хмельницького національного університету"></div>
+    <div class="lgt"><img src="assets/logos/from_baitmp_deck/knu.svg" alt="Герб Київського національного університету імені Тараса Шевченка"></div>
+    <div class="lgt"><img src="assets/logos/from_baitmp_deck/glushkov.svg" alt="Логотип Інституту кібернетики імені В. М. Глушкова НАН України"></div>
+    <span class="lsep"></span>
+    <div class="lgt ev"><img src="assets/logos/nnta.svg" alt="Логотип конференції НМТЗ-2026"></div>
+  </div>
+</section>
+
+<section id="d1" class="backup" data-crumb="studies" data-bk="Д1" data-topic="SEMTRA, 2026: показники для AwA2">
+  <h2>SEMTRA, 2026: показники для AwA2</h2>
+  <div class="content">
+    <p class="bhead">AwA2, протокол A; показники, усереднені за п’ятьма запусками</p>
+    <table class="btab d1t">
+      <thead><tr><th>Показник</th><th>Значення</th></tr></thead>
+      <tbody>
+        <tr><td>покриття</td><td>84,80 %</td></tr>
+        <tr><td>на покритих об’єктах: узгодженість з рішеннями моделі (у SEMTRA&nbsp;— базовий предиктор)</td><td>40,48 %</td></tr>
+        <tr><td>на покритих об’єктах: точність щодо еталонних міток</td><td>39,73 %</td></tr>
+        <tr><td>точність самої моделі на всій тестовій вибірці (одне значення, табл. A4 у SEMTRA)</td><td>71,16 %</td></tr>
+      </tbody>
+    </table>
+    <div class="lbox card role-obj"><i class="ic" data-icon="alert"></i><p>Ці значення отримано не за (11) для маршрутизатора (10), а за правилами виведення SEMTRA, за якими об’єкт з м’яким збігом у межах допуску отримує мітку.</p></div>
+  </div>
+  <p class="src">Джерело: SEMTRA, 2026; наведено в п. 2.5.5 статті.</p>
+</section>
+
+<section id="d2" class="backup" data-crumb="operator" data-bk="Д2" data-topic="Мінімальний алфавіт кодів причин">
+  <h2>Мінімальний алфавіт кодів причин</h2>
+  <div class="content">
+    <table class="btab d2t">
+      <thead><tr><th>Рівень</th><th>Код причини</th><th>Умова</th></tr></thead>
+      <tbody>
+        <tr class="lo"><td>Об’єкт</td><td class="code">INPUT_NONFINITE</td><td><span class="tex-i">a(x)</span> або <span class="tex-i">\widehat{b}(x)</span> містить нескінченне чи невизначене значення</td></tr>
+        <tr class="lm"><td>Модель</td><td class="code">TRANSITION_GATE_FAILED</td><td>перехід <span class="tex-i">T</span> не досяг порогу якості реконструкції <span class="tex-i">\eta_{0}</span></td></tr>
+        <tr class="lm"><td>Модель</td><td class="code">CLASS_INELIGIBLE</td><td>жоден клас рішення моделі не задовольняє критерій придатності класів; синтез правил не запускається</td></tr>
+        <tr class="lm"><td>Модель</td><td class="code">RULEBOOK_EMPTY</td><td>синтез правил виконано, але жодного правила не допущено</td></tr>
+        <tr class="lo"><td>Об’єкт</td><td class="code">MATCH_CONFLICTING_CONSEQUENTS</td><td>точні збіги з різними консеквентами</td></tr>
+        <tr class="lo"><td>Об’єкт</td><td class="code">MATCH_SOFT_ONLY</td><td>точного збігу немає, є м’який збіг у межах допуску <span class="tex-i">\varepsilon</span></td></tr>
+        <tr class="lo"><td>Об’єкт</td><td class="code">MATCH_NONE</td><td>немає ні точного, ні м’якого збігу</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">табл. 1 статті</p>
+</section>
+
+<section id="d3" class="backup" data-crumb="operator" data-bk="Д3" data-topic="Критерій допуску і ролі даних">
+  <h2>Критерій допуску і ролі даних</h2>
+  <div class="content">
+    <div class="vpair">
+    <div class="vrow"><span class="vk">(а)</span><span class="vf"><span class="tex-i">Conf(r) \geq \tau,\ \ Supp(r) \geq \sigma_{\min}</span></span><span class="vg">поріг достовірності <span class="tex-i">\tau</span> і мінімальна підтримка <span class="tex-i">\sigma_{\min}</span></span></div>
+    <div class="vrow"><span class="vk">(б)</span><span class="vf"><span class="tex-i">|U_{r}\backslash X_{y_{r}}| \leq \beta\,|U_{r}|</span></span><span class="vg">критерій допуску зі змінною точністю (VPRS): <span class="tex-i nwf">Conf(r) \geq 1 - \beta</span></span></div>
+    <div class="ctag"><span class="cbr"></span><span class="ctx">(9)</span></div>
+    </div>
+    <div class="vdef"><span class="tex-i">Supp(r) = |U_{r} \cap X_{y_{r}}|,\quad Conf(r) = Supp(r)/|U_{r}|</span></div>
+    <div class="roles3">
+      <p><span>вибірка синтезу правил</span><i class="ic" data-icon="arrow-down"></i><span>синтез правил</span></p>
+      <p><span>вибірка допуску</span><i class="ic" data-icon="arrow-down"></i><span>критерій допуску (9)</span></p>
+      <p><span>тестова вибірка аудиту <span class="tex-i">Q</span></span><i class="ic" data-icon="arrow-down"></i><span>показники аудиту</span></p>
+    </div>
+    <p class="bline">три ролі даних без перетину між ними</p>
+    <p class="bline">правило, антецедент якого не виконується на жодному об’єкті вибірки допуску, не допускається</p>
+  </div>
+  <p class="src">рівняння (9), п. 2.5.4 і 2.5.8 статті</p>
+</section>
+
+<section id="d4" class="backup" data-crumb="architecture" data-bk="Д4" data-topic="Покриття й узгодженість з рішеннями моделі">
+  <h2>Покриття й узгодженість з рішеннями моделі</h2>
+  <div class="content">
+    <div class="tex d4f">Cov = \frac{|Q_{cov}|}{|Q|},\quad {Fid}_{cov} = \frac{|\{ x \in Q_{cov}:\Phi(x) = d_{model}(x)\}|}{|Q_{cov}|} \tag{11}</div>
+    <div class="tex d4f">Q_{cov} = \{ x \in Q:\Phi(x) \in Y\}</div>
+    <ul class="blist">
+      <li>Якщо <span class="tex-i">Q_{cov} = \varnothing</span>, то <span class="tex-i">Cov = 0</span>, а <span class="tex-i">{Fid}_{cov}</span> не визначено, і у звіті це позначають явно.</li>
+      <li>Окремо наводять частку кожного коду причини.</li>
+      <li>Висока якість реконструкції не означає високої узгодженості правил з рішеннями моделі, а висока узгодженість за малого покриття не означає пояснення моделі в цілому.</li>
+    </ul>
+  </div>
+  <p class="src">рівняння (11) статті</p>
+</section>
+
+<section id="d5a" class="backup" data-crumb="studies" data-bk="Д5а" data-topic="Табл. 2: ознаки, перехід, дискретизація">
+  <h2>Табл. 2: ознаки, перехід, дискретизація</h2>
+  <div class="content">
+    <table class="btab d5t">
+      <colgroup><col style="width:20%"><col style="width:30%"><col style="width:27%"><col style="width:23%"></colgroup>
+      <thead><tr><th>Робота</th><th>Формальні ознаки <span class="tex-i">A</span></th><th><span class="tex-i">T</span></th><th><span class="tex-i">D</span></th></tr></thead>
+      <tbody>
+        <tr><td class="w">Mathematics, 2024</td><td>передостанній шар мережі (MNIST, <span class="nw">FNC-1</span>)</td><td>базова форма (2)</td><td>—</td></tr>
+        <tr><td class="w">Frontiers in AI, 2024</td><td>ознаки мереж для ЕКГ (передостанній шар) і МРТ серця</td><td>базова форма (2)</td><td>—</td></tr>
+        <tr><td class="w">MAKE, 2026 (еквіваріантна)</td><td>повнозв’язний шар з 490 нейронів (MNIST)</td><td>еквіваріантна (5)</td><td>—</td></tr>
+        <tr><td class="w">SEMTRA, 2026</td><td>ознаки <span class="nw">ResNet-101</span> (AwA2, SUN), <span class="nw">ResNet-50</span> (Derm7pt)</td><td>(3), (4): центрування, базис рангу <span class="tex-i">h</span>, гребенева регресія</td><td>WEDD, гауссове ядро, <span class="nw"><span class="tex-i">\alpha</span> = 0,65</span></td></tr>
+        <tr><td class="w">WEDD-RST, 2026</td><td>немає (змодельовані показання сенсорів SCADA; Iris, Wine)</td><td>немає</td><td>WEDD, гауссове ядро, <span class="nw"><span class="tex-i">\alpha</span> = 0,6</span></td></tr>
+        <tr><td class="w">CARDIA-X, 2026</td><td>512 латентних каналів до активації</td><td>(3): типізована маскована гребенева регресія, 52 цільові ознаки</td><td>WEDD, рівномірне вікно, <span class="nw"><span class="tex-i">\alpha</span> = 0,65</span>; порогів не отримано</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">табл. 2 статті</p>
+</section>
+
+<section id="d5b" class="backup" data-crumb="studies" data-bk="Д5б" data-topic="Табл. 2: правила і результат без правила">
+  <h2>Табл. 2: правила і результат без правила</h2>
+  <div class="content">
+    <table class="btab d5t">
+      <colgroup><col style="width:20%"><col style="width:36%"><col style="width:44%"></colgroup>
+      <thead><tr><th>Робота</th><th><span class="tex-i">R</span> і критерій допуску</th><th>Цільова змінна правил і результат без правила</th></tr></thead>
+      <tbody>
+        <tr><td class="w">Mathematics, 2024</td><td>— (гіперплощина з VA і HITL)</td><td>—</td></tr>
+        <tr><td class="w">Frontiers in AI, 2024</td><td>— (класи за наближеними ознаками експертів)</td><td>—</td></tr>
+        <tr><td class="w">MAKE, 2026 (еквіваріантна)</td><td>—</td><td>—</td></tr>
+        <tr><td class="w">SEMTRA, 2026</td><td>грубі множини Павлака; мінімальні редукти; за текстом статті&nbsp;— поріг достовірності й мінімальна підтримка</td><td>еталонні мітки; м’який збіг у межах допуску дає мітку, поза ним&nbsp;— структурна відмова; конфлікт&nbsp;— за інтегральною оцінкою підтримки (за текстом статті)</td></tr>
+        <tr><td class="w">WEDD-RST, 2026</td><td>детерміновані та ймовірнісні правила грубих множин</td><td>еталонні мітки; конфлікт&nbsp;— за інтегральною оцінкою підтримки; найближче правило, далі клас за замовчуванням; відмови немає</td></tr>
+        <tr><td class="w">CARDIA-X, 2026</td><td>критерій допуску зі змінною точністю (VPRS), <span class="nw"><span class="tex-i">\beta</span> = 0,10</span>; критерій придатності класів</td><td>мітка сумісності запису; правил не синтезовано; відмова з кодом причини</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">табл. 2 статті</p>
+</section>
+
+<section id="d6" class="backup" data-crumb="studies" data-bk="Д6" data-topic="М’який збіг і конфлікт консеквентів">
+  <h2>М’який збіг і конфлікт консеквентів</h2>
+  <div class="content">
+    <div class="d6f">
+      <div class="d6l"><span class="id">MATCH_CONFLICTING_CONSEQUENTS</span><span class="tex-i">,\quad |cons(\mathcal{R}_{=}(x))| \geq 2</span></div>
+      <div class="d6l"><span class="id">MATCH_SOFT_ONLY</span><span class="tex-i">,\quad \mathcal{R}_{=}(x) = \varnothing,\ \delta(x) \leq \varepsilon</span></div>
+      <div class="tex">\delta(x) = \min_{r \in \mathcal{R}}|K_{r}|^{- 1}|\{ j \in K_{r}:s_{j}(x) \neq v_{r,j}\}|</div>
+    </div>
+    <table class="btab d6t">
+      <colgroup><col style="width:15%"><col style="width:34%"><col style="width:26%"><col style="width:25%"></colgroup>
+      <thead><tr><th></th><th>Оператор <span class="tex-i">\Phi</span> (10)</th><th>SEMTRA, 2026</th><th>WEDD-RST, 2026</th></tr></thead>
+      <tbody>
+        <tr><td class="w">м’який збіг</td><td><span class="id">MATCH_SOFT_ONLY</span> і експертний перегляд; мітки ніколи не повертає</td><td>м’який збіг у межах допуску дає мітку, поза ним&nbsp;— структурна відмова</td><td>найближче правило, далі клас за замовчуванням; відмови немає</td></tr>
+        <tr><td class="w">конфлікт консеквентів</td><td><span class="id">MATCH_CONFLICTING_CONSEQUENTS</span> і експертний перегляд; політика конфлікту не обирає мітки</td><td>за інтегральною оцінкою підтримки (за текстом статті)</td><td>за інтегральною оцінкою підтримки</td></tr>
+      </tbody>
+    </table>
+    <p class="bline">У WEDD-RST аудиту моделі немає: правила на ознаках даних.</p>
+  </div>
+  <p class="src">рівняння (10), п. 2.5.5, табл. 2 статті</p>
+</section>
+
+</div></div>
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="assets/icons.js"></script>
+<script src="js/config.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/diagram.js"></script>
+<script src="js/eq.js"></script>
+<script src="js/fig1.js"></script>
+<script src="js/fig2.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/s03.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
