@@ -48,6 +48,16 @@
     return e === sec ? { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight } : null;
   }
 
+  function low(el, sec) {
+    var sc = sec.getBoundingClientRect().height / (sec.offsetHeight || 1) || 1, r0 = el.getBoundingClientRect(), b = r0.bottom;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    while ((n = w.nextNode())) {
+      if (!/[^\s\u200b]/.test(n.nodeValue)) continue;
+      rg.selectNodeContents(n); var rb = rg.getBoundingClientRect();
+      if (rb.height) b = Math.max(b, rb.bottom);
+    }
+    return (b - r0.top) / sc;
+  }
   function colour(c) {
     var m = /\sac-(\w+)\s/.exec(c);
     if (m) return m[1];
@@ -60,7 +70,7 @@
     return 'ink';
   }
   function geometry(sb, tb, at, via, lane) {
-    var G = 7, s = { x: sb.x + sb.w / 2, y: sb.y + sb.h + 3 }, t, n;
+    var G = 7, s = { x: sb.x + sb.w / 2, y: sb.y + sb.h + 10 }, t, n;
     if (at === 'l') { t = { x: tb.x - G, y: tb.y + tb.h / 2 }; n = [1, 0]; }
     else if (at === 'r') { t = { x: tb.x + tb.w + G, y: tb.y + tb.h / 2 }; n = [-1, 0]; }
     else if (at === 'b') { t = { x: tb.x + tb.w / 2, y: tb.y + tb.h + G }; n = [0, -1]; }
@@ -103,6 +113,7 @@
       var name = m[1], tgt = q(sec, '[data-tgt="' + name + '"]') || q(sec, '.tg-' + name);
       if (!tgt) { console.warn('eq.js: no target for', name); return; }
       var sb = box(src, sec), tb = box(tgt, sec);
+      if (sb) sb.h = Math.max(sb.h, low(src, sec));
       if (!sb || !tb || !sb.w || !(tb.w || tb.h)) { ok = false; return; }
       var host = src.closest('[data-on]'), hOn = +host.getAttribute('data-on'), hOff = +(host.getAttribute('data-off') || hOn);
       var ak = /\sak-(\d+)\s/.exec(c), on = ak ? +ak[1] : hOn;

@@ -53,7 +53,7 @@
 #s08 .cd8-band p { margin: 0; }
 #s08 .cd8-band .ic { font-size: 40px; }
 #s08 .cd8-band .tex-i { font-size: 1.05em; }
-#s08 .cd8-leg { position: absolute; left: 0; width: 1575px; top: 752px; font-size: 26px; line-height: 1.2; color: var(--ink-2);
+#s08 .cd8-leg { position: absolute; left: 0; width: 1575px; top: 760px; font-size: 26px; line-height: 1.2; color: var(--ink-2);
   display: flex; align-items: center; gap: 38px; white-space: nowrap; }
 #s08 .cd8-lg { display: inline-flex; align-items: center; gap: 9px; }
 #s08 .cd8-lg .ic { font-size: 28px; color: var(--ink); }
@@ -74,14 +74,14 @@
 #s10 .cd10-h { font-size: 27px; font-weight: 700; color: var(--ci); line-height: 1.2; margin: 0; }
 #s10 .cd10-card .tex { font-size: 40px; margin: 0; }
 #s10 .cd10-card .katex-display { margin: 0; }
-#s10 .cd10-p1 .cd10-r1 { margin-top: 2px; }
-#s10 .cd10-p1 .cd10-r2 { margin-top: 30px; }
-#s10 .cd10-p2 { margin-top: 26px; }
+#s10 .cd10-p1 .cd10-r2 { margin-top: 24px; }
+#s10 .cd10-p1 .cd10-r1 { margin-top: 14px; }
+#s10 .cd10-p2 { margin-top: 22px; }
 #s10 .cd10-p2 .cd10-r3 { margin-top: 36px; }
-#s10 .cd10-ring { box-shadow: 0 0 0 .08em var(--label), inset 0 0 0 .08em var(--label); border-radius: .22em; padding: .1em .18em; }
+#s10 .cd10-ring { box-shadow: 0 0 0 .08em var(--label), inset 0 0 0 .08em var(--label); border-radius: .22em; padding: .02em .1em; margin: 0 .1em; }
 #s10 .cd10-leg { position: absolute; left: 30px; bottom: 14px; margin: 0; font-size: 30px; }
 #s10 .cd10-leg .tex-i { color: var(--ink); }
-#s10 .cd10-tag { position: absolute; right: 26px; top: 66px; bottom: 80px; width: 110px; display: flex; align-items: center; gap: 12px; color: var(--ink-2); font-size: 36px; }
+#s10 .cd10-tag { position: absolute; right: 26px; top: 132px; bottom: 80px; width: 110px; display: flex; align-items: center; gap: 12px; color: var(--ink-2); font-size: 36px; }
 #s10 .cd10-tag i { align-self: stretch; width: 22px; box-sizing: border-box; border: 3.5px solid var(--ink-2); border-left: 0; border-radius: 0 12px 12px 0; }
 #s10 .cd10-arrows { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 2; overflow: visible; }
 #s10 .cd-line { fill: none; stroke: var(--c, var(--ink-2)); stroke-opacity: .5; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
@@ -113,3 +113,19 @@
 #s11 .cd11-deco { flex: 1; display: flex; align-items: center; justify-content: center; }
 #s11 .cd11-deco > span { width: 190px; height: 190px; border-radius: 50%; background: var(--cs); color: var(--ci); display: flex; align-items: center; justify-content: center; }
 #s11 .cd11-deco .ic { font-size: 110px; }
+
+#s10 .cd10-sep { margin: 0 .55em; color: var(--faint); }
+#d3 .d3leg { margin: 14px 0 0 88px; font-size: 28px; line-height: 1.3; }
+#d3 .d3leg .katex { font-size: 1.1em; color: var(--ink); }
+#d6 .d6leg { margin: 6px 0 0; font-size: 28px; line-height: 1.3; }
+#d6 .d6leg .katex { font-size: 1.1em; color: var(--ink); }
+#d6 .d6sep { margin: 0 .55em; color: var(--faint); }
+.d7w { display: flex; gap: 28px; align-items: flex-start; margin-top: -8px; }
+.d7w table.btab { width: calc(50% - 14px); font-size: 26px; line-height: 1.06; }
+.d7w .btab th { font-size: 26px; padding: 5px 10px 4px; }
+.d7w .btab td { padding: 4px 10px 0; }
+.d7w .btab td.s, .d7w .btab td.e { white-space: nowrap; }
+.d7w .btab td.e { color: var(--ink-2); }
+.d7w .btab .katex { font-size: 1.06em; line-height: 1; color: var(--ink); }
+#d5b .d5t td { padding: 11px 18px; }
+#d4 .d4f .tag { font-size: 90%; }

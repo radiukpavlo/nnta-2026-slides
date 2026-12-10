@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/fig1.css">
 <link rel="stylesheet" href="css/fig2.css">
 <link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/look.css">
 </head>
 <body>
 <div class="reveal"><div class="slides">
@@ -45,7 +46,7 @@
       <p class="s2-lockcap"><svg class="s2-lock" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>ваги не змінюються</p>
       <div class="s2-row"><span class="s2-mname tex-i">A</span><span class="s2-grid g-A" style="--cols:5;--rows:4"></span><p>формальні ознаки <span class="tex-i">a(x)</span></p></div>
       <i class="ic s2-down" data-icon="arrow-down"></i>
-      <div class="s2-row"><span class="s2-dec"><span class="tex-i">d_{model}(x)</span></span><p>рішення моделі</p></div>
+      <div class="s2-row"><span class="s2-dec"><span class="tex-i">d_{\mathit{model}}(x)</span></span><p>рішення моделі</p></div>
     </div>
     <div class="card top s2-model s2-mental">
       <div class="s2-head"><span>ментальна модель</span><i class="ic s2-user" data-icon="user"></i></div>
@@ -101,7 +102,7 @@
     <div class="s3-chip s3-bx role-T fragment pop" data-fragment-index="1" style="--t:1.45s"><span class="tex-i">\htmlClass{c-T}{\widehat{b}(x)}</span></div>
     <div class="card top role-D s3-card s3-cD fragment" data-fragment-index="2" style="--t:.4s">
       <p class="s3-h"><span class="tex-i">\htmlClass{c-D}{D}</span> · компонент дискретизації</p>
-      <p class="s3-b">кожна ознака <i class="ic" data-icon="arrow-right"></i> номер інтервалу; сигнатура <span class="tex-i">\htmlClass{c-D}{s(x)}</span></p>
+      <p class="s3-b">кожна відібрана ознака <i class="ic" data-icon="arrow-right"></i> номер інтервалу; сигнатура <span class="tex-i">\htmlClass{c-D}{s(x)}</span></p>
       <p class="s3-f">(6)–(7), п. 2.5.3</p>
     </div>
     <div class="s3-chip s3-sx role-D fragment pop" data-fragment-index="2" style="--t:1.3s"><span class="tex-i">\htmlClass{c-D}{s(x)}</span></div>
@@ -114,6 +115,8 @@
       <span class="s3-out role-lab fragment pop" data-fragment-index="3" style="--t:1.3s">мітка класу за правилом</span>
       <span class="s3-out s3-code fragment pop" data-fragment-index="3" style="--t:1.55s">код причини</span>
     </div>
+    <div class="s3-cod fragment" data-fragment-index="4"><span class="tex-i">\Phi(x) = \htmlClass{c-R}{R}\left( \htmlClass{c-D}{D}(\htmlClass{c-T}{T}a(x)) \right) \in Y \cup C,\quad Y \cap C = \varnothing</span></div>
+    <p class="legend s3-codl fragment" data-fragment-index="4"><span class="tex-i">Y</span>&nbsp;— множина класів, <span class="tex-i">C</span>&nbsp;— алфавіт кодів причин</p>
     <p class="s3-note fragment" data-fragment-index="4">Запис (1) фіксує порядок компонентів; повне означення <span class="tex-i">\Phi(x)</span> дає порядок перевірок (10).</p>
   </div>
   <p class="src">рівняння (1), п. 2.5.1 статті</p>
@@ -126,44 +129,44 @@
 
     <div class="eq-E two role-T" data-on="1" data-off="1" style="--shr:translate(3px,322px) scale(.48)">
       <p class="eq-lab">базова форма</p>
-      <p class="eq-leg col"><span class="lg"><span class="tex-i">\htmlClass{eqf}{A}</span>&nbsp;<span class="dash">—</span> матриця формальних ознак</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{B}</span>&nbsp;<span class="dash">—</span> матриця ментальних ознак</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-T}{A^{+}}</span>&nbsp;<span class="dash">—</span> псевдообернена матриця</span><span class="lg"><span class="tex-i">\|\cdot\|_{\htmlClass{rg rg-ink}{F}}</span>&nbsp;<span class="dash">—</span> норма Фробеніуса</span></p>
-      <div class="eq-main" style="left:710px"><span class="tex">\min_{\htmlClass{c-T}{T} \in \mathbb{R}^{m \times k}}\left\| \htmlClass{c-human}{B} - \htmlClass{eqk eqf to-tA}{A}\htmlClass{c-T}{T}^{\top} \right\|_{\htmlClass{eqk rg rg-ink to-tRes}{F}}^{2},\quad\quad \htmlClass{eqk c-T to-tT}{\widehat{T}}^{\top} = \htmlClass{eqk rg rg-T to-tAp}{A^{+}}\htmlClass{eqk c-human to-tB}{B}</span></div>
+      <p class="eq-leg col sm"><span class="lg"><span class="tex-i">\htmlClass{eqf}{A} \in \mathbb{R}^{n \times k}</span>&nbsp;<span class="dash">—</span> матриця формальних ознак</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{B} \in \mathbb{R}^{n \times m}</span>&nbsp;<span class="dash">—</span> матриця ментальних ознак</span><span class="lg"><span class="tex-i">\htmlClass{c-T}{T} \in \mathbb{R}^{m \times k}</span>&nbsp;<span class="dash">—</span> матриця переходу</span><span class="lg"><span class="tex-i">\htmlClass{c-T}{\widehat{T}}</span>&nbsp;<span class="dash">—</span> розв’язок найменшої норми Фробеніуса</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-T}{A^{+}}</span>&nbsp;<span class="dash">—</span> псевдообернена до <span class="tex-i">A</span></span><span class="lg"><span class="tex-i">\|\cdot\|_{\htmlClass{rg rg-ink}{F}}</span>&nbsp;<span class="dash">—</span> норма Фробеніуса</span></p>
+      <div class="eq-main" style="left:710px"><span class="tex">\min_{\htmlClass{c-T}{T} \in \mathbb{R}^{m \times k}}\left\| \htmlClass{c-human}{B} - \htmlClass{eqk eqf to-tA}{A}\htmlClass{c-T}{T^{\top}} \right\|_{\htmlClass{eqk rg rg-ink to-tRes}{F}}^{2},\quad\quad \htmlClass{eqk c-T to-tT}{\widehat{T}^{\top}} = \htmlClass{eqk rg rg-T to-tAp}{A^{+}}\htmlClass{eqk c-human to-tB}{B}</span></div>
       <span class="eq-no">(2)</span>
     </div>
 
     <div class="eq-E two role-T" data-on="2" data-off="2" style="--shr:translate(3px,408px) scale(.48)">
       <p class="eq-lab">регуляризована типізована форма</p>
-      <p class="eq-leg col" style="width:690px"><span class="lg"><span class="tex-i">\htmlClass{rg rg-human}{M}</span>&nbsp;<span class="dash">—</span> маска спостережених значень</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{G}</span>&nbsp;<span class="dash">—</span> перетворення ментальних ознак за типом</span><span class="lg"><span class="tex-i">\htmlClass{eqf}{A_{c}}</span>&nbsp;<span class="dash">—</span> центрована матриця формальних ознак</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-T}{\lambda}</span>&nbsp;<span class="dash">—</span> параметр гребеневої регуляризації</span></p>
-      <div class="eq-main f45" style="left:712px"><span class="tex">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\left\| \htmlClass{eqk rg rg-human to-tM}{M} \odot \left( \htmlClass{eqk c-human to-tG}{G}(\htmlClass{c-human}{B}) - \htmlClass{eqk eqf to-tAc}{A_{c}}\htmlClass{c-T}{T}^{\top} \right) \right\|_{F}^{2} + \htmlClass{eqk rg rg-T to-tLam}{\lambda}\left\| \htmlClass{c-T}{T} \right\|_{F}^{2}</span></div>
+      <p class="eq-leg col sm l7" style="width:640px"><span class="lg"><span class="tex-i">\htmlClass{rg rg-human}{M} \in \{0,1\}^{n \times m}</span>&nbsp;<span class="dash">—</span> маска спостережених значень</span><span class="lg"><span class="tex-i">\odot</span>&nbsp;<span class="dash">—</span> поелементний добуток</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{G}</span>&nbsp;<span class="dash">—</span> перетворення ментальних ознак за типом</span><span class="lg"><span class="tex-i">\htmlClass{eqf}{A_{c}}</span>&nbsp;<span class="dash">—</span> центрована матриця формальних ознак</span><span class="lg"><span class="tex-i">\mathbf{1}</span>&nbsp;<span class="dash">—</span> вектор з одиниць</span><span class="lg"><span class="tex-i">\bar{a}</span>&nbsp;<span class="dash">—</span> середнє формальних ознак</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-T}{\lambda} &gt; 0</span>&nbsp;<span class="dash">—</span> параметр гребеневої регуляризації</span></p>
+      <div class="eq-main f45" style="left:690px"><span class="tex">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\left\| \htmlClass{eqk rg rg-human to-tM}{M} \odot \left( \htmlClass{eqk c-human to-tG}{G}(\htmlClass{c-human}{B}) - \htmlClass{eqk eqf to-tAc}{A_{c}}\htmlClass{c-T}{T^{\top}} \right) \right\|_{F}^{2} + \htmlClass{eqk rg rg-T to-tLam}{\lambda}\left\| \htmlClass{c-T}{T} \right\|_{F}^{2}</span></div>
       <span class="eq-no">(3)</span>
     </div>
 
     <div class="eq-E two role-T" data-on="3" data-off="3" style="--shr:translate(3px,494px) scale(.48)">
       <p class="eq-lab">центрована форма реконструкції</p>
-      <p class="eq-leg col" style="width:740px"><span class="lg"><span class="tex-i">\htmlClass{eqf}{a(x)}</span>&nbsp;<span class="dash">—</span> формальні ознаки</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-ink}{\bar{a}}</span>&nbsp;<span class="dash">—</span> середнє на навчальних даних</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{b_{0} = \bar{b}}</span>&nbsp;<span class="dash">—</span> середнє перетворених ментальних ознак (спостережені значення, навчальні дані)</span></p>
-      <div class="eq-main" style="left:802px"><span class="tex">\htmlClass{eqk c-T to-tBh}{\widehat{b}(x)} = \htmlClass{eqk c-T to-tTb}{T}\left( \htmlClass{eqk eqf to-tAx}{a(x)} - \htmlClass{eqk rg rg-ink to-tAbar}{\bar{a}} \right) + \htmlClass{eqk c-human to-tB0}{b_{0}},\quad\quad \htmlClass{c-human}{b_{0}} = \htmlClass{c-human}{\bar{b}}</span></div>
+      <p class="eq-leg col sm" style="width:700px"><span class="lg"><span class="tex-i">\htmlClass{c-T}{\widehat{b}(x)}</span>&nbsp;<span class="dash">—</span> реконструйовані ментальні ознаки</span><span class="lg"><span class="tex-i">\htmlClass{eqf}{a(x)}</span>&nbsp;<span class="dash">—</span> формальні ознаки, вектор із <span class="tex-i">k</span> значень</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-ink}{\bar{a}}</span>&nbsp;<span class="dash">—</span> середнє формальних ознак на навчальних даних</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{b_{0} = \bar{b}}</span>&nbsp;<span class="dash">—</span> середнє перетворених ментальних ознак (спостережені значення, навчальні дані)</span></p>
+      <div class="eq-main" style="left:802px"><span class="tex">\htmlClass{eqk c-T}{\widehat{b}(x)} = \htmlClass{eqk c-T to-tTb}{T}\left( \htmlClass{eqk eqf to-tAx}{a(x)} - \htmlClass{eqk rg rg-ink to-tAbar}{\bar{a}} \right) + \htmlClass{eqk c-human to-tB0}{b_{0}},\quad\quad \htmlClass{c-human}{b_{0}} = \htmlClass{c-human}{\bar{b}}</span></div>
       <span class="eq-no">(4)</span>
     </div>
 
     <div class="eq-E two role-T" data-on="4" data-off="4" style="--shr:translate(3px,580px) scale(.48)">
       <p class="eq-lab">еквіваріантна форма: умова переплетення через штраф</p>
-      <p class="eq-leg col"><span class="lg"><span class="tex-i">\htmlClass{eqf}{J_{i}^{A}}, \htmlClass{c-human}{J_{i}^{B}}</span>&nbsp;<span class="dash">—</span> генератори дії групи Лі у двох просторах</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-T}{\mu}</span>&nbsp;<span class="dash">—</span> вага штрафу</span><span class="lg"><span class="tex-i">g</span>&nbsp;<span class="dash">—</span> кількість генераторів</span></p>
-      <div class="eq-main f45" style="left:672px"><span class="tex">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\left\| \htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top} \right\|_{F}^{2} + \htmlClass{eqk rg rg-T to-tMu}{\mu}\sum_{i = 1}^{g}\left\| \htmlClass{eqk c-T}{T}\htmlClass{eqk eqf to-tJA}{J_{i}^{A}} - \htmlClass{eqk c-human to-tJB}{J_{i}^{B}}\htmlClass{eqk c-T}{T} \right\|_{F}^{2}</span></div>
+      <p class="eq-leg col sm"><span class="lg"><span class="tex-i">\htmlClass{eqf}{J_{i}^{A}} \in \mathbb{R}^{k \times k},\ \htmlClass{c-human}{J_{i}^{B}} \in \mathbb{R}^{m \times m}</span>&nbsp;<span class="dash">—</span> генератори дії групи Лі у двох просторах</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-T}{\mu} \geq 0</span>&nbsp;<span class="dash">—</span> вага штрафу</span><span class="lg"><span class="tex-i">g</span>&nbsp;<span class="dash">—</span> кількість генераторів, <span class="tex-i">i = 1,\ldots,g</span></span></p>
+      <div class="eq-main f45" style="left:650px"><span class="tex">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\left\| \htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T^{\top}} \right\|_{F}^{2} + \htmlClass{eqk rg rg-T to-tMu}{\mu}\sum_{i = 1}^{g}\left\| \htmlClass{eqk c-T}{T}\htmlClass{eqk eqf to-tJA}{J_{i}^{A}} - \htmlClass{eqk c-human to-tJB}{J_{i}^{B}}\htmlClass{eqk c-T}{T} \right\|_{F}^{2}</span></div>
       <span class="eq-no">(5)</span>
     </div>
 
     <div class="eq-E two role-T" data-on="5" data-off="5">
       <p class="eq-sent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></svg>
         <span>Якість реконструкції <span class="tex-i">\htmlClass{c-T}{\eta_{T}}</span> порівнюють з порогом <span class="tex-i">\htmlClass{rg rg-T}{\eta_{0}}</span>, зафіксованим у протоколі аудиту до оцінювання.</span></p>
-      <div class="eq-main f60" style="left:1080px;bottom:98px"><span class="tex">\htmlClass{eqk c-T to-tEta}{\eta_{T}} &lt; \htmlClass{eqk rg rg-T to-tEta0}{\eta_{0}}</span></div>
-      <span class="eq-no">(10)</span>
+      <div class="eq-main f60" style="left:1080px;bottom:98px"><span class="tex">\htmlClass{eqk c-T to-tEta}{\eta_{T}} \geq \htmlClass{eqk rg rg-T to-tEta0}{\eta_{0}}</span></div>
+      <p class="eq-gw">більше значення&nbsp;—<br>краща реконструкція</p>
     </div>
 
-    <div class="eq-step role-T" data-on="1" data-off="1" style="top:494px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>базова форма</span><span class="eq-no">(2)</span><span class="eq-lie"><span class="tex-i">\min_{\htmlClass{c-T}{T} \in \mathbb{R}^{m \times k}}\| \htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top} \|_{F}^{2},\quad \htmlClass{c-T}{\widehat{T}}^{\top} = \htmlClass{rg rg-T}{A^{+}}\htmlClass{c-human}{B}</span></span></div>
-    <div class="eq-step role-T" data-on="2" data-off="2" style="top:580px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>регуляризована типізована форма</span><span class="eq-no">(3)</span><span class="eq-lie"><span class="tex-i">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\| \htmlClass{rg rg-human}{M} \odot ( \htmlClass{c-human}{G}(\htmlClass{c-human}{B}) - \htmlClass{eqf}{A_{c}}\htmlClass{c-T}{T}^{\top} ) \|_{F}^{2} + \htmlClass{rg rg-T}{\lambda}\| \htmlClass{c-T}{T} \|_{F}^{2}</span></span></div>
+    <div class="eq-step role-T" data-on="1" data-off="1" style="top:494px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>базова форма</span><span class="eq-no">(2)</span><span class="eq-lie"><span class="tex-i">\min_{\htmlClass{c-T}{T} \in \mathbb{R}^{m \times k}}\| \htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T^{\top}} \|_{F}^{2},\quad \htmlClass{c-T}{\widehat{T}^{\top}} = \htmlClass{rg rg-T}{A^{+}}\htmlClass{c-human}{B}</span></span></div>
+    <div class="eq-step role-T" data-on="2" data-off="2" style="top:580px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>регуляризована типізована форма</span><span class="eq-no">(3)</span><span class="eq-lie"><span class="tex-i">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\| \htmlClass{rg rg-human}{M} \odot ( \htmlClass{c-human}{G}(\htmlClass{c-human}{B}) - \htmlClass{eqf}{A_{c}}\htmlClass{c-T}{T^{\top}} ) \|_{F}^{2} + \htmlClass{rg rg-T}{\lambda}\| \htmlClass{c-T}{T} \|_{F}^{2}</span></span></div>
     <div class="eq-step role-T" data-on="3" data-off="3" style="top:666px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>центрована форма реконструкції</span><span class="eq-no">(4)</span><span class="eq-lie"><span class="tex-i">\htmlClass{c-T}{\widehat{b}(x)} = \htmlClass{c-T}{T}( \htmlClass{eqf}{a(x)} - \htmlClass{rg rg-ink}{\bar{a}} ) + \htmlClass{c-human}{b_{0}},\quad \htmlClass{c-human}{b_{0}} = \htmlClass{c-human}{\bar{b}}</span></span></div>
-    <div class="eq-step role-T" data-on="4" data-off="4" style="top:752px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>еквіваріантна форма</span><span class="eq-no">(5)</span><span class="eq-lie"><span class="tex-i">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\| \htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top} \|_{F}^{2} + \htmlClass{rg rg-T}{\mu}\sum_{i = 1}^{g}\| \htmlClass{c-T}{T}\htmlClass{eqf}{J_{i}^{A}} - \htmlClass{c-human}{J_{i}^{B}}\htmlClass{c-T}{T} \|_{F}^{2}</span></span></div>
-    <div class="eq-step role-T" data-on="5" data-off="5" style="top:838px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>якість реконструкції</span><span class="eq-no">(10)</span></div>
+    <div class="eq-step role-T" data-on="4" data-off="4" style="top:752px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>еквіваріантна форма</span><span class="eq-no">(5)</span><span class="eq-lie"><span class="tex-i">\htmlClass{c-T}{\widehat{T}} = \operatorname*{arg\,min}_{\htmlClass{c-T}{T}}\| \htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T^{\top}} \|_{F}^{2} + \htmlClass{rg rg-T}{\mu}\sum_{i = 1}^{g}\| \htmlClass{c-T}{T}\htmlClass{eqf}{J_{i}^{A}} - \htmlClass{c-human}{J_{i}^{B}}\htmlClass{c-T}{T} \|_{F}^{2}</span></span></div>
+    <div class="eq-step role-T" data-on="5" data-off="5" style="top:838px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>якість реконструкції</span></div>
 
     <div class="eq-S" data-on="1"><span class="schematic-tag">схема</span>
 
@@ -182,12 +185,12 @@
         <span class="lb op" style="left:440px;top:190px"><span class="fd" style="--t:1.18s"><span class="tex-i">=</span></span></span>
         <span class="lb op" style="left:610px;top:190px"><span class="fd" style="--t:1.3s"><span class="tex-i">\approx</span></span></span>
         <span class="lb" style="left:172px;top:298px"><span class="fd" style="--t:1.1s"><span class="tex-i">\htmlClass{eqf}{A}\colon n \times k</span></span></span>
-        <span class="lb" style="left:355px;top:298px"><span class="fd" style="--t:1.2s"><span class="tex-i">\htmlClass{c-T}{T}^{\top}</span></span></span>
-        <span class="lb" style="left:525px;top:298px"><span class="fd" style="--t:1.3s"><span class="tex-i">\htmlClass{c-T}{\widehat{B}} = \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top}</span></span></span>
+        <span class="lb" style="left:355px;top:298px"><span class="fd" style="--t:1.2s"><span class="tex-i">\htmlClass{c-T}{T^{\top}}</span></span></span>
+        <span class="lb" style="left:525px;top:298px"><span class="fd" style="--t:1.3s"><span class="tex-i">\htmlClass{c-T}{\widehat{B}} = \htmlClass{eqf}{A}\htmlClass{c-T}{T^{\top}}</span></span></span>
         <span class="lb" style="left:695px;top:298px"><span class="fd" style="--t:1.4s"><span class="tex-i">\htmlClass{c-human}{B}\colon n \times m</span></span></span>
         <span class="lb l" style="left:748px;top:190px"><span class="fd" style="--t:1.45s"><i class="ic" data-icon="arrow-left"></i><span class="two">рядки&nbsp;<span class="dash">—</span><br>об’єкти</span></span></span>
-        <span class="lb" style="left:560px;top:24px"><span class="fd" style="--t:1.75s" data-tgt="tAp"><span class="tex-i">\htmlClass{c-T}{\widehat{T}}^{\top} = \htmlClass{rg rg-T}{A^{+}}\htmlClass{c-human}{B}</span></span></span>
-        <span class="lb l" style="left:294px;top:379px"><span class="fd" style="--t:1.6s"><span class="tex-i">\htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T}^{\top}</span></span></span>
+        <span class="lb" style="left:560px;top:24px"><span class="fd" style="--t:1.75s" data-tgt="tAp"><span class="tex-i">\htmlClass{c-T}{\widehat{T}^{\top}} = \htmlClass{rg rg-T}{A^{+}}\htmlClass{c-human}{B}</span></span></span>
+        <span class="lb l" style="left:294px;top:379px"><span class="fd" style="--t:1.6s"><span class="tex-i">\htmlClass{c-human}{B} - \htmlClass{eqf}{A}\htmlClass{c-T}{T^{\top}}</span></span></span>
         <span class="lb l" style="left:438px;top:379px"><span class="fd" style="--t:1.7s"><span class="tex-i">\|\cdot\|_{F}^{2} \to \min</span></span></span>
       </div>
 
@@ -215,11 +218,11 @@
 
       <div class="eq-g" data-on="3" data-off="3">
         <svg width="885" height="444" viewBox="0 0 885 444" aria-hidden="true">
-          <g class="pp" style="--t:1s"><g class="gA" data-grid="5,1,34,80,155" data-tgt="tAx"></g></g>
+          <g class="pp" style="--t:1s"><g class="gA" data-grid="4,1,34,80,172" data-tgt="tAx"></g></g>
           <g class="fd" style="--t:1.05s"><path class="ln-i" d="M120 240H160"/><path class="hd-i" d="M158 233L170 240L158 247Z"/></g>
           <g class="pp" style="--t:1.08s"><rect class="box-i" x="172" y="212" width="80" height="56" rx="10" data-tgt="tAbar"/></g>
           <g class="fd" style="--t:1.12s"><path class="ln-i" d="M256 240H286"/><path class="hd-i" d="M284 233L296 240L284 247Z"/></g>
-          <g class="pp" style="--t:1.16s"><g class="gT" data-grid="3,5,30,300,195"></g></g>
+          <g class="pp" style="--t:1.16s"><g class="gT" data-grid="3,4,30,315,195"></g></g>
           <g class="fd" style="--t:1.2s"><path class="ln-i" d="M454 240H484"/><path class="hd-i" d="M482 233L494 240L482 247Z"/></g>
           <g class="pp" style="--t:1.24s"><g class="gTs" data-grid="3,1,34,500,189"></g></g>
           <g class="fd" style="--t:1.28s"><path class="ln-i" d="M538 240H564"/><path class="hd-i" d="M562 233L574 240L562 247Z"/></g>
@@ -227,7 +230,7 @@
           <g class="fd" style="--t:1.36s"><path class="ln-i" d="M668 240H694"/><path class="hd-i" d="M692 233L704 240L692 247Z"/></g>
           <g class="pp" style="--t:1.4s"><g class="gTo" data-grid="3,1,34,708,189" data-tgt="tBh" data-lane="482"></g></g>
           <g class="fd" style="--t:2.3s"><g class="gT" data-grid="3,1,34,708,189"></g></g>
-          <g class="tok tok1 tokA" data-grid="5,1,34,80,155"></g>
+          <g class="tok tok1 tokA" data-grid="4,1,34,80,172"></g>
           <g class="tok tok2 tokT" data-grid="3,1,34,456,189"></g>
         </svg>
         <span class="lb" style="left:97px;top:356px"><span class="fd" style="--t:1.1s"><span class="tex-i">\htmlClass{eqf}{a(x)}</span>: <span class="tex-i">k</span> значень</span></span>
@@ -254,7 +257,7 @@
         <span class="lb" style="left:482px;top:332px"><span class="fd" style="--t:1.25s"><span class="tex-i">\htmlClass{c-human}{J_{i}^{B}}</span></span></span>
         <span class="lb r" style="left:284px;top:193px"><span class="fd" style="--t:1.3s"><span class="tex-i">\htmlClass{c-T}{T}</span></span></span>
         <span class="lb l" style="left:680px;top:193px"><span class="fd" style="--t:1.35s"><span class="tex-i">\htmlClass{c-T}{T}</span></span></span>
-        <span class="lb" style="left:380px;top:193px"><span class="pp" style="--t:1.4s" data-tgt="tMu"><span class="kpill pT"><span class="tex-i">\mu</span></span></span></span>
+        <span class="lb" style="left:380px;top:10px"><span class="pp" style="--t:1.4s" data-tgt="tMu"><span class="kpill pT"><span class="tex-i">\mu</span></span></span></span>
         <span class="lb" style="left:482px;top:404px"><span class="cap fd two" style="--t:2.15s">умову переплетення <span class="tex-i">\htmlClass{c-T}{T}\htmlClass{eqf}{J_{i}^{A}} = \htmlClass{c-human}{J_{i}^{B}}\htmlClass{c-T}{T}</span><br>накладено наближено, через штраф</span></span>
       </div>
 
@@ -266,7 +269,7 @@
         <span class="lb" style="left:400px;top:102px"><span class="fd" style="--t:1s" data-tgt="tEta0"><span class="tex-i">\htmlClass{rg rg-T}{\eta_{0}}</span></span></span>
         <div class="gmk"><span class="lb"><span data-tgt="tEta"><span class="tex-i">\htmlClass{c-T}{\eta_{T}}</span></span></span><span class="dot"></span></div>
         <span class="lb" style="left:560px;top:226px"><span class="fd" style="--t:1.9s"><span class="nx"><i class="ic" data-icon="check"></i>далі: <span class="tex-i">\htmlClass{c-D}{D}</span></span></span></span>
-        <span class="lb l" style="left:140px;top:322px"><span class="fd" style="--t:2.05s;--o:.6"><span class="brn"><span class="tex-i">\htmlClass{c-mod}{\eta_{T} &lt; \eta_{0}}</span><i class="ic" data-icon="arrow-right"></i><span class="eq-code">TRANSITION_GATE_FAILED</span></span></span></span>
+        <span class="lb l" style="left:140px;top:322px"><span class="fd" style="--t:2.05s;--o:.85"><span class="brn"><span class="tex-i">\htmlClass{c-mod}{\eta_{T} &lt; \eta_{0}}</span><i class="ic" data-icon="arrow-right"></i><span class="eq-code">TRANSITION_GATE_FAILED</span><span class="brt">(10)</span></span></span></span>
         <span class="lb l" style="left:140px;top:380px"><span class="fd cap" style="--t:2.15s">перша перевірка рівня моделі, рис. 1</span></span>
       </div>
     </div>
@@ -277,20 +280,21 @@
 </section>
 
 <section id="s05" class="eqs" data-crumb="operator" data-topic="Компонент дискретизації $D$">
-  <h2><span class="tex-i">\htmlClass{c-D}{D}</span> переводить кожну ознаку в номер інтервалу</h2>
+  <h2><span class="tex-i">\htmlClass{c-D}{D}</span> переводить кожну відібрану ознаку в номер інтервалу</h2>
   <div class="eq-root">
     <span class="fragment eq-k" data-fragment-index="1"></span><span class="fragment eq-k" data-fragment-index="2"></span><span class="fragment eq-k" data-fragment-index="3"></span><span class="fragment eq-k" data-fragment-index="4"></span>
 
     <div class="eq-E role-D" data-on="1" data-off="2" style="--shr:translate(0px,-10px) scale(.94)">
-      <p class="eq-lab">WEDD</p>
-      <p class="eq-leg"><span class="lg"><span class="tex-i">\htmlClass{eqf}{\widetilde{H}_{j}}</span>&nbsp;<span class="dash">—</span> зважена умовна ентропія</span><span class="sep">·</span><span class="lg"><span class="tex-i">\htmlClass{c-human}{\widetilde{p}_{j}}</span>&nbsp;<span class="dash">—</span> оцінка щільності</span><span class="sep">·</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-D}{\alpha}</span>&nbsp;<span class="dash">—</span> ваговий коефіцієнт</span><span class="sep">·</span><span class="lg"><span class="tex-i">\Theta_{j}</span>&nbsp;<span class="dash">—</span> множина кандидатів</span></p>
-      <div class="eq-main" style="left:32px;bottom:56px"><span class="wbar" data-tgt="dAl" data-at="b"><span class="wa"><span class="tex-i">\htmlClass{rg rg-D}{\alpha}</span></span><span class="wb"><span class="tex-i">1 - \alpha</span></span></span><span class="gap"></span><span class="tex">\htmlClass{c-D}{\Psi_{j}}(\htmlClass{c-D}{\theta}) = \htmlClass{eqk rg rg-D to-dAl}{\alpha}\htmlClass{eqk eqf to-dH}{\widetilde{H}_{j}(\htmlClass{c-D}{\theta})} + (1 - \htmlClass{rg rg-D}{\alpha})\htmlClass{eqk c-human to-dP}{\widetilde{p}_{j}(\htmlClass{c-D}{\theta})},\quad \htmlClass{eqk c-D to-dThr ak-2 dl-8}{\theta_{j}^{*}} = \operatorname*{arg\,min}_{\htmlClass{c-D}{\theta} \in \htmlClass{eqk to-dCand}{\Theta_{j}}}\htmlClass{c-D}{\Psi_{j}}(\htmlClass{c-D}{\theta})</span></div>
+      <p class="eq-lab">WEDD&nbsp;<span class="dash">—</span> зважена ентропійно-щільнісна дискретизація</p>
+      <p class="eq-leg sm6"><span class="lg"><span class="tex-i">\htmlClass{eqf}{\widetilde{H}_{j}(\theta)}</span>&nbsp;<span class="dash">—</span> зважена умовна ентропія атрибута рішення після розбиття за порогом <span class="tex-i">\theta</span></span><span class="sep">·</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-D}{\alpha} \in [0,1]</span>&nbsp;<span class="dash">—</span> ваговий коефіцієнт</span><br><span class="lg"><span class="tex-i">\htmlClass{c-human}{\widetilde{p}_{j}(\theta)}</span>&nbsp;<span class="dash">—</span> оцінка щільності значень ознаки в точці <span class="tex-i">\theta</span></span><span class="sep">·</span><span class="lg">обидві нормовано методом min–max на <span class="tex-i">\Theta_{j}</span></span><br><span class="lg"><span class="tex-i">\Theta_{j}</span>&nbsp;<span class="dash">—</span> множина кандидатів</span><span class="sep">·</span><span class="lg"><span class="tex-i">\htmlClass{c-D}{\Psi_{j}}</span>&nbsp;<span class="dash">—</span> критерій</span><span class="sep">·</span><span class="lg"><span class="tex-i">\htmlClass{c-D}{\theta_{j}^{*}}</span>&nbsp;<span class="dash">—</span> обраний поріг</span></p>
+      <div class="eq-main" style="left:32px;bottom:14px"><span class="wbar" data-tgt="dAl" data-at="b"><span class="wa"><span class="tex-i">\htmlClass{rg rg-D}{\alpha}</span></span><span class="wb"><span class="tex-i">1 - \alpha</span></span></span><span class="gap"></span><span class="tex">\htmlClass{c-D}{\Psi_{j}}(\htmlClass{c-D}{\theta}) = \htmlClass{eqk rg rg-D to-dAl}{\alpha}\htmlClass{eqk eqf to-dH}{\widetilde{H}_{j}(\htmlClass{c-D}{\theta})} + (1 - \htmlClass{rg rg-D}{\alpha})\htmlClass{eqk c-human to-dP}{\widetilde{p}_{j}(\htmlClass{c-D}{\theta})},\quad \htmlClass{eqk c-D to-dThr ak-2 dl-8}{\theta_{j}^{*}} = \operatorname*{arg\,min}_{\htmlClass{c-D}{\theta} \in \htmlClass{eqk to-dCand}{\Theta_{j}}}\htmlClass{c-D}{\Psi_{j}}(\htmlClass{c-D}{\theta})</span></div>
       <span class="eq-no">(6)</span>
     </div>
 
     <div class="eq-E role-D e7" data-on="3" data-off="4">
       <p class="eq-lab">символьна сигнатура</p>
-      <div class="eq-main" style="left:1150px;bottom:104px"><span class="tex-i">\htmlClass{eqk c-D to-dS}{s(x)} = (q_{j}(\htmlClass{eqk c-T}{\widehat{b}_{j}(x)}))_{j \in \htmlClass{eqk}{S}},</span></div>
+      <p class="eq-leg sm7"><span class="lg"><span class="tex-i">S \subseteq \{1,\ldots,m\}</span>&nbsp;<span class="dash">—</span> відібрані ознаки</span><span class="sep">·</span><span class="lg"><span class="tex-i">\htmlClass{c-D}{v} \in \{0,\ldots,L_{j}\}</span>&nbsp;<span class="dash">—</span> номер інтервалу</span><br><span class="lg"><span class="tex-i">\htmlClass{c-D}{\theta_{j,1} &lt; \ldots &lt; \theta_{j,L_{j}}}</span>&nbsp;<span class="dash">—</span> вибрані пороги ознаки <span class="tex-i">j</span>,&nbsp; <span class="tex-i">\theta_{j,0} = -\infty,\ \theta_{j,L_{j}+1} = +\infty</span></span></p>
+      <div class="eq-main" style="left:1150px;bottom:104px"><span class="tex-i">\htmlClass{eqk c-D to-dS}{s(x)} = (q_{j}(\htmlClass{eqk c-T}{\widehat{b}_{j}(x)}))_{j \in \htmlClass{eqk}{S}}</span></div>
       <div class="eq-main" style="left:100px"><span class="tex-i">q_{j}(z) = \htmlClass{eqk c-D}{v}</span><span class="zw">якщо</span><span class="tex-i">\htmlClass{eqk c-D to-dTv}{\theta_{j,v}} &lt; \htmlClass{eqk c-T to-dB}{z} \leq\htmlClass{eqk c-D to-dTv1}{\theta_{j,v + 1}}</span></div>
       <span class="eq-no">(7)</span>
     </div>
@@ -308,7 +312,7 @@
           </g>
           <g class="fd" style="--t:1.1s"><path class="ln-i" d="M62 262H1132"/><path class="hd-i" d="M1130 254L1146 262L1130 270Z"/>
             <path class="cand" d="M95 254v16M154 254v16M213 254v16M271 254v16M330 254v16M389 254v16M448 254v16M507 254v16M565 254v16M624 254v16M683 254v16M742 254v16M801 254v16M859 254v16M918 254v16M977 254v16M1036 254v16M1095 254v16"/></g>
-          <g class="fd" style="--t:1.2s"><g data-tgt="dH">
+          <g class="fd" style="--t:1.2s"><g data-tgt="dH" data-via="770,600">
             <circle class="mk-f" cx="160" cy="330" r="9"/><circle class="mk-f" cx="185" cy="330" r="9"/><circle class="mk-f" cx="210" cy="330" r="9"/><circle class="mk-o" cx="232" cy="330" r="9"/><circle class="mk-f" cx="255" cy="330" r="9"/><circle class="mk-f" cx="280" cy="330" r="9"/><circle class="mk-f" cx="305" cy="330" r="9"/>
             <circle class="mk-o" cx="490" cy="330" r="9"/><circle class="mk-o" cx="515" cy="330" r="9"/><circle class="mk-f" cx="540" cy="330" r="9"/><circle class="mk-o" cx="562" cy="330" r="9"/><circle class="mk-o" cx="585" cy="330" r="9"/><circle class="mk-o" cx="610" cy="330" r="9"/><circle class="mk-o" cx="635" cy="330" r="9"/>
             <circle class="mk-f" cx="810" cy="330" r="9"/><circle class="mk-f" cx="835" cy="330" r="9"/><circle class="mk-f" cx="860" cy="330" r="9"/><circle class="mk-f" cx="882" cy="330" r="9"/><circle class="mk-o" cx="905" cy="330" r="9"/><circle class="mk-f" cx="930" cy="330" r="9"/><circle class="mk-f" cx="955" cy="330" r="9"/>
@@ -352,26 +356,27 @@
 
     <div class="eq-E two role-R" data-on="1" data-off="1" style="--shr:translate(3px,322px) scale(.48)">
       <p class="eq-lab">продукційне правило</p>
-      <p class="eq-leg col" style="width:740px"><span class="lg"><span class="tex-i">\htmlClass{rg rg-R}{K_{r}}</span>&nbsp;<span class="dash">—</span> ознаки умов правила</span><span class="lg"><span class="tex-i">\htmlClass{c-R}{v_{r,j}}</span>&nbsp;<span class="dash">—</span> номери інтервалів</span><span class="lg"><span class="tex-i">d_{model}(x)</span>&nbsp;<span class="dash">—</span> рішення моделі, а не еталонна мітка</span></p>
-      <div class="eq-main" style="left:790px"><span class="tex-i">r\colon</span><span class="ob"><span class="obr"></span><span class="obl">антецедент</span><span class="tex-i">\displaystyle\bigwedge_{j \in \htmlClass{eqk rg rg-R to-rK at-t10}{K_{r}}}\left\lbrack \htmlClass{eqk c-D to-rS}{s_{j}(x)} = \htmlClass{eqk c-R to-rV}{v_{r,j}} \right\rbrack</span></span><span class="tex-i">\Rightarrow</span><span class="ob"><span class="obr"></span><span class="obl">консеквент</span><span class="tex-i">\htmlClass{eqk to-rDm ac-ink}{d_{model}}(x) = \htmlClass{eqk c-lab to-rY}{y_{r}}</span></span></div>
+      <p class="eq-leg col sm" style="width:700px"><span class="lg"><span class="tex-i">\htmlClass{rg rg-R}{K_{r}} \subseteq S,\ K_{r} \neq \varnothing</span>&nbsp;<span class="dash">—</span> ознаки умов правила</span><span class="lg"><span class="tex-i">\htmlClass{c-R}{v_{r,j}}</span>&nbsp;<span class="dash">—</span> номери інтервалів</span><span class="lg"><span class="tex-i">d_{\mathit{model}}(x)</span>&nbsp;<span class="dash">—</span> рішення моделі, а не еталонна мітка</span><span class="lg"><span class="tex-i">\htmlClass{c-lab}{y_{r}} \in Y</span>&nbsp;<span class="dash">—</span> клас у консеквенті</span></p>
+      <div class="eq-main" style="left:790px"><span class="tex-i">r\colon</span><span class="ob"><span class="obr"></span><span class="obl">антецедент</span><span class="tex-i">\displaystyle\bigwedge_{j \in \htmlClass{eqk rg rg-R to-rK at-t10}{K_{r}}}\left\lbrack \htmlClass{eqk c-D to-rS}{s_{j}(x)} = \htmlClass{eqk c-R to-rV}{v_{r,j}} \right\rbrack</span></span><span class="tex-i">\Rightarrow</span><span class="ob"><span class="obr"></span><span class="obl">консеквент</span><span class="tex-i">\vphantom{\displaystyle\bigwedge_{j \in K_{r}}}\htmlClass{eqk to-rDm ac-ink}{d_{\mathit{model}}}(x) = \htmlClass{eqk c-lab to-rY}{y_{r}}</span></span></div>
       <span class="eq-no">(8)</span>
     </div>
 
     <div class="eq-E two role-R" data-on="2" data-off="2" style="--shr:translate(3px,408px) scale(.48)">
-      <p class="eq-lab">критерій допуску</p>
-      <p class="eq-leg col"><span class="lg"><span class="tex-i">\htmlClass{rg rg-R}{Supp(r)}</span>&nbsp;<span class="dash">—</span> підтримка</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-R}{Conf(r)}</span>&nbsp;<span class="dash">—</span> достовірність</span><span class="lg">протокол обирає один варіант</span></p>
-      <div class="eq-main f44" style="left:498px"><span class="zw">(а)</span><span class="tex-i">\htmlClass{rg rg-R}{Conf(r)} \geq \htmlClass{eqk rg rg-R to-rA}{\tau},\ \ \htmlClass{rg rg-R}{Supp(r)} \geq \htmlClass{eqk rg rg-R to-rA}{\sigma_{\min}}</span><span class="gap"></span><span class="zw">(б)</span><span class="tex-i">|U_{r}\backslash X_{\htmlClass{c-lab}{y_{r}}}| \leq \htmlClass{eqk rg rg-R to-rB}{\beta}\,|U_{r}|</span></div>
-      <span class="eq-no">(9)</span>
+      <p class="eq-lab">критерій допуску: (а) або (б)&nbsp;<span class="dash">—</span> задає протокол аудиту</p>
+      <p class="eq-leg col sm" style="width:560px"><span class="lg"><span class="tex-i">\htmlClass{rg rg-R}{\mathit{Supp}(r)}</span>&nbsp;<span class="dash">—</span> підтримка</span><span class="lg"><span class="tex-i">\htmlClass{rg rg-R}{\mathit{Conf}\,(r)}</span>&nbsp;<span class="dash">—</span> достовірність</span><span class="lg"><span class="tex-i">\tau,\ \sigma_{\min}</span>&nbsp;<span class="dash">—</span> поріг достовірності й мінімальна підтримка</span></p>
+      <p class="eq-leg col sm c2"><span class="lg"><span class="tex-i">U_{r}</span>&nbsp;<span class="dash">—</span> об’єкти вибірки, сигнатури яких задовольняють антецедент</span><span class="lg"><span class="tex-i">X_{y} = \{ x : d_{\mathit{model}}(x) = y \}</span>&nbsp;<span class="dash">—</span> об’єкти з рішенням моделі <span class="tex-i">y</span></span><span class="lg"><span class="tex-i">\beta</span>&nbsp;<span class="dash">—</span> межа частки об’єктів з іншим рішенням серед <span class="tex-i">U_{r}</span> (VPRS)</span></p>
+      <div class="eq-main f44" style="left:466px;bottom:22px"><span class="zw">(а)</span><span class="tex-i">\htmlClass{rg rg-R}{\mathit{Conf}\,(r)} \geq \htmlClass{eqk rg rg-R to-rA}{\tau},\ \ \htmlClass{rg rg-R}{\mathit{Supp}(r)} \geq \htmlClass{eqk rg rg-R to-rA}{\sigma_{\min}}</span><span class="gap"></span><span class="zw">(б)</span><span class="tex-i">|U_{r} \setminus X_{\htmlClass{c-lab}{y_{r}}}| \leq \htmlClass{eqk rg rg-R to-rB}{\beta}\,|U_{r}|</span></div>
+      <span class="eq-no" style="bottom:30px">(9)</span>
     </div>
 
     <div class="eq-E two role-R" data-on="3" data-off="3">
       <p class="eq-lab">точний збіг</p>
-      <p class="eq-leg col"><span class="lg"><span class="tex-i">\htmlClass{c-R}{\mathcal{R}_{=}(x)}</span>&nbsp;<span class="dash">—</span> допущені правила, антецедент яких виконується на <span class="tex-i">\htmlClass{c-D}{s(x)}</span></span><span class="lg"><span class="tex-i">\htmlClass{c-lab}{\forall j \in K_{r}}</span>&nbsp;<span class="dash">—</span> виконано всі умови</span></p>
-      <div class="eq-main" style="left:720px"><span class="tex">\htmlClass{eqk c-R to-rReq at-tl}{\mathcal{R}_{=}(x)} = \{ r \in \htmlClass{eqk c-R to-rBase}{\mathcal{R}} : \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R}{v_{r,j}}\ \htmlClass{eqk c-lab to-rAll}{\forall j \in K_{r}}\}</span></div>
+      <p class="eq-leg col sm"><span class="lg"><span class="tex-i">\htmlClass{c-R}{\mathcal{R}_{=}(x)}</span>&nbsp;<span class="dash">—</span> допущені правила, антецедент яких виконується на <span class="tex-i">\htmlClass{c-D}{s(x)}</span></span><span class="lg"><span class="tex-i">\htmlClass{c-R}{\mathcal{R}}</span>&nbsp;<span class="dash">—</span> база допущених правил</span><span class="lg"><span class="tex-i">\htmlClass{c-lab}{\forall j \in K_{r}}</span>&nbsp;<span class="dash">—</span> виконано всі умови</span></p>
+      <div class="eq-main" style="left:720px"><span class="tex">\htmlClass{eqk c-R to-rReq at-tl}{\mathcal{R}_{=}(x)} = \{ r \in \htmlClass{eqk c-R ac-ink to-rBase}{\mathcal{R}} : \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R}{v_{r,j}}\ \htmlClass{eqk c-lab to-rAll}{\forall j \in K_{r}}\}</span></div>
     </div>
 
-    <div class="eq-step role-R" data-on="1" data-off="1" style="top:494px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>продукційне правило</span><span class="eq-no">(8)</span><span class="eq-lie"><span class="tex-i">r\colon \bigwedge_{j \in \htmlClass{rg rg-R}{K_{r}}}\lbrack \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R}{v_{r,j}} \rbrack \Rightarrow d_{model}(x) = \htmlClass{c-lab}{y_{r}}</span></span><span class="eq-no">(8)</span></div>
-    <div class="eq-step role-R" data-on="2" data-off="2" style="top:580px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>критерій допуску</span><span class="eq-no">(9)</span><span class="eq-lie"><span class="zw">(а)</span><span class="tex-i">\htmlClass{rg rg-R}{Conf(r)} \geq \htmlClass{rg rg-R}{\tau},\ \htmlClass{rg rg-R}{Supp(r)} \geq \htmlClass{rg rg-R}{\sigma_{\min}}</span><span class="zw">(б)</span><span class="tex-i">|U_{r}\backslash X_{\htmlClass{c-lab}{y_{r}}}| \leq \htmlClass{rg rg-R}{\beta}\,|U_{r}|</span></span></div>
+    <div class="eq-step role-R" data-on="1" data-off="1" style="top:494px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>продукційне правило</span><span class="eq-no">(8)</span><span class="eq-lie"><span class="tex-i">r\colon \bigwedge_{j \in \htmlClass{rg rg-R}{K_{r}}}\lbrack \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R}{v_{r,j}} \rbrack \Rightarrow d_{\mathit{model}}(x) = \htmlClass{c-lab}{y_{r}}</span></span></div>
+    <div class="eq-step role-R" data-on="2" data-off="2" style="top:580px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>критерій допуску</span><span class="eq-no">(9)</span><span class="eq-lie"><span class="zw">(а)</span><span class="tex-i">\htmlClass{rg rg-R}{\mathit{Conf}\,(r)} \geq \htmlClass{rg rg-R}{\tau},\ \htmlClass{rg rg-R}{\mathit{Supp}(r)} \geq \htmlClass{rg rg-R}{\sigma_{\min}}</span><span class="zw">(б)</span><span class="tex-i">|U_{r} \setminus X_{\htmlClass{c-lab}{y_{r}}}| \leq \htmlClass{rg rg-R}{\beta}\,|U_{r}|</span></span></div>
     <div class="eq-step role-R" data-on="3" data-off="3" style="top:666px"><span class="eq-rl"><i class="ic" data-icon="arrow-right"></i>точний збіг</span></div>
 
     <div class="eq-S" data-on="1"><span class="schematic-tag">схема</span>
@@ -416,15 +421,15 @@
         <div class="sbox fd" data-tgt="rBase" style="--t:.8s;left:20px;top:74px;width:220px;height:250px">база допущених<br>правил <span class="tex-i">\htmlClass{c-R}{\mathcal{R}}</span></div>
         <span class="tcard adm fd" style="--t:.85s;left:46px;top:240px"><span class="fg"><span class="tex-i">r</span></span><span class="fr"><span class="tex-i">r</span></span></span>
         <span class="tcard adm fd" style="--t:.85s;left:128px;top:240px"><span class="fg"><span class="tex-i">r''</span></span><span class="fr"><span class="tex-i">r''</span></span></span>
-        <div class="rcd fd mcard" data-tgt="rReq" style="--t:.9s;left:262px;top:74px;width:608px;height:112px">
+        <div class="rcd fd mcard" data-tgt="rReq" style="--t:.9s;left:262px;top:74px;width:624px;height:124px">
           <span class="rn"><span class="tex-i">r</span></span>
-          <span class="cel" style="left:50px;top:34px;width:204px"><span class="tex-i">\left\lbrack \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R}{v_{r,j}} \right\rbrack</span></span>
-          <span class="cop" style="left:254px;top:34px;width:34px"><span class="tex-i">\wedge</span></span>
-          <span class="cel" style="left:288px;top:34px;width:210px"><span class="tex-i">\left\lbrack \htmlClass{c-D}{s_{j'}(x)} = \htmlClass{c-R}{v_{r,j'}} \right\rbrack</span></span>
-          <span class="cop" style="left:498px;top:34px;width:40px"><span class="tex-i">\Rightarrow</span></span>
-          <span class="ycel" style="left:538px;top:34px;width:58px"><span class="tex-i">\htmlClass{c-lab}{y_{r}}</span><span class="yfill fd" style="--t:2.05s"><span class="tex-i">y_{r}</span></span></span>
-          <span class="ckb pp" style="--t:1.55s;left:226px;top:14px"><i class="ic" data-icon="check"></i></span>
-          <span class="ckb pp" data-tgt="rAll" style="--t:1.85s;left:470px;top:14px"><i class="ic" data-icon="check"></i></span>
+          <span class="cel" style="left:50px;top:48px;width:204px"><span class="tex-i">\left\lbrack \htmlClass{c-D}{s_{j}(x)} = \htmlClass{c-R}{v_{r,j}} \right\rbrack</span></span>
+          <span class="cop" style="left:254px;top:48px;width:34px"><span class="tex-i">\wedge</span></span>
+          <span class="cel" style="left:288px;top:48px;width:210px"><span class="tex-i">\left\lbrack \htmlClass{c-D}{s_{j'}(x)} = \htmlClass{c-R}{v_{r,j'}} \right\rbrack</span></span>
+          <span class="cop" style="left:498px;top:48px;width:40px"><span class="tex-i">\Rightarrow</span></span>
+          <span class="ycel" style="left:538px;top:48px;width:58px"><span class="tex-i">\htmlClass{c-lab}{y_{r}}</span><span class="yfill fd" style="--t:2.05s"><span class="tex-i">y_{r}</span></span></span>
+          <span class="ckb pp" style="--t:1.55s;left:224px;top:8px"><i class="ic" data-icon="check"></i></span>
+          <span class="ckb pp" data-tgt="rAll" style="--t:1.85s;left:468px;top:8px"><i class="ic" data-icon="check"></i></span>
         </div>
         <span class="lb l" style="left:312px;top:240px"><span class="sx stup" style="--t:1.05s"><span class="tex-i">\htmlClass{c-D}{s(x)} = (v,\ v',\ \ldots)</span></span></span>
         <span class="lb l" style="left:312px;top:320px"><span class="fd" style="--t:2.2s"><span class="xm"><i class="ic" data-icon="check"></i>точний збіг</span></span></span>
@@ -446,7 +451,7 @@
     <div class="f7-g " data-g="e1" data-fx="gx" style="left:175px;top:109px;width:73px;height:24px"><svg class="f7-s" width="73" height="24" viewBox="245 284 73 24" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M257,296 L292.5,296"/><path class="hd" d="M305.5,296 L289.5,303.5 L289.5,288.5 Z"/></svg><svg class="f7-s f7-lit" width="73" height="24" viewBox="245 284 73 24" aria-hidden="true"><path class="ln-l" d="M257,296 L290.5,296"/><path class="hd-l" d="M305.5,296 L286.5,306 L286.5,286 Z"/></svg></div>
     <div class="f7-g " data-g="e2" data-fx="gy" style="left:390px;top:184px;width:95px;height:52px"><svg class="f7-s" width="95" height="52" viewBox="460 359 95 52" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M472,371 L472,385.75"/><path class="hd" d="M472,398.75 L464.5,382.75 L479.5,382.75 Z"/></svg><svg class="f7-s f7-lit" width="95" height="52" viewBox="460 359 95 52" aria-hidden="true"><path class="ln-l" d="M472,371 L472,383.75"/><path class="hd-l" d="M472,398.75 L462,379.75 L482,379.75 Z"/></svg><div class="f7-t el " style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div><div class="f7-t el f7-lit" style="left:46px;top:10.5px;width:48px;height:32px"><span class="ln">ні</span></div></div>
     <div class="f7-g " data-g="s" data-fx="pop" style="left:22px;top:84px;width:170px;height:74px;transform-origin:50% 50%"><svg class="f7-s" width="170" height="74" viewBox="92 259 170 74" aria-hidden="true"><rect class="st" x="97" y="264" width="160" height="64" rx="32"/></svg><svg class="f7-s f7-lit" width="170" height="74" viewBox="92 259 170 74" aria-hidden="true"><rect class="st-l" x="97" y="264" width="160" height="64" rx="32"/></svg><div class="f7-t sx" style="left:5px;top:5px;width:160px;height:64px"><span class="ln">Об’єкт <span class="tex-i">x</span></span></div></div>
-    <div class="f7-g lo" data-g="q1" data-fx="pop" style="left:230px;top:39px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="300 214 344 164" aria-hidden="true"><polygon class="dia" points="472,221 637,296 472,371 307,296"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="300 214 344 164" aria-hidden="true"><polygon class="dia-l" points="472,221 637,296 472,371 307,296"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln"><span class="tex-i">a(x),\ \hat{b}(x)</span></span><span class="ln">скінченні?</span></div></div>
+    <div class="f7-g lo" data-g="q1" data-fx="pop" style="left:230px;top:39px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="300 214 344 164" aria-hidden="true"><polygon class="dia" points="472,221 637,296 472,371 307,296"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="300 214 344 164" aria-hidden="true"><polygon class="dia-l" points="472,221 637,296 472,371 307,296"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln"><span class="tex-i">a(x),\ \widehat{b}(x)</span></span><span class="ln">скінченні?</span></div></div>
     <div class="f7-g lo" data-g="c1" data-fx="pop" style="left:269px;top:212px;width:266px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="266" height="80" viewBox="339 387 266 80" aria-hidden="true"><rect class="cb" x="352" y="400" width="240" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="266" height="80" viewBox="339 387 266 80" aria-hidden="true"><rect class="ring" x="344" y="392" width="256" height="70" rx="20"/><rect class="cb-l" x="352" y="400" width="240" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:240px;height:54px"><span class="ln">INPUT_NONFINITE</span></div></div>
    </div>
    <div class="f7-lvl" data-lvl="f2" style="left:624px;top:175px;width:1227px;height:299px">
@@ -476,12 +481,12 @@
     <div class="f7-g " data-g="e16" data-fx="gx" style="left:881px;top:580px;width:83px;height:24px"><svg class="f7-s" width="83" height="24" viewBox="951 816 83 24" aria-hidden="true" style="transform-origin:12px 12px"><path class="ln" d="M963,828 L1008.5,828"/><path class="hd" d="M1021.5,828 L1005.5,835.5 L1005.5,820.5 Z"/></svg><svg class="f7-s f7-lit" width="83" height="24" viewBox="951 816 83 24" aria-hidden="true"><path class="ln-l" d="M963,828 L1006.5,828"/><path class="hd-l" d="M1021.5,828 L1002.5,838 L1002.5,818 Z"/></svg></div>
     <div class="f7-g " data-g="e17" data-fx="gx" style="left:1242px;top:580px;width:83px;height:24px"><svg class="f7-s" width="83" height="24" viewBox="1312 816 83 24" aria-hidden="true" style="transform-origin:71px 12px"><path class="ln" d="M1383,828 L1337.5,828"/><path class="hd" d="M1324.5,828 L1340.5,820.5 L1340.5,835.5 Z"/></svg><svg class="f7-s f7-lit" width="83" height="24" viewBox="1312 816 83 24" aria-hidden="true"><path class="ln-l" d="M1383,828 L1339.5,828"/><path class="hd-l" d="M1324.5,828 L1343.5,818 L1343.5,838 Z"/></svg></div>
     <div class="f7-g " data-g="e18" data-fx="fade" style="left:1311px;top:392px;width:74px;height:24px"><svg class="f7-s" width="74" height="24" viewBox="1381 628 74 24" aria-hidden="true"><path class="ln dsh" d="M1393,640 L1443,640"/></svg></div>
-    <div class="f7-g " data-g="sig" data-fx="pop" style="left:550px;top:236px;width:360px;height:48px;transform-origin:50% 50%"><svg class="f7-s" width="360" height="48" viewBox="620 472 360 48" aria-hidden="true"><rect class="sp" x="624" y="476" width="352" height="40" rx="20"/></svg><svg class="f7-s f7-lit" width="360" height="48" viewBox="620 472 360 48" aria-hidden="true"><rect class="sp-l" x="624" y="476" width="352" height="40" rx="20"/></svg><div class="f7-t sg" style="left:4px;top:4px;width:352px;height:40px"><span class="ln">сигнатура <span class="tex-i">s(x) = \htmlClass{c-D}{D}(\hat{b}(x))</span></span></div></div>
+    <div class="f7-g " data-g="sig" data-fx="pop" style="left:550px;top:236px;width:360px;height:48px;transform-origin:50% 50%"><svg class="f7-s" width="360" height="48" viewBox="620 472 360 48" aria-hidden="true"><rect class="sp" x="624" y="476" width="352" height="40" rx="20"/></svg><svg class="f7-s f7-lit" width="360" height="48" viewBox="620 472 360 48" aria-hidden="true"><rect class="sp-l" x="624" y="476" width="352" height="40" rx="20"/></svg><div class="f7-t sg" style="left:4px;top:4px;width:352px;height:40px"><span class="ln">сигнатура <span class="tex-i">s(x) = \htmlClass{c-D}{D}(\widehat{b}(x))</span></span></div></div>
     <div class="f7-g lo" data-g="q5" data-fx="pop" style="left:256px;top:322px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="326 558 344 164" aria-hidden="true"><polygon class="dia" points="498,565 663,640 498,715 333,640"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="326 558 344 164" aria-hidden="true"><polygon class="dia-l" points="498,565 663,640 498,715 333,640"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">Є точний</span><span class="ln">збіг?</span></div></div>
     <div class="f7-g lo" data-g="q6" data-fx="pop" style="left:646px;top:322px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="716 558 344 164" aria-hidden="true"><polygon class="dia" points="888,565 1053,640 888,715 723,640"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="716 558 344 164" aria-hidden="true"><polygon class="dia-l" points="888,565 1053,640 888,715 723,640"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">Один</span><span class="ln">консеквент?</span></div></div>
     <div class="f7-g lab" data-g="out" data-fx="pop" style="left:1040px;top:346px;width:296px;height:116px;transform-origin:50% 50%"><svg class="f7-s" width="296" height="116" viewBox="1110 582 296 116" aria-hidden="true"><rect class="ob" x="1123" y="595" width="270" height="90" rx="14"/></svg><svg class="f7-s f7-lit" width="296" height="116" viewBox="1110 582 296 116" aria-hidden="true"><rect class="ring" x="1115" y="587" width="286" height="106" rx="22"/><rect class="ob-l" x="1123" y="595" width="270" height="90" rx="14"/></svg><div class="f7-t ot" style="left:13px;top:13px;width:270px;height:90px"><span class="ln">Мітка класу</span><span class="ln">за правилом</span></div></div>
-    <div class="f7-g " data-g="note" data-fx="pop" style="left:1378px;top:363px;width:362px;height:82px;transform-origin:50% 50%"><div class="f7-t nt" style="left:1px;top:1px;width:360px;height:80px"><span class="ln">узгодженість з <span class="tex-i">d_{model}(x)</span></span><span class="ln">вимірюється</span></div></div>
-    <div class="f7-g lo" data-g="q7" data-fx="pop" style="left:256px;top:510px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="326 746 344 164" aria-hidden="true"><polygon class="dia" points="498,753 663,828 498,903 333,828"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="326 746 344 164" aria-hidden="true"><polygon class="dia-l" points="498,753 663,828 498,903 333,828"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">М’який збіг у</span><span class="ln">межах допуску?</span></div></div>
+    <div class="f7-g " data-g="note" data-fx="pop" style="left:1378px;top:363px;width:362px;height:82px;transform-origin:50% 50%"><div class="f7-t nt" style="left:1px;top:1px;width:360px;height:80px"><span class="ln">узгодженість з <span class="tex-i">d_{\mathit{model}}(x)</span></span><span class="ln">вимірюється</span></div></div>
+    <div class="f7-g lo" data-g="q7" data-fx="pop" style="left:256px;top:510px;width:344px;height:164px;transform-origin:50% 50%"><svg class="f7-s" width="344" height="164" viewBox="326 746 344 164" aria-hidden="true"><polygon class="dia" points="498,753 663,828 498,903 333,828"/></svg><svg class="f7-s f7-lit" width="344" height="164" viewBox="326 746 344 164" aria-hidden="true"><polygon class="dia-l" points="498,753 663,828 498,903 333,828"/></svg><div class="f7-t dq" style="left:42px;top:42px;width:260px;height:80px"><span class="ln">М’який збіг у</span><span class="ln">межах допуску <span class="tex-i">\varepsilon</span>?</span></div></div>
     <div class="f7-g lo" data-g="c7" data-fx="pop" style="left:18px;top:552px;width:198px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="198" height="80" viewBox="88 788 198 80" aria-hidden="true"><rect class="cb" x="101" y="801" width="172" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="198" height="80" viewBox="88 788 198 80" aria-hidden="true"><rect class="ring" x="93" y="793" width="188" height="70" rx="20"/><rect class="cb-l" x="101" y="801" width="172" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:172px;height:54px"><span class="ln">MATCH_NONE</span></div></div>
     <div class="f7-g lo" data-g="c6" data-fx="pop" style="left:640px;top:552px;width:266px;height:80px;transform-origin:50% 50%"><svg class="f7-s" width="266" height="80" viewBox="710 788 266 80" aria-hidden="true"><rect class="cb" x="723" y="801" width="240" height="54" rx="12"/></svg><svg class="f7-s f7-lit" width="266" height="80" viewBox="710 788 266 80" aria-hidden="true"><rect class="ring" x="715" y="793" width="256" height="70" rx="20"/><rect class="cb-l" x="723" y="801" width="240" height="54" rx="12"/></svg><div class="f7-t cd" style="left:13px;top:13px;width:240px;height:54px"><span class="ln">MATCH_SOFT_ONLY</span></div></div>
     <div class="f7-g hum" data-g="exp" data-fx="pop" style="left:940px;top:534px;width:326px;height:116px;transform-origin:50% 50%"><svg class="f7-s" width="326" height="116" viewBox="1010 770 326 116" aria-hidden="true"><rect class="eb" x="1023" y="783" width="300" height="90" rx="14"/></svg><svg class="f7-s f7-lit" width="326" height="116" viewBox="1010 770 326 116" aria-hidden="true"><rect class="ring" x="1015" y="775" width="316" height="106" rx="22"/><rect class="eb-l" x="1023" y="783" width="300" height="90" rx="14"/></svg><div class="f7-t et" style="left:13px;top:13px;width:300px;height:90px"><span class="ln">Експертний перегляд</span><span class="ln">(«людина в контурі»)</span></div></div>
@@ -639,12 +644,12 @@
 <g class="fragment dg fx-fade" data-fragment-index="2" style="--t:0.45s"><text x="775" y="284" class="f2-ttl nt" data-in="b2">Подання</text><text x="775" y="388" class="f2-b" data-in="b2"><tspan class="mi">A</tspan> (формальна модель <tspan class="mi">f</tspan>)</text><text x="775" y="430" class="f2-b" data-in="b2"><tspan class="mi">B</tspan> (ментальні ознаки)</text></g>
 </g>
 <g class="f2-st" data-v="2">
-<g class="fragment dg fx-fade" data-fragment-index="3" style="--t:1.25s"><text x="1219" y="284" class="f2-ttl t" data-in="b3">Перехід <tspan class="mi">T</tspan></text><text x="1219" y="344" class="f2-b" data-in="b3">базовий,</text><text x="1219" y="380" class="f2-b" data-in="b3">регуляризований,</text><text x="1219" y="416" class="f2-b" data-in="b3">еквіваріантний;</text><text x="1219" y="465" class="f2-m f2-hat-host" data-in="b3"><tspan class="mi hb">b</tspan> = <tspan class="mi">T</tspan> <tspan class="mi">a</tspan></text></g>
-<g class="fragment dg fx-fade" data-fragment-index="4" style="--t:0.45s"><text x="1641.5" y="284" class="f2-ttl d" data-in="b4">Дискретизація <tspan class="mi">D</tspan> (WEDD)</text><text x="1641.5" y="410" class="f2-m f2-hat-host" data-in="b4"><tspan class="mi">s</tspan> = <tspan class="mi">D</tspan>(<tspan class="mi hb">b</tspan>)</text></g>
+<g class="fragment dg fx-fade" data-fragment-index="3" style="--t:1.25s"><text x="1219" y="284" class="f2-ttl t" data-in="b3">Перехід <tspan class="mi">T</tspan></text><text x="1219" y="344" class="f2-b" data-in="b3">базовий,</text><text x="1219" y="380" class="f2-b" data-in="b3">регуляризований,</text><text x="1219" y="416" class="f2-b" data-in="b3">еквіваріантний;</text><text x="1219" y="465" class="f2-m f2-hat-host" data-in="b3"><tspan class="mi hb">b</tspan> <tspan class="kx">=</tspan> <tspan class="mi">T</tspan> <tspan class="mi">a</tspan></text></g>
+<g class="fragment dg fx-fade" data-fragment-index="4" style="--t:0.45s"><text x="1641.5" y="284" class="f2-ttl d" data-in="b4">Дискретизація <tspan class="mi">D</tspan> (WEDD)</text><text x="1641.5" y="410" class="f2-m f2-hat-host" data-in="b4"><tspan class="mi">s</tspan> <tspan class="kx">=</tspan> <tspan class="mi">D</tspan><tspan class="kx">(</tspan><tspan class="mi hb">b</tspan><tspan class="kx">)</tspan></text></g>
 </g>
 <g class="f2-st" data-v="3">
 <g class="fragment dg fx-fade" data-fragment-index="5" style="--t:1.25s"><text x="1568" y="686" class="f2-ttl r" data-in="b5">База правил</text><text x="1568" y="801" class="f2-b" data-in="b5">(грубі множини, VPRS)</text></g>
-<g class="fragment dg fx-fade" data-fragment-index="6" style="--t:0.45s"><text x="960" y="686" class="f2-ttl r" data-in="b6">Маршрутизатор</text><text x="960" y="780" class="f2-b" data-in="b6"><tspan class="kx">Φ</tspan>(<tspan class="mi">x</tspan>) – мітка класу за правилом</text><text x="960" y="822" class="f2-b" data-in="b6">або код причини</text></g>
+<g class="fragment dg fx-fade" data-fragment-index="6" style="--t:0.45s"><text x="960" y="686" class="f2-ttl r" data-in="b6">Маршрутизатор</text><text x="960" y="780" class="f2-b" data-in="b6"><tspan class="kx">Φ</tspan><tspan class="kx">(</tspan><tspan class="mi">x</tspan><tspan class="kx">)</tspan>&nbsp;— мітка класу за правилом</text><text x="960" y="822" class="f2-b" data-in="b6">або код причини</text></g>
 </g>
 <g class="f2-st" data-v="4">
 <g class="fragment dg fx-fade" data-fragment-index="7" style="--t:1.25s"><text x="352" y="686" class="f2-ttl nt" data-in="b7">Сертифікат аудиту</text></g>
@@ -666,7 +671,7 @@
       <svg viewBox="0 0 700 460" aria-label="Схема: множина Q і покрита підмножина">
         <rect id="cd10-rect" class="qset" x="4" y="4" width="692" height="452" rx="18"/>
         <ellipse class="qcov" cx="300" cy="250" rx="220" ry="160"/>
-        <g class="dots"><circle class="dt out" cx="143" cy="38" r="7"/><circle class="dt out" cx="180" cy="42" r="7"/><circle class="dt out" cx="231" cy="40" r="7"/><circle class="dt out" cx="282" cy="32" r="7"/><circle class="dt out" cx="343" cy="49" r="7"/><circle class="dt out" cx="386" cy="35" r="7"/><circle class="dt out" cx="451" cy="52" r="7"/><circle class="dt out" cx="501" cy="39" r="7"/><circle class="dt out" cx="46" cy="103" r="7"/><circle class="dt out" cx="157" cy="92" r="7"/><circle class="dt out" cx="407" cy="91" r="7"/><circle class="dt out" cx="468" cy="100" r="7"/><circle class="dt out" cx="503" cy="97" r="7"/><circle class="dt out" cx="562" cy="105" r="7"/><circle class="dt out" cx="619" cy="90" r="7"/><circle class="dt out" cx="37" cy="156" r="7"/><circle class="dt out" cx="81" cy="149" r="7"/><circle class="dt in" cx="200" cy="151" r="7"/><circle class="dt in" cx="254" cy="145" r="7"/><circle class="dt in" cx="300" cy="152" r="7"/><circle class="dt in" cx="348" cy="148" r="7"/><circle class="dt in" cx="406" cy="160" r="7"/><circle class="dt in" cx="447" cy="153" r="7"/><circle class="dt out" cx="554" cy="161" r="7"/><circle class="dt out" cx="610" cy="144" r="7"/><circle class="dt out" cx="648" cy="154" r="7"/><circle class="dt out" cx="38" cy="203" r="7"/><circle class="dt in" cx="137" cy="205" r="7"/><circle class="dt in" cx="199" cy="210" r="7"/><circle class="dt in" cx="252" cy="212" r="7"/><circle class="dt in" cx="295" cy="202" r="7"/><circle class="dt in" cx="357" cy="217" r="7"/><circle class="dt in" cx="417" cy="212" r="7"/><circle class="dt in" cx="453" cy="201" r="7"/><circle class="dt out" cx="574" cy="195" r="7"/><circle class="dt out" cx="603" cy="197" r="7"/><circle class="dt out" cx="656" cy="203" r="7"/><circle class="dt out" cx="42" cy="252" r="7"/><circle class="dt in" cx="299" cy="247" r="7"/><circle class="dt in" cx="403" cy="266" r="7"/><circle class="dt in" cx="444" cy="255" r="7"/><circle class="dt in" cx="487" cy="261" r="7"/><circle class="dt out" cx="537" cy="247" r="7"/><circle class="dt out" cx="592" cy="249" r="7"/><circle class="dt out" cx="647" cy="247" r="7"/><circle class="dt out" cx="38" cy="303" r="7"/><circle class="dt in" cx="151" cy="311" r="7"/><circle class="dt in" cx="249" cy="308" r="7"/><circle class="dt in" cx="367" cy="323" r="7"/><circle class="dt in" cx="396" cy="303" r="7"/><circle class="dt in" cx="448" cy="302" r="7"/><circle class="dt out" cx="571" cy="303" r="7"/><circle class="dt out" cx="599" cy="322" r="7"/><circle class="dt out" cx="664" cy="303" r="7"/><circle class="dt out" cx="41" cy="354" r="7"/><circle class="dt out" cx="91" cy="377" r="7"/><circle class="dt in" cx="195" cy="340" r="7"/><circle class="dt in" cx="237" cy="352" r="7"/><circle class="dt in" cx="297" cy="389" r="7"/><circle class="dt in" cx="336" cy="344" r="7"/><circle class="dt out" cx="507" cy="371" r="7"/><circle class="dt out" cx="542" cy="366" r="7"/><circle class="dt out" cx="596" cy="354" r="7"/><circle class="dt out" cx="638" cy="360" r="7"/><circle class="dt out" cx="45" cy="424" r="7"/><circle class="dt out" cx="115" cy="418" r="7"/><circle class="dt out" cx="166" cy="431" r="7"/><circle class="dt out" cx="217" cy="416" r="7"/><circle class="dt out" cx="361" cy="429" r="7"/><circle class="dt out" cx="418" cy="419" r="7"/><circle class="dt out" cx="464" cy="427" r="7"/><circle class="dt out" cx="499" cy="423" r="7"/><circle class="dt out" cx="573" cy="426" r="7"/><circle class="dt out" cx="620" cy="419" r="7"/><circle class="dt out" cx="654" cy="426" r="7"/></g>
+        <g class="dots"><circle class="dt out" cx="143" cy="38" r="7"/><circle class="dt out" cx="180" cy="42" r="7"/><circle class="dt out" cx="231" cy="40" r="7"/><circle class="dt out" cx="282" cy="32" r="7"/><circle class="dt out" cx="343" cy="49" r="7"/><circle class="dt out" cx="386" cy="35" r="7"/><circle class="dt out" cx="451" cy="52" r="7"/><circle class="dt out" cx="501" cy="39" r="7"/><circle class="dt out" cx="46" cy="103" r="7"/><circle class="dt out" cx="157" cy="92" r="7"/><circle class="dt out" cx="407" cy="91" r="7"/><circle class="dt out" cx="468" cy="100" r="7"/><circle class="dt out" cx="503" cy="97" r="7"/><circle class="dt out" cx="562" cy="105" r="7"/><circle class="dt out" cx="619" cy="90" r="7"/><circle class="dt out" cx="37" cy="156" r="7"/><circle class="dt out" cx="81" cy="149" r="7"/><circle class="dt in" cx="200" cy="151" r="7"/><circle class="dt in" cx="254" cy="145" r="7"/><circle class="dt in" cx="300" cy="152" r="7"/><circle class="dt in" cx="348" cy="148" r="7"/><circle class="dt in" cx="406" cy="160" r="7"/><circle class="dt in" cx="447" cy="153" r="7"/><circle class="dt out" cx="554" cy="161" r="7"/><circle class="dt out" cx="610" cy="144" r="7"/><circle class="dt out" cx="648" cy="154" r="7"/><circle class="dt out" cx="38" cy="203" r="7"/><circle class="dt in" cx="137" cy="205" r="7"/><circle class="dt in" cx="199" cy="210" r="7"/><circle class="dt in" cx="252" cy="212" r="7"/><circle class="dt in" cx="295" cy="202" r="7"/><circle class="dt in" cx="357" cy="217" r="7"/><circle class="dt in" cx="417" cy="212" r="7"/><circle class="dt in" cx="453" cy="201" r="7"/><circle class="dt out" cx="574" cy="195" r="7"/><circle class="dt out" cx="603" cy="197" r="7"/><circle class="dt out" cx="656" cy="203" r="7"/><circle class="dt out" cx="42" cy="252" r="7"/><circle class="dt in" cx="299" cy="237" r="7"/><circle class="dt in" cx="403" cy="266" r="7"/><circle class="dt in" cx="444" cy="255" r="7"/><circle class="dt in" cx="487" cy="261" r="7"/><circle class="dt out" cx="537" cy="247" r="7"/><circle class="dt out" cx="592" cy="249" r="7"/><circle class="dt out" cx="647" cy="247" r="7"/><circle class="dt out" cx="38" cy="303" r="7"/><circle class="dt in" cx="151" cy="311" r="7"/><circle class="dt in" cx="249" cy="308" r="7"/><circle class="dt in" cx="367" cy="323" r="7"/><circle class="dt in" cx="396" cy="303" r="7"/><circle class="dt in" cx="448" cy="302" r="7"/><circle class="dt out" cx="571" cy="292" r="7"/><circle class="dt out" cx="620" cy="290" r="7"/><circle class="dt out" cx="664" cy="303" r="7"/><circle class="dt out" cx="41" cy="354" r="7"/><circle class="dt out" cx="91" cy="377" r="7"/><circle class="dt in" cx="195" cy="340" r="7"/><circle class="dt in" cx="237" cy="352" r="7"/><circle class="dt in" cx="297" cy="389" r="7"/><circle class="dt in" cx="336" cy="344" r="7"/><circle class="dt out" cx="507" cy="371" r="7"/><circle class="dt out" cx="542" cy="366" r="7"/><circle class="dt out" cx="596" cy="354" r="7"/><circle class="dt out" cx="638" cy="360" r="7"/><circle class="dt out" cx="45" cy="424" r="7"/><circle class="dt out" cx="115" cy="418" r="7"/><circle class="dt out" cx="166" cy="431" r="7"/><circle class="dt out" cx="217" cy="416" r="7"/><circle class="dt out" cx="361" cy="429" r="7"/><circle class="dt out" cx="418" cy="419" r="7"/><circle class="dt out" cx="464" cy="427" r="7"/><circle class="dt out" cx="499" cy="423" r="7"/><circle class="dt out" cx="573" cy="426" r="7"/><circle class="dt out" cx="620" cy="419" r="7"/><circle class="dt out" cx="654" cy="426" r="7"/></g>
         <circle id="cd10-tQ" class="cd10-tgt" cx="696" cy="420" r="2"/>
         <circle id="cd10-tCov" class="cd10-tgt" cx="506" cy="196" r="2"/>
         <circle id="cd10-tY" class="cd10-tgt" cx="458" cy="153" r="2"/>
@@ -674,22 +679,22 @@
         <circle id="cd10-tD" class="cd10-tgt" cx="422" cy="276" r="2"/>
       </svg>
       <span class="sl cd10-lq"><span class="tex-i">Q</span></span>
-      <span class="sl cd10-lc"><span class="tex-i">Q_{cov}</span></span>
-      <span class="sl cd10-ld fragment" data-fragment-index="2"><span class="tex-i">\Phi(x) = d_{model}(x)</span></span>
+      <span class="sl cd10-lc"><span class="tex-i">Q_{\mathit{cov}}</span></span>
+      <span class="sl cd10-ld fragment" data-fragment-index="2"><span class="tex-i">\Phi(x) = d_{\mathit{model}}(x)</span></span>
       <div class="schematic-tag">схема</div>
     </div>
     <div class="eqcard role-band cd10-card fragment" data-fragment-index="1">
       <div class="cd10-p1">
         <p class="cd10-h">покриття</p>
-        <div class="cd10-r1 tex">\mathrm{Cov} = \frac{|\htmlClass{c-lab}{Q_{cov}}|}{|Q|}</div>
-        <div class="cd10-r2 tex">\htmlClass{c-lab cd10-sCov}{Q_{cov}} = \{ x \in Q:\htmlClass{c-lab cd10-sY}{\Phi(x) \in Y}\}</div>
+        <div class="cd10-r2 tex">\htmlClass{c-lab cd10-sCov}{Q_{\mathit{cov}}} = \{ x \in Q:\htmlClass{c-lab cd10-sY}{\Phi(x) \in Y}\}</div>
+        <div class="cd10-r1 tex">\mathit{Cov} = \frac{|\htmlClass{c-lab}{Q_{\mathit{cov}}}|}{|Q|}</div>
       </div>
       <div class="cd10-p2 fragment" data-fragment-index="2">
         <p class="cd10-h">узгодженість з рішеннями моделі на покритих об’єктах</p>
-        <div class="cd10-r3 tex">{\mathrm{Fid}}_{cov} = \frac{|\{ x \in \htmlClass{c-lab}{Q_{cov}}:\htmlClass{c-lab cd10-ring cd10-sD}{\Phi(x) = d_{model}(x)}\}|}{|\htmlClass{c-lab}{Q_{cov}}|}</div>
+        <div class="cd10-r3 tex">\mathit{Fid}_{\mathit{cov}} = \frac{|\{ x \in \htmlClass{c-lab}{Q_{\mathit{cov}}}:\htmlClass{c-lab cd10-ring cd10-sD}{\Phi(x) = d_{\mathit{model}}(x)}\}|}{|\htmlClass{c-lab}{Q_{\mathit{cov}}}|}</div>
       </div>
       <div class="cd10-tag fragment" data-fragment-index="2"><i></i><span>(11)</span></div>
-      <p class="legend cd10-leg"><span class="tex-i cd10-sQ">Q</span>&nbsp;— тестова вибірка аудиту</p>
+      <p class="legend cd10-leg"><span class="tex-i cd10-sQ">Q</span>&nbsp;— тестова вибірка аудиту<span class="cd10-sep">·</span><span class="tex-i">Y</span>&nbsp;— множина класів</p>
     </div>
     <p class="cd10-th fragment" data-fragment-index="3">рівні сертифіката аудиту</p>
     <div class="cd10-tiers">
@@ -701,9 +706,9 @@
   </div>
   <svg class="cd10-arrows" viewBox="0 0 1920 1080" aria-hidden="true">
     <g class="cd-arr role-lab fragment late" data-fragment-index="1" style="--t:.45s" data-from=".cd10-sQ" data-from-at="left" data-to="#cd10-tQ" data-c="ink"><path class="cd-line"/><path class="cd-head"/></g>
-    <g class="cd-arr role-lab fragment late" data-fragment-index="1" style="--t:.55s" data-from=".cd10-sCov" data-from-at="left" data-to="#cd10-tCov"><path class="cd-line"/><path class="cd-head"/></g>
-    <g class="cd-arr role-lab fragment late" data-fragment-index="1" style="--t:.65s" data-from=".cd10-sY" data-from-at="top" data-lane="1" data-to="#cd10-tY"><path class="cd-line"/><path class="cd-head"/></g>
-    <g class="cd-arr role-lab fragment late" data-fragment-index="2" style="--t:.45s" data-from=".cd10-sD" data-from-at="top" data-lane="1" data-to="#cd10-tD"><path class="cd-line"/><path class="cd-head"/></g>
+    <g class="cd-arr role-lab fragment late" data-fragment-index="1" style="--t:.55s" data-from=".cd10-sCov" data-from-at="bottom" data-to="#cd10-tCov"><path class="cd-line"/><path class="cd-head"/></g>
+    <g class="cd-arr role-lab fragment late" data-fragment-index="1" style="--t:.65s" data-from=".cd10-r2" data-from-at="left" data-to="#cd10-tY"><path class="cd-line"/><path class="cd-head"/></g>
+    <g class="cd-arr role-lab fragment late" data-fragment-index="2" style="--t:.45s" data-from=".cd10-r3" data-from-at="left" data-to="#cd10-tD"><path class="cd-line"/><path class="cd-head"/></g>
   </svg>
   <p class="src">рівняння (11), п. 2.5.5 і 2.5.7 статті</p>
 </section>
@@ -793,11 +798,12 @@
   <h2>Критерій допуску і ролі даних</h2>
   <div class="content">
     <div class="vpair">
-    <div class="vrow"><span class="vk">(а)</span><span class="vf"><span class="tex-i">Conf(r) \geq \tau,\ \ Supp(r) \geq \sigma_{\min}</span></span><span class="vg">поріг достовірності <span class="tex-i">\tau</span> і мінімальна підтримка <span class="tex-i">\sigma_{\min}</span></span></div>
-    <div class="vrow"><span class="vk">(б)</span><span class="vf"><span class="tex-i">|U_{r}\backslash X_{y_{r}}| \leq \beta\,|U_{r}|</span></span><span class="vg">критерій допуску зі змінною точністю (VPRS): <span class="tex-i nwf">Conf(r) \geq 1 - \beta</span></span></div>
+    <div class="vrow"><span class="vk">(а)</span><span class="vf"><span class="tex-i">\mathit{Conf}\,(r) \geq \tau,\ \ \mathit{Supp}(r) \geq \sigma_{\min}</span></span><span class="vg">поріг достовірності <span class="tex-i">\tau</span> і мінімальна підтримка <span class="tex-i">\sigma_{\min}</span></span></div>
+    <div class="vrow"><span class="vk">(б)</span><span class="vf"><span class="tex-i">|U_{r} \setminus X_{y_{r}}| \leq \beta\,|U_{r}|</span></span><span class="vg">критерій допуску зі змінною точністю (VPRS): <span class="tex-i nwf">\mathit{Conf}\,(r) \geq 1 - \beta</span></span></div>
     <div class="ctag"><span class="cbr"></span><span class="ctx">(9)</span></div>
     </div>
-    <div class="vdef"><span class="tex-i">Supp(r) = |U_{r} \cap X_{y_{r}}|,\quad Conf(r) = Supp(r)/|U_{r}|</span></div>
+    <div class="vdef"><span class="tex-i">\mathit{Supp}(r) = |U_{r} \cap X_{y_{r}}|,\quad \mathit{Conf}\,(r) = \mathit{Supp}(r)/|U_{r}|</span></div>
+    <p class="legend d3leg"><span class="tex-i">U_{r}</span>&nbsp;— об’єкти вибірки, сигнатури яких задовольняють антецедент; <span class="tex-i">X_{y} = \{ x : d_{\mathit{model}}(x) = y \}</span>; <span class="tex-i">\beta</span>&nbsp;— межа частки об’єктів з іншим рішенням серед <span class="tex-i">U_{r}</span></p>
     <div class="roles3">
       <p><span>вибірка синтезу правил</span><i class="ic" data-icon="arrow-down"></i><span>синтез правил</span></p>
       <p><span>вибірка допуску</span><i class="ic" data-icon="arrow-down"></i><span>критерій допуску (9)</span></p>
@@ -812,10 +818,10 @@
 <section id="d4" class="backup" data-crumb="architecture" data-bk="Д4" data-topic="Покриття й узгодженість з рішеннями моделі">
   <h2>Покриття й узгодженість з рішеннями моделі</h2>
   <div class="content">
-    <div class="tex d4f">Cov = \frac{|Q_{cov}|}{|Q|},\quad {Fid}_{cov} = \frac{|\{ x \in Q_{cov}:\Phi(x) = d_{model}(x)\}|}{|Q_{cov}|} \tag{11}</div>
-    <div class="tex d4f">Q_{cov} = \{ x \in Q:\Phi(x) \in Y\}</div>
+    <div class="tex d4f">\mathit{Cov} = \frac{|Q_{\mathit{cov}}|}{|Q|},\quad \mathit{Fid}_{\mathit{cov}} = \frac{|\{ x \in Q_{\mathit{cov}}:\Phi(x) = d_{\mathit{model}}(x)\}|}{|Q_{\mathit{cov}}|} \tag{11}</div>
+    <div class="tex d4f">Q_{\mathit{cov}} = \{ x \in Q:\Phi(x) \in Y\}</div>
     <ul class="blist">
-      <li>Якщо <span class="tex-i">Q_{cov} = \varnothing</span>, то <span class="tex-i">Cov = 0</span>, а <span class="tex-i">{Fid}_{cov}</span> не визначено, і у звіті це позначають явно.</li>
+      <li>Якщо <span class="tex-i">Q_{\mathit{cov}} = \varnothing</span>, то <span class="tex-i">\mathit{Cov} = 0</span>, а <span class="tex-i">\mathit{Fid}_{\mathit{cov}}</span> не визначено, і у звіті це позначають явно.</li>
       <li>Окремо наводять частку кожного коду причини.</li>
       <li>Висока якість реконструкції не означає високої узгодженості правил з рішеннями моделі, а висока узгодженість за малого покриття не означає пояснення моделі в цілому.</li>
     </ul>
@@ -833,9 +839,9 @@
         <tr><td class="w">Mathematics, 2024</td><td>передостанній шар мережі (MNIST, <span class="nw">FNC-1</span>)</td><td>базова форма (2)</td><td>—</td></tr>
         <tr><td class="w">Frontiers in AI, 2024</td><td>ознаки мереж для ЕКГ (передостанній шар) і МРТ серця</td><td>базова форма (2)</td><td>—</td></tr>
         <tr><td class="w">MAKE, 2026 (еквіваріантна)</td><td>повнозв’язний шар з 490 нейронів (MNIST)</td><td>еквіваріантна (5)</td><td>—</td></tr>
-        <tr><td class="w">SEMTRA, 2026</td><td>ознаки <span class="nw">ResNet-101</span> (AwA2, SUN), <span class="nw">ResNet-50</span> (Derm7pt)</td><td>(3), (4): центрування, базис рангу <span class="tex-i">h</span>, гребенева регресія</td><td>WEDD, гауссове ядро, <span class="nw"><span class="tex-i">\alpha</span> = 0,65</span></td></tr>
-        <tr><td class="w">WEDD-RST, 2026</td><td>немає (змодельовані показання сенсорів SCADA; Iris, Wine)</td><td>немає</td><td>WEDD, гауссове ядро, <span class="nw"><span class="tex-i">\alpha</span> = 0,6</span></td></tr>
-        <tr><td class="w">CARDIA-X, 2026</td><td>512 латентних каналів до активації</td><td>(3): типізована маскована гребенева регресія, 52 цільові ознаки</td><td>WEDD, рівномірне вікно, <span class="nw"><span class="tex-i">\alpha</span> = 0,65</span>; порогів не отримано</td></tr>
+        <tr><td class="w">SEMTRA, 2026</td><td>ознаки <span class="nw">ResNet-101</span> (AwA2, SUN), <span class="nw">ResNet-50</span> (Derm7pt)</td><td>(3), (4): центрування, базис рангу <span class="tex-i">h</span>, гребенева регресія</td><td>WEDD, гауссове ядро, <span class="nw"><span class="tex-i">\alpha = \text{0,65}</span></span></td></tr>
+        <tr><td class="w">WEDD-RST, 2026</td><td>немає (змодельовані показання сенсорів SCADA; Iris, Wine)</td><td>немає</td><td>WEDD, гауссове ядро, <span class="nw"><span class="tex-i">\alpha = \text{0,6}</span></span></td></tr>
+        <tr><td class="w">CARDIA-X, 2026</td><td>512 латентних каналів до активації</td><td>(3): типізована маскована гребенева регресія, 52 цільові ознаки</td><td>WEDD, рівномірне вікно, <span class="nw"><span class="tex-i">\alpha = \text{0,65}</span></span>; порогів не отримано</td></tr>
       </tbody>
     </table>
   </div>
@@ -854,7 +860,7 @@
         <tr><td class="w">MAKE, 2026 (еквіваріантна)</td><td>—</td><td>—</td></tr>
         <tr><td class="w">SEMTRA, 2026</td><td>грубі множини Павлака; мінімальні редукти; за текстом статті&nbsp;— поріг достовірності й мінімальна підтримка</td><td>еталонні мітки; м’який збіг у межах допуску дає мітку, поза ним&nbsp;— структурна відмова; конфлікт&nbsp;— за інтегральною оцінкою підтримки (за текстом статті)</td></tr>
         <tr><td class="w">WEDD-RST, 2026</td><td>детерміновані та ймовірнісні правила грубих множин</td><td>еталонні мітки; конфлікт&nbsp;— за інтегральною оцінкою підтримки; найближче правило, далі клас за замовчуванням; відмови немає</td></tr>
-        <tr><td class="w">CARDIA-X, 2026</td><td>критерій допуску зі змінною точністю (VPRS), <span class="nw"><span class="tex-i">\beta</span> = 0,10</span>; критерій придатності класів</td><td>мітка сумісності запису; правил не синтезовано; відмова з кодом причини</td></tr>
+        <tr><td class="w">CARDIA-X, 2026</td><td>критерій допуску зі змінною точністю (VPRS), <span class="nw"><span class="tex-i">\beta = \text{0,10}</span></span>; критерій придатності класів</td><td>мітка сумісності запису; правил не синтезовано; відмова з кодом причини</td></tr>
       </tbody>
     </table>
   </div>
@@ -865,9 +871,10 @@
   <h2>М’який збіг і конфлікт консеквентів</h2>
   <div class="content">
     <div class="d6f">
-      <div class="d6l"><span class="id">MATCH_CONFLICTING_CONSEQUENTS</span><span class="tex-i">,\quad |cons(\mathcal{R}_{=}(x))| \geq 2</span></div>
+      <div class="d6l"><span class="id">MATCH_CONFLICTING_CONSEQUENTS</span><span class="tex-i">,\quad |\mathit{cons}(\mathcal{R}_{=}(x))| \geq 2</span></div>
       <div class="d6l"><span class="id">MATCH_SOFT_ONLY</span><span class="tex-i">,\quad \mathcal{R}_{=}(x) = \varnothing,\ \delta(x) \leq \varepsilon</span></div>
       <div class="tex">\delta(x) = \min_{r \in \mathcal{R}}|K_{r}|^{- 1}|\{ j \in K_{r}:s_{j}(x) \neq v_{r,j}\}|</div>
+      <p class="legend d6leg"><span class="tex-i">\delta(x)</span>&nbsp;— найменша частка невиконаних умов допущеного правила<span class="d6sep">·</span><span class="tex-i">\varepsilon</span>&nbsp;— допуск м’якого збігу<span class="d6sep">·</span><span class="tex-i">\mathit{cons}(\cdot)</span>&nbsp;— множина консеквентів</p>
     </div>
     <table class="btab d6t">
       <colgroup><col style="width:15%"><col style="width:34%"><col style="width:26%"><col style="width:25%"></colgroup>
@@ -880,6 +887,104 @@
     <p class="bline">У WEDD-RST аудиту моделі немає: правила на ознаках даних.</p>
   </div>
   <p class="src">рівняння (10), п. 2.5.5, табл. 2 статті</p>
+</section>
+
+<section id="d7a" class="backup" data-crumb="operator" data-bk="Д7а" data-topic="Позначення">
+  <h2>Позначення: об’єкти, ознаки, перехід <span class="tex-i">T</span></h2>
+  <div class="content">
+    <div class="d7w">
+      <table class="btab d7t">
+        <thead><tr><th colspan="2">Об’єкти й ознаки</th><th>рівн.</th></tr></thead>
+        <tbody>
+        <tr><td class="s"><span class="tex-i">f</span></td><td>формальна модель</td><td class="e">—</td></tr>
+        <tr><td class="s"><span class="tex-i">x</span></td><td>об’єкт</td><td class="e">(1)</td></tr>
+        <tr><td class="s"><span class="tex-i">\Phi = R \circ D \circ T</span></td><td>оператор інтерпретації</td><td class="e">(1)</td></tr>
+        <tr><td class="s"><span class="tex-i">\Phi(x) \in Y \cup C</span></td><td>мітка класу за правилом або код причини</td><td class="e">(1), (10)</td></tr>
+        <tr><td class="s"><span class="tex-i">Y</span></td><td>скінченна множина класів</td><td class="e">(1)</td></tr>
+        <tr><td class="s"><span class="tex-i">C,\ Y \cap C = \varnothing</span></td><td>скінченний алфавіт кодів причин</td><td class="e">(1)</td></tr>
+        <tr><td class="s"><span class="tex-i">d_{\mathit{model}}(x)</span></td><td>рішення моделі, <span class="tex-i">f(x) \in Y</span></td><td class="e">(8), (11)</td></tr>
+        <tr><td class="s"><span class="tex-i">a(x)</span></td><td>формальні ознаки, вектор із <span class="tex-i">k</span> значень</td><td class="e">(1), (4), (10)</td></tr>
+        <tr><td class="s"><span class="tex-i">b(x) \in \mathbb{R}^{m}</span></td><td>ментальні ознаки</td><td class="e">—</td></tr>
+        <tr><td class="s"><span class="tex-i">A \in \mathbb{R}^{n \times k}</span></td><td>матриця формальних ознак (<span class="tex-i">n</span> об’єктів)</td><td class="e">(2), (5)</td></tr>
+        <tr><td class="s"><span class="tex-i">B \in \mathbb{R}^{n \times m}</span></td><td>матриця ментальних ознак</td><td class="e">(2), (3), (5)</td></tr>
+        <tr class="g"><th colspan="3">Перехід <span class="tex-i">T</span></th></tr>
+        <tr><td class="s"><span class="tex-i">T \in \mathbb{R}^{m \times k}</span></td><td>компонент переходу і його матриця</td><td class="e">(1)–(5)</td></tr>
+        <tr><td class="s"><span class="tex-i">\widehat{b}(x) = Ta(x)</span></td><td>базова форма; центровану дає (4)</td><td class="e">(4), (7), (10)</td></tr>
+        <tr><td class="s"><span class="tex-i">\widehat{B} = AT^{\top} \approx B</span></td><td>для матриць даних</td><td class="e">—</td></tr>
+        <tr><td class="s"><span class="tex-i">A^{+}</span></td><td>псевдообернена до <span class="tex-i">A</span></td><td class="e">(2)</td></tr>
+        <tr><td class="s"><span class="tex-i">\|\cdot\|_{F}</span></td><td>норма Фробеніуса</td><td class="e">(2), (3), (5)</td></tr>
+        <tr><td class="s"><span class="tex-i">M \in \{0,1\}^{n \times m}</span></td><td>маска спостережених значень</td><td class="e">(3)</td></tr>
+        <tr><td class="s"><span class="tex-i">\odot</span></td><td>поелементний добуток</td><td class="e">(3)</td></tr>
+        </tbody>
+      </table>
+      <table class="btab d7t">
+        <thead><tr><th colspan="2">Перехід <span class="tex-i">T</span> (продовження)</th><th>рівн.</th></tr></thead>
+        <tbody>
+        <tr><td class="s"><span class="tex-i">\widehat{T}</span></td><td>у (2)&nbsp;— розв’язок найменшої норми Фробеніуса, єдиний, якщо стовпці <span class="tex-i">A</span> лінійно незалежні; у (3), (5)&nbsp;— матриця, що мінімізує цільову функцію</td><td class="e">(2),<br>(3), (5)</td></tr>
+        <tr><td class="s"><span class="tex-i">A_{c}</span></td><td>центрована матриця формальних ознак, <span class="nw"><span class="tex-i">A - \mathbf{1}\bar{a}^{\top}</span></span></td><td class="e">(3)</td></tr>
+        <tr><td class="s"><span class="tex-i">\mathbf{1};\ \bar{a}</span></td><td>вектор з одиниць; середнє значення формальних ознак на навчальних даних</td><td class="e">(3), (4)</td></tr>
+        <tr><td class="s"><span class="tex-i">G</span></td><td>перетворює кожну ментальну ознаку відповідно до її типу</td><td class="e">(3)</td></tr>
+        <tr><td class="s"><span class="tex-i">\lambda &gt; 0</span></td><td>параметр гребеневої регуляризації</td><td class="e">(3)</td></tr>
+        <tr><td class="s"><span class="tex-i">b_{0} = \bar{b}</span></td><td>середнє значення <span class="tex-i">G(B)</span> за спостереженими значеннями на навчальних даних</td><td class="e">(4)</td></tr>
+        <tr><td class="s"><span class="tex-i">T = W^{\top}V_{h}^{\top}</span></td><td><span class="tex-i">V_{h} \in \mathbb{R}^{k \times h}</span> — базис рангу <span class="tex-i">h</span>, <span class="tex-i">W \in \mathbb{R}^{h \times m}</span> — коефіцієнти</td><td class="e">—</td></tr>
+        <tr><td class="s"><span class="tex-i">J_{i}^{A},\ J_{i}^{B}</span></td><td>генератори дії групи Лі у двох просторах, <span class="tex-i">\mathbb{R}^{k \times k}</span> і <span class="tex-i">\mathbb{R}^{m \times m}</span></td><td class="e">(5)</td></tr>
+        <tr><td class="s"><span class="tex-i">g</span></td><td>кількість генераторів; <span class="tex-i">i = 1,\ldots,g</span></td><td class="e">(5)</td></tr>
+        <tr><td class="s"><span class="tex-i">\mu \geq 0</span></td><td>вага штрафу</td><td class="e">(5)</td></tr>
+        <tr><td class="s"><span class="tex-i">\eta_{T}</span></td><td>показник якості реконструкції <span class="tex-i">\widehat{B}</span>; більше значення — краща реконструкція</td><td class="e">(10)</td></tr>
+        <tr><td class="s"><span class="tex-i">\eta_{0}</span></td><td>поріг, зафіксований у протоколі аудиту до оцінювання</td><td class="e">(10)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="src">п. 2.5.1–2.5.2, рівняння (1)–(5), (10) статті</p>
+</section>
+
+<section id="d7b" class="backup" data-crumb="operator" data-bk="Д7б" data-topic="Позначення">
+  <h2>Позначення: дискретизація, правила, показники</h2>
+  <div class="content">
+    <div class="d7w">
+      <table class="btab d7t">
+        <thead><tr><th colspan="2">Дискретизація <span class="tex-i">D</span></th><th>рівн.</th></tr></thead>
+        <tbody>
+        <tr><td class="s"><span class="tex-i">S \subseteq \{1,\ldots,m\}</span></td><td>підмножина відібраних ознак</td><td class="e">(7)</td></tr>
+        <tr><td class="s"><span class="tex-i">\widehat{b}_{j},\ j \in S</span></td><td>реконструйована ознака, яку <span class="tex-i">D</span> переводить у номер інтервалу</td><td class="e">(7)</td></tr>
+        <tr><td class="s"><span class="tex-i">\Theta_{j};\ \Psi_{j}(\theta);\ \theta_{j}^{*}</span></td><td>множина кандидатів; критерій, який мінімізують; обраний поріг</td><td class="e">(6)</td></tr>
+        <tr><td class="s"><span class="tex-i">\widetilde{H}_{j}(\theta)</span></td><td>зважена умовна ентропія атрибута рішення після розбиття за порогом <span class="tex-i">\theta</span></td><td class="e">(6)</td></tr>
+        <tr><td class="s"><span class="tex-i">\widetilde{p}_{j}(\theta)</span></td><td>оцінка щільності значень ознаки в точці <span class="tex-i">\theta</span>; обидві нормовано методом min–max</td><td class="e">(6)</td></tr>
+        <tr><td class="s"><span class="tex-i">\alpha \in [0,1]</span></td><td>ваговий коефіцієнт</td><td class="e">(6)</td></tr>
+        <tr><td class="s"><span class="tex-i">\theta_{j,1} &lt; \ldots &lt; \theta_{j,L_{j}}</span></td><td>вибрані пороги ознаки <span class="tex-i">j</span>; <span class="nw"><span class="tex-i">\theta_{j,0} = -\infty,\ \theta_{j,L_{j}+1} = +\infty</span></span></td><td class="e">(7)</td></tr>
+        <tr><td class="s"><span class="tex-i">q_{j}(z) = v</span></td><td><span class="tex-i">v \in \{0,\ldots,L_{j}\}</span> — номер інтервалу, якщо <span class="tex-i">\theta_{j,v} &lt; z \leq \theta_{j,v+1}</span></td><td class="e">(7)</td></tr>
+        <tr><td class="s"><span class="tex-i">s(x) = D(\widehat{b}(x))</span></td><td>символьна сигнатура об’єкта; <span class="nw"><span class="tex-i">s_{j}(x) = q_{j}(\widehat{b}_{j}(x)),\ j \in S</span></span></td><td class="e">(7), (8)</td></tr>
+        <tr class="g"><th colspan="3">Показники</th></tr>
+        <tr><td class="s"><span class="tex-i">Q</span></td><td>тестова вибірка аудиту</td><td class="e">(11)</td></tr>
+        <tr><td class="s"><span class="tex-i">Q_{\mathit{cov}}</span></td><td>покриті об’єкти, <span class="tex-i">\{x \in Q : \Phi(x) \in Y\}</span></td><td class="e">(11)</td></tr>
+        <tr><td class="s"><span class="tex-i">\mathit{Cov}</span></td><td>покриття</td><td class="e">(11)</td></tr>
+        <tr><td class="s"><span class="tex-i">\mathit{Fid}_{\mathit{cov}}</span></td><td>узгодженість з рішеннями моделі на покритих об’єктах</td><td class="e">(11)</td></tr>
+        </tbody>
+      </table>
+      <table class="btab d7t">
+        <thead><tr><th colspan="2">Правила <span class="tex-i">R</span> і маршрутизатор</th><th>рівн.</th></tr></thead>
+        <tbody>
+        <tr><td class="s"><span class="tex-i">r</span></td><td>правило вигляду (8)</td><td class="e">(8)</td></tr>
+        <tr><td class="s"><span class="tex-i">K_{r} \subseteq S,\ K_{r} \neq \varnothing</span></td><td>ознаки умов правила</td><td class="e">(8)</td></tr>
+        <tr><td class="s"><span class="tex-i">v_{r,j}</span></td><td>номери інтервалів</td><td class="e">(8)</td></tr>
+        <tr><td class="s"><span class="tex-i">y_{r} \in Y</span></td><td>клас у консеквенті</td><td class="e">(8)</td></tr>
+        <tr><td class="s"><span class="tex-i">U_{r}</span></td><td>множина об’єктів вибірки, сигнатури яких задовольняють антецедент</td><td class="e">(9)</td></tr>
+        <tr><td class="s"><span class="tex-i">X_{y}</span></td><td><span class="tex-i">\{x : d_{\mathit{model}}(x) = y\}</span></td><td class="e">(9)</td></tr>
+        <tr><td class="s"><span class="tex-i">\mathit{Supp}(r)</span></td><td>підтримка правила, <span class="tex-i">|U_{r} \cap X_{y_{r}}|</span></td><td class="e">(9)</td></tr>
+        <tr><td class="s"><span class="tex-i">\mathit{Conf}\,(r)</span></td><td>достовірність, <span class="tex-i">\mathit{Supp}(r)/|U_{r}|</span></td><td class="e">(9)</td></tr>
+        <tr><td class="s"><span class="tex-i">\tau;\ \sigma_{\min}</span></td><td>поріг достовірності; мінімальна підтримка</td><td class="e">(9)</td></tr>
+        <tr><td class="s"><span class="tex-i">\beta</span></td><td>частка об’єктів з іншим рішенням серед <span class="tex-i">U_{r}</span> не перевищує <span class="tex-i">\beta</span> (VPRS)</td><td class="e">(9)</td></tr>
+        <tr><td class="s"><span class="tex-i">\mathcal{R}</span></td><td>база допущених правил</td><td class="e">(10)</td></tr>
+        <tr><td class="s"><span class="tex-i">\mathcal{R}_{=}(x)</span></td><td>допущені правила, антецедент яких виконується на <span class="tex-i">s(x)</span></td><td class="e">(10)</td></tr>
+        <tr><td class="s"><span class="tex-i">\mathit{cons}(\mathcal{R}')</span></td><td>множина консеквентів</td><td class="e">(10)</td></tr>
+        <tr><td class="s"><span class="tex-i">\delta(x);\ \varepsilon</span></td><td>найменша частка невиконаних умов допущеного правила; допуск м’якого збігу</td><td class="e">(10)</td></tr>
+        <tr><td class="s"><span class="tex-i">Y_{\mathit{el}} \subseteq Y</span></td><td>класи рішення моделі, що задовольняють критерій придатності класів</td><td class="e">(10)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="src">п. 2.5.3–2.5.5, рівняння (6)–(11) статті</p>
 </section>
 
 </div></div>

@@ -3,7 +3,7 @@
 #s03 .s3-eq .katex { font-size: 1em; position: relative; z-index: 0; }
 #s03 .s3-tag { position: absolute; right: 6px; top: 50px; font-size: 40px; color: var(--ink-2); }
 #s03 .s3-sym { position: relative; }
-#s03 .s3-sym::before { content: ""; position: absolute; left: -.07em; right: -.07em; top: .08em; bottom: .1em; z-index: -1; border-radius: .12em;
+#s03 .s3-sym::before { content: ""; position: absolute; left: -.03em; right: -.03em; top: .08em; bottom: .1em; z-index: -1; border-radius: .12em;
   background: var(--cs); box-shadow: inset 0 0 0 .035em var(--c); opacity: 0; transform: scale(.8); transition: opacity .35s ease, transform .35s ease; }
 #s03 .s3-T { --c: var(--role-T); --cs: var(--role-T-soft); }
 #s03 .s3-D { --c: var(--role-D); --cs: var(--role-D-soft); }
@@ -21,7 +21,7 @@
 #s03 .s3-ax { left: 1673px; width: 100px; }
 #s03 .s3-bx { left: 1070px; width: 90px; }
 #s03 .s3-sx { left: 438px; width: 80px; }
-#s03 .s3-axl { position: absolute; left: 1628px; width: 146px; top: 400px; text-align: center; font-size: 26px; line-height: 1.2; color: var(--ink-2); }
+#s03 .s3-axl { position: absolute; left: 1646px; width: 130px; top: 400px; text-align: center; font-size: 26px; line-height: 1.2; color: var(--ink-2); }
 #s03 .s3-card { position: absolute; top: 244px; height: 240px; padding: 12px 22px 14px; display: flex; flex-direction: column; }
 #s03 .s3-cT { left: 1200px; width: 433px; } #s03 .s3-cD { left: 558px; width: 472px; } #s03 .s3-cR { left: 13px; width: 385px; }
 #s03 .s3-h { font-size: 30px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
@@ -35,6 +35,11 @@
 #s03 .s3-code { border: 3px solid transparent; color: var(--ink);
   background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, var(--code-object) 50%, var(--code-model) 50%) border-box; }
 #s03 .s3-note { position: absolute; left: 0; right: 0; top: 676px; text-align: center; font-size: 34px; }
+#s03 .s3-cod { position: absolute; left: 430px; right: 0; top: 540px; text-align: center; font-size: 44px; line-height: 1.2; }
+#s03 .s3-cod .katex { font-size: 1em; }
+#s03 .s3-codl { position: absolute; left: 430px; right: 0; top: 614px; text-align: center; font-size: 30px; margin: 0; color: var(--ink-2); }
+#s03 .s3-codl .katex { font-size: 1.1em; color: var(--ink); }
+.reveal .slides section#s03 .fragment.s3-cod.visible, .reveal .slides section#s03 .fragment.s3-codl.visible { transition: opacity .5s ease .1s, visibility 0s linear .1s; }
 
 .reveal .slides section#s03 .fragment.s3-cn { transform-box: view-box; transform: scale(0);
   transition: opacity .2s ease var(--t), visibility 0s linear var(--t), transform .45s cubic-bezier(.3, .7, .3, 1) var(--t); }

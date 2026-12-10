@@ -9,7 +9,7 @@
 .fig2 .f2-ttl .mi { font-weight: 400; }
 .fig2 .f2-b { font-size: 28px; }
 .fig2 .f2-m, .fig2 .f2-l { font-size: 30px; }
-.fig2 .mi { font-style: italic; }
+.fig2 .mi { font-family: KaTeX_Math, "Zakon", serif; font-style: italic; }
 .fig2 .f2-k { font-weight: 700; }
 .fig2 svg .kx { font-family: KaTeX_Main, serif; }
 .fig2 .f2-hat { fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }

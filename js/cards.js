@@ -6,8 +6,9 @@
     var sr = sec.getBoundingClientRect(), k = sr.width / 1920, r = el.getBoundingClientRect();
     if (!sr.width || !r.width) return null;
     var x = (r.left - sr.left) / k, y = (r.top - sr.top) / k, w = r.width / k, h = r.height / k;
-    if (at === 'left') return { x: x - 6, y: y + h / 2 };
-    if (at === 'top') return { x: x + w / 2, y: y };
+    if (at === 'left') return { x: x - 12, y: y + h / 2 };
+    if (at === 'top') return { x: x + w / 2, y: y - 8 };
+    if (at === 'bottom') return { x: x + w / 2, y: y + h + 10 };
     return { x: x + w / 2, y: y + h / 2 };
   }
 
@@ -39,7 +40,7 @@
         if (!from || !to) return;
         var a = slidePoint(sec, from, g.getAttribute('data-from-at')), b = slidePoint(sec, to, 'centre');
         if (!a || !b) return;
-        var lane = g.getAttribute('data-lane') ? a.y - 16 : null;
+        var lane = g.getAttribute('data-lane') ? a.y - 8 : null;
         arrow(g, a, b, lane !== null ? gutter : null, lane);
       });
       return true;
